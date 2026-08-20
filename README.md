@@ -1,28 +1,115 @@
 # astro-homework
 
-## Description
+This package allows rapid algorithmic generation of large numbers of homework questions for QTI-compliant learning management systems (LMS) such as Canvas. It contains several specialized question types suited to astronomy courses, but most of the question types are generalizable to any subject.
 
-This package allows rapid algorithmic generation of large numbers of homework questions for2 QTI compliant learning management systems (LMS) such as Canvas. It contains several specialized question types suited to astronomy courses, but most of the question types are generalizable to any subject. It takes a JSON file (and optionally some images) to define the content of the questions. It produces a markdown file (and optionally more images) which must then be run through text2qti (https://github.com/gpoore/text2qti) to convert them into a QTI-compliant file for import into an LMS.
+It takes a JSON file (and optionally some images) defining the content of the questions, and produces a markdown file (and optionally more images). The markdown file must then be run through [text2qti](https://github.com/gpoore/text2qti) to convert it into a QTI-compliant file for import into an LMS.
 
 Text2qti already supports markdown input, including certain types of algorithmically generated questions. This package greatly extends the variety of question types that can be generated algorithmically, and adds astronomy-specific graphs (transit light curves in particular).
 
-The generated questions generated are grouped into banks, of which each student sees only one per assignment attempt.
-
+The generated questions are grouped into banks, of which each student sees only one per assignment attempt. This makes it harder for answers to circulate, because each student sees a different version of each question.
 
 ## Installation
 
-Clone this repository. That's it!
+The project is managed with [uv](https://docs.astral.sh/uv/). Clone this repository and run:
+
+```
+uv sync
+```
+
+That creates a virtual environment with the correct Python version and all dependencies. If you prefer plain pip, `pip install .` in a virtual environment also works.
+
+You will also need [text2qti](https://github.com/gpoore/text2qti) for the final conversion step; install it however you prefer (for example `uv tool install text2qti`).
 
 ## Usage
 
-Refer to comprehensive_question_set.json to see many examples of questions that can be generated. 
+```
+uv run astro-homework <input json file> <output path>
+```
 
-Run main.py on comprehensive_question_set.json, which should produce a copy of the included file Comprehensive_Question_Set.md.
+For example, to generate the included comprehensive example:
 
-Install text2qti from its repo (linked above) and run 
+```
+uv run astro-homework comprehensive_question_set.json .
+```
+
+This produces two things:
+
+* A markdown file named after the quiz (here, `Comprehensive_Question_Set.md`), written to the **current directory**.
+* Any generated images, written to an `images/` subdirectory of the **output path** argument.
+
+The markdown file refers to the images by relative path, so run text2qti from the same directory that holds both:
 
 ```
 text2qti Comprehensive_Question_Set.md
 ```
 
-This will generate a .zip file in QTI format, suitable for upload to your LMS.
+This generates a `.zip` file in QTI format, suitable for upload to your LMS.
+
+## Writing a quiz file
+
+A quiz file is a JSON file with three top-level fields:
+
+```json
+{
+    "quiz_name": "My Quiz",
+    "shuffle_answers": true,
+    "questions": [ ... ]
+}
+```
+
+You can also supply `"quiz_description_file"` naming a markdown file whose contents will appear at the top of the quiz.
+
+The included [comprehensive_question_set.json](comprehensive_question_set.json) demonstrates every question type, and each of its questions carries an `explanatory note` describing what it shows. Keys the program doesn't recognize (like `explanatory note`) are ignored, so you can use them as comments.
+
+### Fields common to every question
+
+* `question_type` — one of the eight types described below.
+* `stem` — the text of the question. Some question types substitute placeholder words in the stem (see below).
+* `versions_requested` — how many distinct versions of the question to generate. When this is more than 1, the versions are wrapped in a question group so that each student sees only one of them.
+* `override_duplicate_stem` — when true, invisible spacing characters are appended to repeated stems so that versions whose visible text is identical are still treated as distinct questions.
+* `points` — point value of the question (optional, default 1).
+* `image` — path to an image to display with the question (optional).
+* `external_link` — a URL to append to the stem as a clickable link (optional).
+
+Each question also carries a sub-object named after its question type, holding the type-specific fields.
+
+If you request more versions than the supplied answers can support, the program stops with an error explaining the problem rather than generating duplicates.
+
+### Question types
+
+**static_multiple_choice** — A traditional multiple choice question with a fixed stem. Supply `correct_answers` (one is chosen per version) and `distractors` (four are chosen per version). If there is only one possible correct answer, supply a large number of distractors so that enough distinct versions can be generated.
+
+**multiple_answer** — A question with more than one correct answer ("select all that apply"). Supply `correct_answers`, `distractors`, and `number_correct_options_desired` (between 2 and 4). Remember to tell students in the stem to select all answers that apply.
+
+**multiple_choice_with_variables** — The word `variable` in the stem acts as a placeholder. For each version, one entry from `variables` is chosen and substituted into the stem, and the answers are drawn from the corresponding entries of `correct_answers` and `distractors`, which are lists of lists ordered the same way as `variables`. Articles are corrected automatically ("a" versus "an").
+
+**ordered_multiple_choice** — For questions about the ordering of things. Supply `parameters` as a list in some logical order. Each version draws two of them and substitutes them for the placeholders `early_parameter` and `late_parameter` in the stem and answers, always in the correct order. Articles are corrected automatically.
+
+**ranked_list_multiple_choice** — Supply `ranked_list`, a list ordered according to some logic (for example, objects by size). Each version presents five candidate lists of length `answer_list_length`, of which `num_correct` are ordered correctly; the student must pick the correctly ordered one(s). Ideally `ranked_list` should be significantly longer than `answer_list_length`. When `num_correct` is 1, you may set `force_multiple_choice` to true to present the question as ordinary multiple choice rather than multiple answer.
+
+**multiple_choice_matching** — Supply `pairs`, a dictionary mapping each item to a list of properties that match it. Versions present pairings of items and properties; depending on `answer_match_or_mismatch` ("match" or "mismatch"), the student must identify the correct or the incorrect pairings. `num_correct` controls how many of the five options are correct answers, and `force_multiple_choice` works as above. One caution: every property must apply *only* to the item it is listed under. A property that genuinely applies to two items (like "mammal" for both a cat and a dolphin) will produce pairings that are marked wrong despite being defensible.
+
+**numeric_question** — A question graded numerically. The placeholders `par0`, `par1`, ... in the stem are replaced with random values drawn from `parameters`, which is a pair of lists giving the lower and upper bounds of each parameter (integer bounds produce integers; otherwise values are rounded to three significant figures). The correct answer is computed from `formula`, a Python expression referring to the values as `par[0]`, `par[1]`, and so on. `percent_precision` sets the grading tolerance as a percentage of the correct answer. Two cautions: the formula is evaluated with Python's `eval`, so only use quiz files you trust; and Canvas treats numeric answers smaller than 1e-4 as zero, so choose units that keep answers above that.
+
+**transit_graph** — Generates an exoplanet transit light curve as an image and asks a question about it. Supply:
+
+* `planet_parameters` — a list of planets, each with `orbital_period` (years), `planet_radius` (in units of the stellar radius), `orbital_eccentricity`, and optionally `inferior_conjunction` and `orbital_semimajor_axis` (stellar radii, default 10). Any numeric value may instead be a `[min, max]` range, in which case each version draws a random value from the range.
+* `graph_parameters` — `noise_level` and `num_points`, either fixed or as ranges.
+* `zoom_level` — `"single_transit"` for a close-up of one transit, or `"multi_transit"` for a zoomed-out curve spanning several orbits.
+* `focus_parameter` — what the question is about: `"tagged_correct"` (the student identifies the planet marked with `"correct": true`), `"num_planets"` (the student counts the planets), or the name of a planet parameter such as `"planet_radius"` (the student reads the value off the graph; supply `distractor_multipliers` to generate the wrong answers by scaling the correct one).
+
+Because the graphs are generated randomly, review them for clarity before releasing an assignment; occasionally a graph comes out crowded and hard to interpret.
+
+## Development
+
+The project carries a regression test that generates the comprehensive example with fixed random seeds and compares the output word-for-word against a saved snapshot:
+
+```
+uv run pytest
+```
+
+If you intentionally change the output format, regenerate the snapshot by following the instructions at the top of [tests/test_golden.py](tests/test_golden.py).
+
+## License
+
+See the [LICENSE](LICENSE) file.
