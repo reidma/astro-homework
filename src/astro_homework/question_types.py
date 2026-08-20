@@ -654,6 +654,7 @@ def transit_graph(points,stem,num_questions_desired,override_duplicate_stem,plan
                 stem_with_blanks = stem
 
             previous_answer_sets.append(new_set)
+            previous_planet_parameters.append(fixed_planet_parameters)
             unique_questions_generated.append(format_multiple_choice(\
                 str(len(unique_questions_generated)+1),points,stem_with_blanks,correct_answer[0],distractors,image_reference))
     return unique_questions_generated
