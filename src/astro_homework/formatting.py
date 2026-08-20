@@ -16,6 +16,7 @@ def format_numeric_question(question_num,points,stem,correct_answer,answer_preci
                 """)
     else:
         formatted_multiple_choice_string = textwrap.dedent(rf"""
+                Points: {points}
                 {question_num}.  {stem}
                 =   {correct_answer} +- {answer_precision}
                 """)

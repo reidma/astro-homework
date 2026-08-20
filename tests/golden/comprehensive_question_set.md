@@ -873,33 +873,43 @@ GROUP
 pick: 1
 points per question: 1
 
+Points: 2
 1.  Consider a spacecraft capable of traveling at 17 percent of the speed of light. How many times could such a spacecraft cross a galaxy 1.98 hundred thousand light years in diameter within 1457 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
 =   1250.0 +- 62.5
 
+Points: 2
 2.  Consider a spacecraft capable of traveling at 18 percent of the speed of light. How many times could such a spacecraft cross a galaxy 1.51 hundred thousand light years in diameter within 4750 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
 =   5660.0 +- 283.0
 
+Points: 2
 3.  Consider a spacecraft capable of traveling at 9 percent of the speed of light. How many times could such a spacecraft cross a galaxy 0.688 hundred thousand light years in diameter within 2531 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
 =   3310.0 +- 165.5
 
+Points: 2
 4.  Consider a spacecraft capable of traveling at 18 percent of the speed of light. How many times could such a spacecraft cross a galaxy 1.73 hundred thousand light years in diameter within 3020 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
 =   3140.0 +- 157.0
 
+Points: 2
 5.  Consider a spacecraft capable of traveling at 20 percent of the speed of light. How many times could such a spacecraft cross a galaxy 0.852 hundred thousand light years in diameter within 2072 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
 =   4860.0 +- 243.0
 
+Points: 2
 6.  Consider a spacecraft capable of traveling at 17 percent of the speed of light. How many times could such a spacecraft cross a galaxy 0.924 hundred thousand light years in diameter within 2796 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
 =   5140.0 +- 257.0
 
+Points: 2
 7.  Consider a spacecraft capable of traveling at 11 percent of the speed of light. How many times could such a spacecraft cross a galaxy 1.14 hundred thousand light years in diameter within 3619 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
 =   3490.0 +- 174.5
 
+Points: 2
 8.  Consider a spacecraft capable of traveling at 8 percent of the speed of light. How many times could such a spacecraft cross a galaxy 1.03 hundred thousand light years in diameter within 3805 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
 =   2960.0 +- 148.0
 
+Points: 2
 9.  Consider a spacecraft capable of traveling at 19 percent of the speed of light. How many times could such a spacecraft cross a galaxy 1.01 hundred thousand light years in diameter within 4920 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
 =   9260.0 +- 463.0
 
+Points: 2
 10.  Consider a spacecraft capable of traveling at 20 percent of the speed of light. How many times could such a spacecraft cross a galaxy 1.17 hundred thousand light years in diameter within 1830 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
 =   3130.0 +- 156.5
 
