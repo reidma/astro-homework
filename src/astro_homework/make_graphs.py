@@ -5,9 +5,9 @@ from matplotlib import pyplot as plt
 import batman
 import numpy as np
 import math
-from utilities import add_blank_characters
-from formatting import format_multiple_choice
-from utilities import select_random_items_from_list
+from .utilities import add_blank_characters
+from .formatting import format_multiple_choice
+from .utilities import select_random_items_from_list
 
 def generate_transit_graph(fixed_planet_parameters,fixed_graph_parameters,zoom_level,labels,filename):
 

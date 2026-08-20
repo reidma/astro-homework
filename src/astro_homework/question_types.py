@@ -2,9 +2,9 @@ import random
 import math
 import re
 import os
-from formatting import format_multiple_choice, format_numeric_question, format_multiple_answer
-from utilities import add_blank_characters, correct_articles, round_sigfigs, select_random_items_from_list, get_image_filename, check_all_that_apply
-from make_graphs import generate_transit_graph
+from .formatting import format_multiple_choice, format_numeric_question, format_multiple_answer
+from .utilities import add_blank_characters, correct_articles, round_sigfigs, select_random_items_from_list, get_image_filename, check_all_that_apply
+from .make_graphs import generate_transit_graph
 
 def multiple_answer(points,stem,num_questions_desired,override_duplicate_stem,correct_options,incorrect_options,number_correct_options_desired,image=None):
     '''This is a traditional multiple-answer question. It takes a static stem and more than one correct answer.

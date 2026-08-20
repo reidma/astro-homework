@@ -1,3 +1,29 @@
+# ---------------------------------------------------------------------------
+# Project-specific
+# ---------------------------------------------------------------------------
+
+# macOS Finder cruft
+.DS_Store
+
+# Large star-catalog data files (not used by the code; kept locally only)
+data/
+
+# Personal notes and experiment inputs
+notes/
+
+# Generated quiz output (markdown + images produced by running the tool)
+generated_output/
+.images/
+
+# Generated images in images/; the HR_diagram source assets are tracked
+images/*
+!images/HR_diagram.png
+!images/HR_diagram2.png
+
+# ---------------------------------------------------------------------------
+# Standard Python ignores (GitHub template)
+# ---------------------------------------------------------------------------
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]

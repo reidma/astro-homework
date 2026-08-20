@@ -2,13 +2,13 @@ from io import TextIOWrapper
 import json
 import sys
 import os
-from question_types import static_multiple_choice, multiple_choice_with_variables, ordered_multiple_choice, ranked_list_multiple_choice, multiple_choice_matching, numeric_question, multiple_answer, transit_graph
-from utilities import write_questions_to_file, add_external_link_to_stem
+from .question_types import static_multiple_choice, multiple_choice_with_variables, ordered_multiple_choice, ranked_list_multiple_choice, multiple_choice_matching, numeric_question, multiple_answer, transit_graph
+from .utilities import write_questions_to_file, add_external_link_to_stem
 
 def generate_questions():
 
     if len(sys.argv) != 3:
-        print("Usage: python3 main.py <input json file> <output path>")
+        print("Usage: astro-homework <input json file> <output path>")
         sys.exit(1)
 
     # Read in the JSON file that contains the content of the quiz.
@@ -101,16 +101,11 @@ def generate_questions():
     markdown_output_file.close()
     print("\nFinished writing questions to file: " + str(markdown_output_file.name))
     print("\n->Run \'text2qti " + str(markdown_output_file.name) + "\' to convert the markdown file to a QTI file that can be imported into your LMS.")
-    
 
 
-    
+def main():
+    generate_questions()
 
 
-
-
-
-
-
-
-generate_questions() 
+if __name__ == "__main__":
+    main()
