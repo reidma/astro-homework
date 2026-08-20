@@ -5,6 +5,20 @@ import hashlib
 import re
 import warnings
 from datetime import datetime
+from simpleeval import simple_eval
+
+def evaluate_formula(formula,par):
+    # Evaluate the formula for a numeric question. We use simple_eval rather than
+    # Python's built-in eval so that a quiz file can only do arithmetic; a formula
+    # that tries to do anything else (like touching files on your computer) is
+    # rejected with an error. Common math functions and constants are made
+    # available without the 'math.' prefix, so a formula can say e.g. 'sqrt(par[0])'.
+    allowed_functions = {'sqrt': math.sqrt, 'log': math.log, 'log10': math.log10,
+        'exp': math.exp, 'sin': math.sin, 'cos': math.cos, 'tan': math.tan,
+        'asin': math.asin, 'acos': math.acos, 'atan': math.atan,
+        'abs': abs, 'round': round, 'min': min, 'max': max}
+    allowed_names = {'par': par, 'pi': math.pi, 'e': math.e}
+    return simple_eval(formula, functions=allowed_functions, names=allowed_names)
 
 def add_external_link_to_stem(stem,external_link):
     if external_link:

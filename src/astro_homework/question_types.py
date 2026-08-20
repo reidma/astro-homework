@@ -3,7 +3,7 @@ import math
 import re
 import os
 from .formatting import format_multiple_choice, format_numeric_question, format_multiple_answer
-from .utilities import add_blank_characters, correct_articles, round_sigfigs, select_random_items_from_list, get_image_filename, check_all_that_apply
+from .utilities import add_blank_characters, correct_articles, round_sigfigs, select_random_items_from_list, get_image_filename, check_all_that_apply, evaluate_formula
 from .make_graphs import generate_transit_graph
 
 # Generous ceiling on candidate-generation attempts, per unique item needed.
@@ -527,7 +527,7 @@ def numeric_question(points,stem,num_questions_desired,override_duplicate_stem,f
             parameter_name = "par"+str(j)
             revised_stem  = re.sub(parameter_name,str(par[j]),revised_stem)
         # Calculate the correct answer based on the formula supplied in the JSON file
-        correct_answer = round_sigfigs(eval(formula),3)
+        correct_answer = round_sigfigs(evaluate_formula(formula,par),3)
         answer_precision = correct_answer*percent_precision/100.0
         unique_questions_generated.append(format_numeric_question((len(unique_questions_generated)+1),\
             points,revised_stem,correct_answer,answer_precision,image))

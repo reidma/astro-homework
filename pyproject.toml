@@ -16,6 +16,7 @@ dependencies = [
     # batman-package imports distutils at runtime, which was removed from the
     # standard library in Python 3.12; setuptools provides a replacement.
     "setuptools>=69; python_version >= '3.12'",
+    "simpleeval>=1.0.7",
 ]
 
 [project.scripts]
