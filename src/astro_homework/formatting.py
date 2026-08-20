@@ -43,7 +43,6 @@ def format_multiple_answer(question_num,points,stem,correct_answers,distractors,
                 {question_num}.  {stem}
                     {indent_string}![caption]({image})
                 {correct_string}{distractors_string}""")
-        # formatted_multiple_answer_string.rstrip('\n\n')
     else:
         formatted_multiple_answer_string = textwrap.dedent(rf"""
                 Points: {points}
@@ -59,8 +58,6 @@ def format_multiple_choice(question_num,points,stem,correct_answer,distractors,i
     # requirement of text2qti.
     indent_string = " "*(len(question_num)-1)
 
-    # Fix formatting of newlines so they remain visible on Canvas
-    #stem = stem.replace('\\n', '<br>') 
     if image:
         # For now, use an rf string, inheriting the formatting from text2qti. May need to revise this.
         formatted_multiple_choice_string = textwrap.dedent(rf"""

@@ -1,33 +1,24 @@
-# make_graphs.py
-
 import random
+import math
+
 from matplotlib import pyplot as plt
 import batman
 import numpy as np
-import math
-from .utilities import add_blank_characters
-from .formatting import format_multiple_choice
-from .utilities import select_random_items_from_list
 
 def generate_transit_graph(fixed_planet_parameters,fixed_graph_parameters,zoom_level,labels,filename):
 
-    #label_colors = ['#d73027','#fc8d59','#fee090','#91bfdb','#4575b4','#d73027','#fc8d59','#fee090','#91bfdb','#4575b4','#d73027','#fc8d59','#fee090','#91bfdb','#4575b4']
-    #safe_colors = ['#d73927','#f46d43','#74add1','#fdae61','#4575b4','#adb9e9','#ffee09']
-    
-    #safe_colors = ["#000000", "#555555", "#AAAAAA", "#000080", "#87CEEB", "#8B0000", "#FFA500", "#FFB6C1", "#006400"]
-
-    #fixed_safe_colors = ["#88CCEE", "#CC6677", "#DDCC77", "#117733", "#332288", "#AA4499","#44AA99", "#999933", "#661100", "#000000", "#888888"]
+    # These colors are chosen to remain distinguishable for colorblind readers.
     fixed_safe_colors = ["#2166AC","#B2182B","#4393C3","#D6604D","#92C5DE","#F4A582","#444444"]
     symbol_styles = ["o","v","s","x","+","*","D",">"]
     line_styles = ['dashdot','dashed','solid','dotted','solid','dashed','dashdot','dashed','solid','solid']
     planet_labels = ["A","B","C","D","E","F","G","H","I","J","K"]
 
-    # Randomize the colors used for each instance of the question, so we don't accidentally wind up with the correct answer always having the same color.
-    
+    # Randomize the colors used for each instance of the question, so we don't
+    # accidentally wind up with the correct answer always having the same color.
+    # We rotate the list rather than shuffling it, so that similar colors remain
+    # widely separated from each other.
     new_starting_index = random.randrange(len(fixed_safe_colors))
     safe_colors = fixed_safe_colors[new_starting_index:] + fixed_safe_colors[:new_starting_index]
-
-    # Better to shuffle the array while preserving the order, so similar colors remain widely separated
 
     num_points = int(fixed_graph_parameters['num_points'])
 
@@ -40,15 +31,9 @@ def generate_transit_graph(fixed_planet_parameters,fixed_graph_parameters,zoom_l
 
         # Determine the time range for the graph depending on whether we are making a close-up of a transit or a multi-period plot
         if zoom_level == "single_transit":
-            print("orbital period ",fixed_planet_parameters[0]['orbital_period'])
-            print("planet radius ",fixed_planet_parameters[0]['planet_radius'])
-            print("nominal transit depth",1-fixed_planet_parameters[0]['planet_radius']**2)
             current_planet_transit_duration = get_transit_duration(fixed_planet_parameters[0]['orbital_period'],1.0,fixed_planet_parameters[0]['planet_radius'],fixed_planet_parameters[0]['orbital_eccentricity'],semi_major_axis=fixed_planet_parameters[0].get('orbital_semimajor_axis',10.0))
             time_start = fixed_planet_parameters[0].get('inferior_conjunction',0)+ current_planet_transit_duration/2.0
             time_end = fixed_planet_parameters[0].get('inferior_conjunction',0) - current_planet_transit_duration/2.0
-
-            # time_start = -fixed_planet_parameters[0]['orbital_period']/50.0
-            # time_end = fixed_planet_parameters[0]['orbital_period']/50.0
         elif zoom_level == "multi_transit":
             time_start = -fixed_planet_parameters[0]['orbital_period']*random.uniform(0.5,1.0)
             time_end = fixed_planet_parameters[0]['orbital_period']*random.uniform(3.1,4.2)
@@ -134,13 +119,11 @@ def generate_transit_graph(fixed_planet_parameters,fixed_graph_parameters,zoom_l
 
                 label_y_location = 1.0+fixed_graph_parameters['noise_level']*5 + k*(ymax-ymin)/15
                 for time_label in time_labels_this_planet:
-                    # print("time label ",time_label)
                     ax.text(time_label, label_y_location, planet_labels[k], color=safe_colors[k],fontsize='14',fontweight='bold',horizontalalignment='center',verticalalignment='bottom')
                     ax.vlines(time_label,ymin=ymin,ymax=label_y_location,color=safe_colors[k],linestyle=line_styles[k],linewidth=1.2, zorder=0)
         
             # Manually boost the ylim to ensure the topmost labels don't intersect the top border:
             current_ylims = ax.get_ylim()
-            # print("current_ylims = ",current_ylims)
             ax.set_ylim(current_ylims[0],current_ylims[1]+((current_ylims[1]-current_ylims[0])/30))
             ax.set_xlim(time_start,time_end)
 
@@ -161,12 +144,9 @@ def generate_transit_graph(fixed_planet_parameters,fixed_graph_parameters,zoom_l
             current_planet_transit_duration = get_transit_duration(fixed_planet_parameters[i]['orbital_period'],1.0,fixed_planet_parameters[i]['planet_radius'],fixed_planet_parameters[i]['orbital_eccentricity'],semi_major_axis=fixed_planet_parameters[i].get('orbital_semimajor_axis',10.0))
             time_range_high = fixed_planet_parameters[i].get('inferior_conjunction',0)+ current_planet_transit_duration/2.0
             time_range_low = fixed_planet_parameters[i].get('inferior_conjunction',0) - current_planet_transit_duration/2.0
-            #time_range_max = (time_range_high if abs(time_range_high) > abs(time_range_low) else time_range_low)
             if time_range_high > max_time_range_high_all_planets: max_time_range_high_all_planets = time_range_high
             if time_range_low < max_time_range_low_all_planets: max_time_range_low_all_planets = time_range_low
         
-        # print("max range high",max_time_range_high_all_planets)
-        # print("max range low",max_time_range_low_all_planets)
 
         time_range = time_end - time_start
         time_start = (max_time_range_low_all_planets + time_range*0.2 if max_time_range_low_all_planets > 0 else max_time_range_low_all_planets - time_range*0.2)
@@ -186,18 +166,16 @@ def generate_transit_graph(fixed_planet_parameters,fixed_graph_parameters,zoom_l
             flux_with_noise = add_noise(current_planet_fluxes,fixed_graph_parameters['noise_level'])
             plt.scatter(random_times, flux_with_noise, color=safe_colors[i],marker=symbol_styles[i], s = 15,label=planet_labels[i])
 
-    # Assemble the final figure
-    
+    # Assemble the final figure. Only add a legend if any of the plotted
+    # elements were given labels.
     plt.xlabel("Time (years)")
     plt.ylabel("Relative brightness (host star brightness units)")
-    handles,labels = ax.get_legend_handles_labels()
-
-    if len(labels) > 0:
+    legend_handles,legend_labels = ax.get_legend_handles_labels()
+    if len(legend_labels) > 0:
         ax.legend()
-    # plt.legend()
     plt.savefig(filename)
     plt.close('all')
-    return 
+    return
 
 def make_transit_light_curve(sample_times,orbital_period,planet_radius,orbital_eccentricity=0.0,time_inferior_conjunction=0.0,orbital_semimajor_axis=10.0):
 

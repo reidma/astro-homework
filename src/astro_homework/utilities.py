@@ -41,10 +41,10 @@ def correct_articles(text,search_string,substitution_string):
 
 
 
-def select_random_items_from_list(list,num_items):
-    if num_items > len(list):
-        raise ValueError('You are trying to choose a number of items greater than the number available in the dictionary')
-    selected_items = random.sample(list,num_items)
+def select_random_items_from_list(items,num_items):
+    if num_items > len(items):
+        raise ValueError('You are trying to choose a number of items greater than the number available in the list')
+    selected_items = random.sample(items,num_items)
     return selected_items
 
 def round_sigfigs(number, sig_figs):
