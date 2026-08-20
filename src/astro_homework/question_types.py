@@ -6,6 +6,20 @@ from .formatting import format_multiple_choice, format_numeric_question, format_
 from .utilities import add_blank_characters, correct_articles, round_sigfigs, select_random_items_from_list, get_image_filename, check_all_that_apply
 from .make_graphs import generate_transit_graph
 
+# Generous ceiling on candidate-generation attempts, per unique item needed.
+# Attempts are cheap, so this is far more than any feasible question requires,
+# while still stopping questions whose requested number of versions exceeds
+# what their answer pools can actually produce.
+MAX_ATTEMPTS_PER_ITEM = 1000
+
+def check_attempt_limit(attempts,num_needed,num_found,stem):
+    # Raise an error instead of looping forever when a generation loop cannot
+    # find enough unique items (question versions, distractors, matches, etc.)
+    if attempts > MAX_ATTEMPTS_PER_ITEM*max(num_needed,1):
+        raise Exception('Gave up while generating the question "' + ' '.join(stem.split()[:10]) + '..." after ' \
+            + str(attempts) + ' attempts: only ' + str(num_found) + ' of the ' + str(num_needed) \
+            + ' unique items needed could be found. The requested number of versions may exceed the number of possible unique combinations of answers and parameters.')
+
 def multiple_answer(points,stem,num_questions_desired,override_duplicate_stem,correct_options,incorrect_options,number_correct_options_desired,image=None):
     '''This is a traditional multiple-answer question. It takes a static stem and more than one correct answer.
     '''
@@ -28,8 +42,11 @@ def multiple_answer(points,stem,num_questions_desired,override_duplicate_stem,co
     if unique_answer_sets < num_questions_desired:
         raise Exception('number of desired questions not possible given number of distractors and solutions')
 
-    # Generate the requested number of versions of this question 
+    # Generate the requested number of versions of this question
+    attempts = 0
     while len(unique_questions_generated) < num_questions_desired:
+        attempts += 1
+        check_attempt_limit(attempts,num_questions_desired,len(unique_questions_generated),stem)
         # Select the correct answer randomly from among the correct options
         correct_answers = random.sample(correct_options,number_correct_options_desired)
 
@@ -74,8 +91,11 @@ def static_multiple_choice(points,stem,num_questions_desired,override_duplicate_
     if unique_answer_sets < num_questions_desired:
         raise Exception('number of desired questions not possible given number of distractors and solutions')
 
-    # Generate the requested number of versions of this question 
+    # Generate the requested number of versions of this question
+    attempts = 0
     while len(unique_questions_generated) < num_questions_desired:
+        attempts += 1
+        check_attempt_limit(attempts,num_questions_desired,len(unique_questions_generated),stem)
         # Select the distractors randomly from among the incorrect answers
         distractors = random.sample(incorrect_options,4)
         # Select the correct answer randomly from among the correct options
@@ -116,8 +136,11 @@ def multiple_choice_with_variables(points,stem,num_questions_desired,override_du
     # Is used to decide when we are done generating questions.
     unique_questions_generated = []
 
-    # Generate the requested number of versions of this question 
+    # Generate the requested number of versions of this question
+    attempts = 0
     while len(unique_questions_generated) < num_questions_desired:
+        attempts += 1
+        check_attempt_limit(attempts,num_questions_desired,len(unique_questions_generated),stem)
         # Pick a random variable for inclusion in the stem:
         variable_indices = [i for i in range(0,len(variables))]
         chosen_variable_index = random.choice(variable_indices)
@@ -144,10 +167,13 @@ def multiple_choice_with_variables(points,stem,num_questions_desired,override_du
         # Select the correct answer randomly from among the correct options
         correct_answer = [random.choice(subbed_correct_options)]
 
-        # Produce a list of all of the answers used for this version of the question and 
-        # sort them so that they can be compared to previously generated sets
+        # Produce a list of all of the answers used for this version of the question and
+        # sort them so that they can be compared to previously generated sets.
+        # Include the substituted stem, so that versions which differ only by the
+        # variable chosen for the stem still count as unique.
         new_set = correct_answer + distractors
         new_set.sort()
+        new_set = [subbed_stem] + new_set
 
         # If this version of the question isn't a duplicate, use it
         if new_set not in previous_answer_sets:
@@ -195,8 +221,11 @@ def ordered_multiple_choice(points,stem,num_questions_desired,override_duplicate
     if unique_answer_sets < num_questions_desired:
         raise Exception('number of desired questions not possible given number of distractors and solutions')
 
-    # Generate the requested number of versions of this question 
+    # Generate the requested number of versions of this question
+    attempts = 0
     while len(unique_questions_generated) < num_questions_desired:
+        attempts += 1
+        check_attempt_limit(attempts,num_questions_desired,len(unique_questions_generated),stem)
 
         # Select the parameters we will use
         parameter_indices = [i for i in range(0,len(parameters))]
@@ -225,10 +254,13 @@ def ordered_multiple_choice(points,stem,num_questions_desired,override_duplicate
         subbed_distractors = [correct_articles(distractor,"late_parameter",late_parameter) for distractor in subbed_distractors]
 
 
-        # Produce a list of all of the answers used for this version of the question and 
-        # sort them so that they can be compared to previously generated sets
+        # Produce a list of all of the answers used for this version of the question and
+        # sort them so that they can be compared to previously generated sets.
+        # Include the substituted stem, so that versions which differ only by the
+        # parameters chosen for the stem still count as unique.
         new_set = subbed_correct_answer + subbed_distractors
         new_set.sort()
+        new_set = [subbed_stem] + new_set
 
         # If this version of the question isn't a duplicate, use it
         if new_set not in previous_answer_sets:
@@ -237,7 +269,7 @@ def ordered_multiple_choice(points,stem,num_questions_desired,override_duplicate
             if override_duplicate_stem:
                 stem_with_blanks = add_blank_characters(subbed_stem,len(unique_questions_generated))
             else:
-                stem_with_blanks = stem
+                stem_with_blanks = subbed_stem
 
             previous_answer_sets.append(new_set)
             unique_questions_generated.append(format_multiple_choice(\
@@ -270,8 +302,11 @@ def ranked_list_multiple_choice(points,stem,num_questions_desired,override_dupli
     if unique_answer_sets < num_questions_desired:
         raise Exception('number of desired questions not possible given list length for this ranked list question')
 
-    # Generate the requested number of versions of this question 
+    # Generate the requested number of versions of this question
+    attempts = 0
     while len(unique_questions_generated) < num_questions_desired:
+        attempts += 1
+        check_attempt_limit(attempts,num_questions_desired,len(unique_questions_generated),stem)
 
         # Initialize the list we will use to ensure that there are no duplicate options
         # in this instance of a multiple choice question.
@@ -279,7 +314,10 @@ def ranked_list_multiple_choice(points,stem,num_questions_desired,override_dupli
         distractors = []
         correct_answers = []
 
+        correct_answer_attempts = 0
         while len(correct_answers) < num_correct:
+            correct_answer_attempts += 1
+            check_attempt_limit(correct_answer_attempts,num_correct,len(correct_answers),stem)
             # Construct the list that will be the correct answer
             correct_list_indices = random.sample(range(len(ranked_list)),list_length)
             correct_list_indices.sort()
@@ -295,14 +333,22 @@ def ranked_list_multiple_choice(points,stem,num_questions_desired,override_dupli
                 used_answers.append(correct_answer_string)
         
         # Generate the distractors, ensuring that each is unique
+        distractor_attempts = 0
         while len(distractors) < (5 - num_correct):
+            distractor_attempts += 1
+            check_attempt_limit(distractor_attempts,(5 - num_correct),len(distractors),stem)
             distractor_indices = random.sample(range(len(ranked_list)),list_length)
             # Ensure that the distractor_indices are not in the correct order by putting them in the
             # correct order, then shuffling them and comparing to the original order:
             distractor_indices.sort()
             shuffled_indices = distractor_indices[:]
             #print('shuffled_indices ',shuffled_indices)
+            shuffle_attempts = 0
             while (shuffled_indices == distractor_indices):
+                shuffle_attempts += 1
+                if shuffle_attempts > 100:
+                    raise Exception('Could not shuffle a ranked list selection of length ' + str(list_length) \
+                        + ' into an incorrect order. answer_list_length must be at least 2 so that an incorrect ordering exists.')
                 random.shuffle(shuffled_indices)
             distractor_indices = shuffled_indices[:]
             #print('distractor_indices ',distractor_indices)
@@ -388,8 +434,11 @@ def multiple_choice_matching(points,stem,num_questions_desired,override_duplicat
         raise Exception('number of desired questions not possible given number of possible combinations of distractors and solutions')
 
     # Generate the requested number of versions of this question
+    attempts = 0
     while len(unique_questions_generated) < num_questions_desired:
-        
+        attempts += 1
+        check_attempt_limit(attempts,num_questions_desired,len(unique_questions_generated),stem)
+
         correct_answers = [] # Compile the correct answers
         distractors = [] # Compile the distractors for this instance of the question
         used_answers = [] # Compile all sets of answers used, including both distractors and the correct answer
@@ -410,7 +459,10 @@ def multiple_choice_matching(points,stem,num_questions_desired,override_duplicat
         # random_mismatch_key = random.choice(list(pairs.keys()))
 
         # Choose the pairs of keys and values that will form the basis for the mismatched pairs
+        mismatch_attempts = 0
         while len(mismatches) < mismatches_needed:
+            mismatch_attempts += 1
+            check_attempt_limit(mismatch_attempts,mismatches_needed,len(mismatches),stem)
             # Choose the key that will form the basis for the mismatched pair
             random_mismatch_key_part1 = random.choice(list(pairs.keys()))
             # Now choose a new key that doesn't match the previous one, thereby guaranteeing that we get a mismatched pair
@@ -425,7 +477,10 @@ def multiple_choice_matching(points,stem,num_questions_desired,override_duplicat
 
         # Now generate the necessary number of matches. The pairings are chosen randomly, so for each pairing, check that 
         # it hasn't been used before in this question.
+        match_attempts = 0
         while len(matches) < (matches_needed):
+            match_attempts += 1
+            check_attempt_limit(match_attempts,matches_needed,len(matches),stem)
             random_key = random.choice(list(pairs.keys()))
             match_candidate = [random_key,random.choice(pairs[random_key])]
             if match_candidate not in used_answers:
@@ -537,8 +592,11 @@ def transit_graph(points,stem,num_questions_desired,override_duplicate_stem,plan
     #    if unique_answer_sets < num_questions_desired:
     #        raise Exception('number of desired questions not possible given number of distractors and solutions')
 
-    # Generate the requested number of versions of this question 
+    # Generate the requested number of versions of this question
+    attempts = 0
     while len(unique_questions_generated) < num_questions_desired:
+        attempts += 1
+        check_attempt_limit(attempts,num_questions_desired,len(unique_questions_generated),stem)
 
         # Shuffle the order of the planets provided so that the correct one is no longer first.
         # Record the new position of the correct planet.

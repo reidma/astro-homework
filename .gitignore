@@ -15,10 +15,10 @@ notes/
 generated_output/
 .images/
 
-# Generated images in images/; the HR_diagram source assets are tracked
+# Generated images in images/; source image assets referenced by
+# comprehensive_question_set.json are tracked
 images/*
-!images/HR_diagram.png
-!images/HR_diagram2.png
+!images/pexels-cat.jpg
 
 # ---------------------------------------------------------------------------
 # Standard Python ignores (GitHub template)

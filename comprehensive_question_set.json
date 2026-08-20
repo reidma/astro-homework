@@ -6,29 +6,48 @@
         {
             "question_type": "static_multiple_choice",
             "points": 1,
-            "stem": "Which of the following best describes the astrobiological significance of the Great Oxygenation Event?",
+            "explanatory note": "This is a standard multiple choice question, with a static stem that is the same among all versions.",
+            "stem": "Which of the following is a food?",
             "versions_requested": 5,
             "override_duplicate_stem": true,
             "static_multiple_choice":
             {
-                "correct_answers": ["It demonstrates that life itself can completely reshape the biosphere of a planet.",
-                    "It demonstrates that life is subject to major setbacks on a planetary scale.",
-                    "It shows that some species can adapt and flourish under conditions which would be toxic to other species.",
-                    "It shows that the course of evolution on a planet can be radically altered by extreme events."],
-                "distractors": ["It demonstrates that no species can live forever.",
-                    "It proves that natural selection is a complex process and that only the fittest survive.",
-                    "It shows that the average lifetime of most species is probably limited to between 40 and 60 million years.",
-                    "It demonstrates that the habitability of Earth-like planets is probably limited by Gamma Ray Bursts.",
-                    "It shows that, in solar systems lacking many asteroids, evolution should proceed without mass extinctions.",
-                    "It demonstrates that comets are capable of delivering most of the oxygen in a planet's atmosphere.",
-                    "It shows that climate change can, in extreme cases, sterilize a planet.",
-                    "It shows that even insects can be vulnerable to planetary-scale extinction events",
-                    "It shows that astronomical phenomena can shape the course of life on the surfaces of other planets."]
+                "correct_answers": ["cheese","lettuce","hotdog","lemon"],
+                "distractors": ["bicycle","laptop","pencil","towel","toaster","toothbrush"]
+            }
+        },
+        {
+            "question_type": "static_multiple_choice",
+            "points": 1,
+            "explanatory note": "This is a standard multiple choice question showcasing the ability to add an image. Images can be added to any question using the format shown here.",
+            "stem": "What is this a picture of?",
+            "versions_requested": 15,
+            "override_duplicate_stem": true,
+            "image": "images/pexels-cat.jpg",
+            "static_multiple_choice":
+            {
+                "correct_answers": ["A cat","A gray tabby","A cute animal"],
+                "distractors": ["A dog","A bird","A lizard","A bonobo","A wedge of cheese","A bicycle"]
+            }
+        },
+        {
+            "question_type": "multiple_answer",
+            "points": 1,
+            "explanatory note": "This is a multiple answer question, which allows for more than one correct answer. The number of correct answers is specified by the 'number_correct_options_desired' parameter. Sentence when authoring questions like this, you should remember to include an instruction to the student to select all answers that apply. The code will try to check for this, but it's your responsibility to make sure it is there.",
+            "stem": "Which of the following is NOT a conventionally accepted name for a stage in the life cycle of a star? Select all that apply.",
+            "override_duplicate_stem": true,
+            "versions_requested": 10,
+            "multiple_answer":
+            {
+                "correct_answers": ["green supergiant","brown dwarf","orange dwarf","proton star","white hole","ultranova"],
+                "distractors": ["red supergiant","white dwarf","red dwarf","blue supergiant","red giant","black hole","neutron star","horizontal branch star"],
+                "number_correct_options_desired": 2
             }
         },
         {
             "question_type": "multiple_choice_with_variables",
             "points": 1,
+            "explanatory note": "This is a multiple choice question with variables. The code will randomly select one of the variables from the list and insert it into the stem in place of the word 'variable'. The correct answers and distractors are also specified per-variable, so that the correct answer will always match the variable selected. So, for example, if the variable selected is 'red dwarf', the correct answers will be 'smaller', 'less massive', 'cooler', and 'longer-lived'.",
             "stem": "Compared to the Sun, a variable would be:",
             "versions_requested": 5,
             "override_duplicate_stem": true,
@@ -39,104 +58,39 @@
                 "distractors": [["bigger","more massive","hotter","shorter-lived"],["smaller","less massive","cooler","longer-lived"],["much bigger","much less massive","cooler","longer-lived"]]
             }
         },
-
-        {
-            "question_type": "static_multiple_choice",
-            "points": 1,
-            "stem": "The following image shows an H-R diagram. Each point corresponds to a star. Collectively, these stars represent all the stars known to lie within 330 light years of the Sun. Choose the most accurate statement, based on this diagram.",
-            "versions_requested": 15,
-            "override_duplicate_stem": true,
-            "image": "images/HR_diagram.png",
-            "static_multiple_choice":
-            {
-                "correct_answers": ["There are few stars near point B because stars in that region of the diagram have short lives compared to other stars.",
-                "The longest-lived main sequence stars in the diagram would be found near point E.",
-                "Stars near point C have already exhausted their nuclear fuel and ceased core fusion reactions.",
-                "A star like the Sun will ultimately wind up near point C.",
-                "As the universe ages, more stars will migrate to region C.",
-                "A star could only remain near point B millions of years, not billions of years.",
-                "Stars can remain near point E for hundreds of billions or trillions of years."
-                ],
-                "distractors": ["The diagram only shows main sequence stars.",
-                "Stars at point D would have shorter main-sequence lifetimes than stars at point B.",
-                "Stars at point D would have longer main-sequence lifetimes than stars at point E.",
-                "Stars at point B would have longer main-sequence lifetimes than stars at point E.",
-                "Most of the stars in the diagram appear near point D because stars at this position have the longest main-sequence lifetimes.",
-                "A star would remain at point A longer than at point C.",
-                "There are very few stars near point A in the diagram because these stars would be too faint to see.",
-                "There are very few stars near point A in the diagram because these stars would be too red to see.",
-                "There are few stars near point B because main sequence stars can't have that combination of temperature and luminosity.",
-                "As a star like the Sun ages, it will move in order from point A to B to C to D, and finally to point E."
-                ]
-
-            }
-        },
         {
             "question_type": "ordered_multiple_choice",
             "points": 1,
-            "stem": "Consider two main-sequence stars. Compared to a early_parameter star, a late_parameter star has a lower:",
+            "explanatory note": "This is an ordered multiple choice question. The parameters are listed in some logical order and the correct answers must match that order. When random versions are generated, early_parameter and late_parameter will be replaced with items randomly drawn from the list, in the correct order. The code attempts to correct for article mismatches, e.g. if the stem says 'a early_parameter' and the randomly selected parameter is 'apple', the code will automatically change the stem to say 'an apple'.",
+            "stem": "Compared to a early_parameter, a late_parameter has a greater:",
             "versions_requested": 5,
             "override_duplicate_stem": true,
             "ordered_multiple_choice":
             {
-                "parameters": ["O","B","A","F","G","K","M"],
-                "correct_answers": ["surface temperature","mass","radius"],
-                "distractors": ["lifetime","orbital period","semi-major axis","redshift","age","metallicity","blueshift"]
+                "parameters": ["fruit fly","mouse","cat","elephant","bowhead whale"],
+                "correct_answers": ["lifespan","mass","size"],
+                "distractors": ["color","number of legs","number of eyes","number of noses"]
             }
         },
-        {
-            "question_type": "ordered_multiple_choice",
-            "points": 1,
-            "stem": "Consider the following HR diagram which shows all known stars within 330 light years of the Sun. Compared to a star at point late_parameter, a star at point early_parameter would have a lower:",
-            "versions_requested": 2,
-            "override_duplicate_stem": true,
-            "image": "images/HR_diagram2.png",
-            "ordered_multiple_choice":
-            {
-                "parameters": ["A","B","C"],
-                "correct_answers": ["radius","luminosity","mass"],
-                "distractors": ["surface temperature","age","redshift","distance","metallicity"]
-            }
-        },
-        {
-            "question_type": "ordered_multiple_choice",
-            "points": 1,
-            "stem": "Which of the following statements is CORRECT?",
-            "versions_requested": 2,
-            "override_duplicate_stem": true,
-            "ordered_multiple_choice":
-            {
-                "parameters": ["Mars-sized","Super-Earth","Jovian","Super-Jupiter"],
-                "correct_answers": ["A early_parameter planet would be harder to detect by the transit method than a late_parameter planet.",
-                "early_parameter planets typically have lower masses than late_parameter planets.",
-                "early_parameter planets typically have lower concentrations of hydrogen in their atmospheres than late_parameter planets."
-                ],
-                "distractors": ["A early_parameter planet would be more likely to have a thick atmosphere than a late_parameter planet.",
-                "A early_parameter planet is more likely to have a strong magnetic field than a late_parameter planet.",
-                "early_parameter planets are likely to have more moons than late_parameter planets.",
-                "early_parameter planets are more likely to have thick atmospheres than late_parameter planets.",
-                "early_parameter planets orbit close to their parent stars, while late_parameter planets orbit far from their parent stars."
-                ]
-            }
-        },
-        {
-            "question_type": "ordered_multiple_choice",
-            "points": 1,
-            "stem": "Compared to an early_parameter, a late_parameter is:",
-            "versions_requested": 20,
-            "override_duplicate_stem": true,
-            "ordered_multiple_choice":
-            {
-                "parameters": ["ostrich","mouse","ant","bacterium"],
-                "correct_answers": ["smaller","less massive"],
-                "distractors": ["bigger","older","more massive","redder","nicer","rounder","taller"]
-            }
-        },
-
-
         {
             "question_type": "ranked_list_multiple_choice",
             "points": 1,
+            "explanatory note": "For this question, you supply a list that is ordered according to some logic. The code will randomly generate 5 lists of length answer_list_length, of which num_correct will be ordered correctly. The student must select the list that is ordered correctly. Ideally the number of items in ranked_list should be significantly larger than answer_list_length.",
+            "stem": "Which of the following lists correctly orders these objects by size, from smallest to largest?",
+            "versions_requested": 10,
+            "override_duplicate_stem": true,
+            "ranked_list_multiple_choice":
+            {
+                "ranked_list": ["Pluto","the Moon","Earth","Jupiter","the Sun","the solar system","the Milky Way galaxy","the Local Group","the universe"],
+                "answer_list_length": 4,
+                "num_correct": 1,
+                "force_multiple_choice": false
+            }
+        },
+        {
+            "question_type": "ranked_list_multiple_choice",
+            "points": 1,
+            "explanatory note": "This question is identical to the previous one, but emphasizes the possibility of creating multiple correct answers, controlled by num_correct.",
             "stem": "Which of the following lists correctly orders these objects by size, from smallest to largest? Select all that apply.",
             "versions_requested": 10,
             "override_duplicate_stem": true,
@@ -151,18 +105,18 @@
         {
             "question_type": "multiple_choice_matching",
             "points": 1,
-            "stem": "Which of the following are INCORRECT pairings of a geologic eon with an event taking place primarily during that eon? Select all that apply.",
+            "explanatory note": "For this type of question, you supply items and things that match those items, such as descriptors or properties. If answer_match_or_mismatch is set to 'match', the correct answer will be an answer(s) that correctly pairs an item its property. This question has a serious potential logic problem you must be aware of: each list must contain properties that uniquely match the item they are paired with. In the example below, all of the properties of 'cat' pertain only to cats. If you were to supply a property that applied to multiple items, such as putting 'mammal', in the 'cat' list, this would lead to logic errors where the pairing of 'mammal' with 'dolphin' would be marked incorrect. This cannot currently be remedied by putting 'mammal' in both lists. Therefore, you must make sure that the properties you supply are unique to the items they are paired with. As with other questions, there can be multiple correct answers, controlled by num_correct, and you should be careful to add the appropriate text to the stem, e.g. 'Select all that apply'.",
+            "stem": "Which of the following animals is correctly paired with one of its characteristics? Select all that apply.",
             "versions_requested": 20,
             "override_duplicate_stem": true,
             "multiple_choice_matching":
             {
-                "answer_match_or_mismatch": "mismatch",
+                "answer_match_or_mismatch": "match",
                 "pairs":
                     {
-                        "Hadean": ["The formation of Earth", "Earth develops an atmosphere","The formation of the Moon","Earth's oceans begin to form","Earliest chemical (and disputed) evidence for the origin of life"],
-                        "Archean": ["The formation of the first single-celled lifeforms","The first conclusive signs of life on Earth","Stromatolites proliferate across Earth"],
-                        "Proterozoic": ["First definite signs of eukaryotic life","Great Oxygenation Event","First definite signs of multicellular life"],
-                        "Phanerozoic": ["Life migrates onto land","The End-Permian mass extinction","The Cambrian explosion","The first humans evolve","The first dinosaurs evolve","The first trilobites evolve"]
+                        "Cat": ["feline","furry","common housepet"],
+                        "Dolphin": ["gray","aquatic","can dive to hundreds of meters"],
+                        "Flamingo": ["pink","egg-laying","bird"]
                     },
                 "num_correct": 3,
                 "force_multiple_choice": false
@@ -171,26 +125,28 @@
         {
             "question_type": "multiple_choice_matching",
             "points": 1,
-            "stem": "Which of the following are CORRECT pairings of a type of star and its description? Select all that apply.",
+            "explanatory note": "This is a multiple choice matching question, but with the answer_match_or_mismatch parameter set to 'mismatch'. This means that the correct answer will be an answer that incorrectly pairs an item with its property. The same logic problem described in the previous question applies here as well.",
+            "stem": "Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.",
             "versions_requested": 20,
             "override_duplicate_stem": true,
             "multiple_choice_matching":
             {
-                "answer_match_or_mismatch": "match",
+                "answer_match_or_mismatch": "mismatch",
                 "pairs":
                     {
-                        "Red Giant": ["Has already left the main sequence","Has a surface temperature between 3000 and 5000 K","Has a luminosity larger than that of the Sun"],
-                        "White Dwarf": ["Radius is almost always between 0.01 and 0.1 times that of the Sun","Has a surface temperature between 8000 and 10000 K","Has a luminosity smaller than that of the Sun"],
-                        "luminosity class V star": ["Currently fusing hydrogen in its core","The same type of star as the Sun is today"]                    
+                        "Cat": ["feline","furry","common housepet"],
+                        "Dolphin": ["gray","aquatic","can dive to hundreds of meters"],
+                        "Flamingo": ["pink","egg-laying","bird"]
                     },
-                "num_correct": 2,
+                "num_correct": 3,
                 "force_multiple_choice": false
             }
         },
         {
             "question_type": "numeric_question",
             "points": 2,
-            "stem": "**This is a tricky question, so we made it worth more points.** Consider a spacecraft capable of traveling at par0 percent of the speed of light. How many times could such a spacecraft cross a galaxy par1 hundred thousand light years in diameter within par2 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.",
+            "explanatory note": "This is a numeric question, which allows for a numeric answer. The answer is calculated using the formula specified in the 'formula' parameter, which can include variables specified in the 'parameters' parameter. The parameters are randomly selected from the ranges specified in the 'parameters' parameter. The precision of the answer is controlled by the 'percent_precision' parameter, so percent_precision of 5 means the answer has to be within 5% of the value specified by the formula to be graded as correct. Note that the parameter ranges are sometimes confusing: here, parameter 0 ranges from 8 to 23, parameter 1 ranges from 0.5 to 2.0, and parameter 2 ranges from 600 to 5000. Its best to include text indicating to students how they should enter their answers, e.g. with or without units, in whole numbers or scientific notation, etc.",
+            "stem": "Consider a spacecraft capable of traveling at par0 percent of the speed of light. How many times could such a spacecraft cross a galaxy par1 hundred thousand light years in diameter within par2 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.",
             "override_duplicate_stem": false,
             "versions_requested": 10,
             "numeric_question":
@@ -201,21 +157,9 @@
             }
         },
         {
-            "question_type": "multiple_answer",
-            "points": 1,
-            "stem": "Which of the following is NOT a conventionally accepted name for a stage in the life cycle of a star? Select all that apply.",
-            "override_duplicate_stem": true,
-            "versions_requested": 10,
-            "multiple_answer":
-            {
-                "correct_answers": ["green supergiant","brown dwarf","orange dwarf","proton star","white hole","ultranova"],
-                "distractors": ["red supergiant","white dwarf","red dwarf","blue supergiant","red giant","black hole","neutron star","horizontal branch star"],
-                "number_correct_options_desired": 2
-            }
-        },
-        {
             "question_type": "transit_graph",
             "points": 1,
+            "explanatory note": "This question relies on the ability of the code to generate various kinds of transit graphs. In this question, the zoom_level is set to 'multi_transit', which means that the question will generate graphs each of which shows multiple transits. That is, it'll be a zoomed-out light curve spanning multiple orbital periods. Use planet_parameters to specify the properties of the planets you want to appear in the light curve. If you specify a range for a property, the code will randomly select a value in that range. The focus_parameter determines how the question is graded. In this case, it is set to tagged_correct, which means that the student is expected to identify which planet this stem is asking about. In this specific case, it's asking about the planet with the largest radius. See the next question for other possibilities for focus_parameter. The graph parameters control the noise level and number of points in the light curve. As with the planetary properties, you can either specify a fixed value as is done here for the noise_level, or specify a range and the code will randomly select a value in the range specified for each parameter. You should manually review the generated graphs for clarity before releasing the question to students; because they are generated randomly, sometimes the graphs are a bit crowded and difficult to interpret.",
             "stem": "Which of these planets has the largest radius?",
             "versions_requested": 5,
             "override_duplicate_stem": true,
@@ -236,6 +180,7 @@
         {
             "question_type": "transit_graph",
             "points": 1,
+            "explanatory note": "This question asks the student to count the number of planets represented in the graph. The focus_parameter is set to 'num_planets', which means the student needs to identify the correct number of planets.",
             "stem": "How many planets are represented by this graph??",
             "versions_requested": 5,
             "override_duplicate_stem": true,
@@ -256,6 +201,7 @@
         {
             "question_type": "transit_graph",
             "points": 1,
+            "explanatory note": "This question asks the student to identify which planet has the largest radius. The focus_parameter is set to 'tagged_correct', which means the student needs to identify the correct planet based on the properties specified in planet_parameters. In this case, one of the planets is tagged as 'correct', and that is the one with the largest radius. The difference from the previous questions is that here the zoom_level is set to 'single_transit', which means the graph will zoom in on a single transit, with one transit of each planet overlaid on one another.",
             "stem": "Which of the following light curves shows the planet with the largest radius?",
             "versions_requested": 5,
             "override_duplicate_stem": true,
@@ -277,6 +223,7 @@
         {
             "question_type": "transit_graph",
             "points": 1,
+            "explanatory note": "This question asks the student to identify the radius of a planet numerically. It shows a graph of a single transit of a single planet and the student is expected to determine the radius. The radius is given by planet_radius, so that will be the correct answer. The distractors are generated by multiplying the correct answer by the values in distractor_multipliers.",
             "stem": "What is the radius of the exoplanet shown in the following light curve?",
             "versions_requested": 3,
             "override_duplicate_stem": true,
