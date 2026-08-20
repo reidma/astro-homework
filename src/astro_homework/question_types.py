@@ -639,7 +639,11 @@ def transit_graph(points,stem,num_questions_desired,override_duplicate_stem,plan
             # Plot the graph for this question
             if not os.path.exists(output_image_path):
                 os.makedirs(output_image_path)
-            image_file = output_image_path+image_string+'_'+str(len(unique_questions_generated))+'.png'
+            # The graph is saved under the output path, but the markdown file lives in the
+            # output path too, so it refers to the image by a path relative to itself.
+            image_basename = image_string+'_'+str(len(unique_questions_generated))+'.png'
+            image_file = os.path.join(output_image_path,image_basename)
+            image_reference = os.path.join('images',image_basename)
             print("Creating image file: ",image_file)
             generate_transit_graph(fixed_planet_parameters,fixed_graph_parameters,zoom_level,labels,image_file)
             
@@ -651,5 +655,5 @@ def transit_graph(points,stem,num_questions_desired,override_duplicate_stem,plan
 
             previous_answer_sets.append(new_set)
             unique_questions_generated.append(format_multiple_choice(\
-                str(len(unique_questions_generated)+1),points,stem_with_blanks,correct_answer[0],distractors,image_file))
+                str(len(unique_questions_generated)+1),points,stem_with_blanks,correct_answer[0],distractors,image_reference))
     return unique_questions_generated

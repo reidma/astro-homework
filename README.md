@@ -32,16 +32,18 @@ For example, to generate the included comprehensive example:
 uv run astro-homework comprehensive_question_set.json .
 ```
 
-This produces two things:
+This writes two things to the output path (here, the current directory):
 
-* A markdown file named after the quiz (here, `Comprehensive_Question_Set.md`), written to the **current directory**.
-* Any generated images, written to an `images/` subdirectory of the **output path** argument.
+* A markdown file named after the quiz (here, `Comprehensive_Question_Set.md`).
+* Any generated images, in an `images/` subdirectory.
 
-The markdown file refers to the images by relative path, so run text2qti from the same directory that holds both:
+The markdown file refers to the images by paths relative to itself, so run text2qti from the output path:
 
 ```
 text2qti Comprehensive_Question_Set.md
 ```
+
+If your questions include images of your own (via the `image` field), give their paths relative to the output path as well, and make sure the files are there before running text2qti.
 
 This generates a `.zip` file in QTI format, suitable for upload to your LMS.
 

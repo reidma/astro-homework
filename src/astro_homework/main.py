@@ -46,15 +46,16 @@ def generate_questions(input_json_file, output_path):
         os.makedirs(output_path)
 
     # Check that the image directory exists and if not, create it
-    output_image_path = os.path.join(output_path if output_path != '.' else '', 'images/')
+    output_image_path = os.path.join(output_path, 'images/')
     if not os.path.exists(output_image_path):
         os.makedirs(output_image_path)
 
-    # The output markdown file is named after the quiz. Note that it is written to
-    # the current directory, which is not necessarily the same place as the output
-    # path, where the images go.
+    # The output markdown file is named after the quiz and written to the output path,
+    # alongside the images directory. The image references inside it are paths relative
+    # to the markdown file itself, so text2qti should be run from the output path.
     markdown_filename = str(quiz_data_from_file['quiz_name']).replace(' ', '_') + '.md'
-    with open(markdown_filename, 'w') as markdown_output_file:
+    markdown_output_location = os.path.join(output_path, markdown_filename)
+    with open(markdown_output_location, 'w') as markdown_output_file:
         markdown_output_file.write('Quiz title: ' + str(quiz_data_from_file['quiz_name']) + '\n')
         if quiz_description:
             markdown_output_file.write('Quiz description: ' + quiz_description + '\n')
@@ -135,8 +136,8 @@ def generate_questions(input_json_file, output_path):
 
     print("*******************************************************")
     print("Finished processing questions.")
-    print("\nFinished writing questions to file: " + markdown_filename)
-    print("\n->Run 'text2qti " + markdown_filename + "' to convert the markdown file to a QTI file that can be imported into your LMS.")
+    print("\nFinished writing questions to file: " + markdown_output_location)
+    print("\n->Run 'text2qti " + markdown_filename + "' from the output directory to convert the markdown file to a QTI file that can be imported into your LMS.")
 
 
 def main():
