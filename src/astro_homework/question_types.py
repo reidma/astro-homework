@@ -70,14 +70,14 @@ def multiple_answer(points,stem,num_questions_desired,override_duplicate_stem,co
             previous_answer_sets.append(new_set)
             unique_questions_generated.append(format_multiple_answer(\
                 str(len(unique_questions_generated)+1),points,stem_with_blanks,correct_answers,distractors,image))
-            #print(unique_questions_generated)
     return unique_questions_generated
 
 def static_multiple_choice(points,stem,num_questions_desired,override_duplicate_stem,correct_options,incorrect_options,image=None):
-
-    # This question type is a traditional multiple choice: a static stem with one correct answer and four distractors.
-    # Answers are randomly chosen from user-provided lists of strings. If there is only one possible correct answer, 
-    #there need to be a large number of distractors to be able to generate a sufficient number of random variations of the question.
+    '''A traditional multiple choice question: a static stem with one correct answer and
+    four distractors. Answers are randomly chosen from user-provided lists of strings.
+    If there is only one possible correct answer, there need to be a large number of
+    distractors to be able to generate a sufficient number of random variations of the
+    question.'''
 
     # A list to keep track of sets of answers previously used so we don't duplicate them
     previous_answer_sets = []
@@ -118,16 +118,17 @@ def static_multiple_choice(points,stem,num_questions_desired,override_duplicate_
             previous_answer_sets.append(new_set)
             unique_questions_generated.append(format_multiple_choice(\
                 str(len(unique_questions_generated)+1),points,stem_with_blanks,correct_answer[0],distractors,image))
-            #print(unique_questions_generated)
     return unique_questions_generated
 
 def multiple_choice_with_variables(points,stem,num_questions_desired,override_duplicate_stem,variables,correct_options,incorrect_options,image=None):
-
-    # This question type is a multiple choice question in which there are variables in either or both of the stem and 
-    # the answers. Technically, this is a superset of static multiple choice questions, and could be 
-    # used as such, but I am keeping them separate to ensure that authoring static questions is as 
-    # straightforward as possible. In this case, the parameter list provided is assumed to be
-    # sequential. The variable names are var0, var1, var2, etc. and will be automatically substituted.
+    '''A multiple choice question in which the word "variable" acts as a placeholder in
+    the stem and the answers. For each version, one variable is drawn from the supplied
+    list and substituted wherever the placeholder appears. The correct_options and
+    incorrect_options lists must be ordered in the same way as the variables list, so
+    that the first set of options corresponds to the first variable, and so on.
+    Technically, this is a superset of static multiple choice questions, and could be
+    used as such, but I am keeping them separate to ensure that authoring static
+    questions is as straightforward as possible.'''
 
     # A list to keep track of sets of answers previously used so we don't duplicate them
     previous_answer_sets = []
@@ -142,8 +143,7 @@ def multiple_choice_with_variables(points,stem,num_questions_desired,override_du
         attempts += 1
         check_attempt_limit(attempts,num_questions_desired,len(unique_questions_generated),stem)
         # Pick a random variable for inclusion in the stem:
-        variable_indices = [i for i in range(0,len(variables))]
-        chosen_variable_index = random.choice(variable_indices)
+        chosen_variable_index = random.choice(range(len(variables)))
         chosen_variable = variables[chosen_variable_index]
 
         # Substitute the chosen variable into the stem using correct_articles to ensure that the article in front of it is correct:
@@ -157,10 +157,6 @@ def multiple_choice_with_variables(points,stem,num_questions_desired,override_du
 
         subbed_correct_options = [correct_articles(answer,"variable",chosen_variable) for answer in locally_correct_options]
         subbed_incorrect_options = [correct_articles(answer,"variable",chosen_variable) for answer in locally_incorrect_options]
-
-        print(subbed_stem)
-        print(subbed_correct_options)
-        print(subbed_incorrect_options)
 
         # Select the distractors randomly from among the incorrect answers
         distractors = random.sample(subbed_incorrect_options,4)
@@ -187,7 +183,6 @@ def multiple_choice_with_variables(points,stem,num_questions_desired,override_du
             previous_answer_sets.append(new_set)
             unique_questions_generated.append(format_multiple_choice(\
                 str(len(unique_questions_generated)+1),points,stem_with_blanks,correct_answer[0],distractors,image))
-            #print(unique_questions_generated)
     return unique_questions_generated
 
 
@@ -213,10 +208,6 @@ def ordered_multiple_choice(points,stem,num_questions_desired,override_duplicate
     and answers containing none. '''
     unique_answer_sets = len(correct_options)*math.comb(len(incorrect_options),4)*math.comb(len(parameters),2)
 
-    # print(num_questions_desired,unique_answer_sets)
-    # print(len(correct_options))
-    # print(math.comb(len(incorrect_options),4))
-    # print(math.comb(len(parameters),2))
 
     if unique_answer_sets < num_questions_desired:
         raise Exception('number of desired questions not possible given number of distractors and solutions')
@@ -230,11 +221,8 @@ def ordered_multiple_choice(points,stem,num_questions_desired,override_duplicate
         # Select the parameters we will use
         parameter_indices = [i for i in range(0,len(parameters))]
         chosen_parameters = sorted(random.sample(parameter_indices,2))
-        # print(chosen_parameters)
         early_parameter = parameters[chosen_parameters[0]]
-        # print(early_parameter)
         late_parameter = parameters[chosen_parameters[1]]
-        # print(late_parameter)
         
         # Select the distractors randomly from among the incorrect answers
         distractors = random.sample(incorrect_options,4)
@@ -274,7 +262,6 @@ def ordered_multiple_choice(points,stem,num_questions_desired,override_duplicate
             previous_answer_sets.append(new_set)
             unique_questions_generated.append(format_multiple_choice(\
                 str(len(unique_questions_generated)+1),points,stem_with_blanks,subbed_correct_answer[0],subbed_distractors,image))
-            #print(unique_questions_generated)
     return unique_questions_generated
 
 def ranked_list_multiple_choice(points,stem,num_questions_desired,override_duplicate_stem,ranked_list,list_length,num_correct,force_multiple_choice=False,image=None):
@@ -294,10 +281,6 @@ def ranked_list_multiple_choice(points,stem,num_questions_desired,override_dupli
     unique_incorrect_answers = math.perm(len(ranked_list),list_length) - unique_correct_answers
     unique_answer_sets = unique_correct_answers*math.comb(unique_incorrect_answers,4)
 
-    # print(num_questions_desired,unique_answer_sets)
-    # print(len(correct_options))
-    # print(math.comb(len(incorrect_options),4))
-    # print(math.comb(len(parameters),2))
 
     if unique_answer_sets < num_questions_desired:
         raise Exception('number of desired questions not possible given list length for this ranked list question')
@@ -321,8 +304,6 @@ def ranked_list_multiple_choice(points,stem,num_questions_desired,override_dupli
             # Construct the list that will be the correct answer
             correct_list_indices = random.sample(range(len(ranked_list)),list_length)
             correct_list_indices.sort()
-            # print(ranked_list[0])
-            # print(correct_list_indices)
             correct_answer = [ranked_list[correct_list_index] for correct_list_index in correct_list_indices]
             correct_answer_string = ', '.join(str(answer) for answer in correct_answer)
             # Add this answer to the list of options being used for this question. 
@@ -342,7 +323,6 @@ def ranked_list_multiple_choice(points,stem,num_questions_desired,override_dupli
             # correct order, then shuffling them and comparing to the original order:
             distractor_indices.sort()
             shuffled_indices = distractor_indices[:]
-            #print('shuffled_indices ',shuffled_indices)
             shuffle_attempts = 0
             while (shuffled_indices == distractor_indices):
                 shuffle_attempts += 1
@@ -351,13 +331,9 @@ def ranked_list_multiple_choice(points,stem,num_questions_desired,override_dupli
                         + ' into an incorrect order. answer_list_length must be at least 2 so that an incorrect ordering exists.')
                 random.shuffle(shuffled_indices)
             distractor_indices = shuffled_indices[:]
-            #print('distractor_indices ',distractor_indices)
 
             distractor_candidate = [ranked_list[distractor_list_index] for distractor_list_index in distractor_indices]
-            #print('distractor candidate ',distractor_candidate)
             distractor_candidate_string = ', '.join(str(answer) for answer in distractor_candidate)
-            #print('distractor candidate string ',distractor_candidate_string)
-            #print('used answers ',used_answers)
             if distractor_candidate_string not in used_answers:
                 distractors.append(distractor_candidate_string)
                 used_answers.append(distractor_candidate_string)
@@ -390,11 +366,10 @@ def ranked_list_multiple_choice(points,stem,num_questions_desired,override_dupli
     return unique_questions_generated  
 
 def multiple_choice_matching(points,stem,num_questions_desired,override_duplicate_stem,pairs,num_correct,answer_match_or_mismatch,force_multiple_choice=False,image=None):
-
-    # Given a list of pairs of items, choose the ones that either do or do not match.
-    # For example, each pair could consist of a geologic eon and an event 
-    # supposed to have occurred during that eon. Students pick the one that is an incorrect 
-    # pairing. Whether the correct answer is a match or a mismatch must be specified.
+    '''Given a list of pairs of items, choose the ones that either do or do not match.
+    For example, each pair could consist of a geologic eon and an event supposed to have
+    occurred during that eon. Students pick the one that is an incorrect pairing.
+    Whether the correct answer is a match or a mismatch must be specified.'''
 
     # A list to keep track of sets of answers previously used so we don't duplicate them
     previous_answer_sets = []
@@ -455,9 +430,6 @@ def multiple_choice_matching(points,stem,num_questions_desired,override_duplicat
         else:
             raise Exception('Could not calculate necessary number of matches and mismatches for multiple choice matching question. Check JSON file.')
         
-        # Choose the key that will form the basis for the mismatched pair, which will be the correct answer:
-        # random_mismatch_key = random.choice(list(pairs.keys()))
-
         # Choose the pairs of keys and values that will form the basis for the mismatched pairs
         mismatch_attempts = 0
         while len(mismatches) < mismatches_needed:
@@ -502,7 +474,6 @@ def multiple_choice_matching(points,stem,num_questions_desired,override_duplicat
             # Override stem deduplication if specified in JSON file
             if override_duplicate_stem:
                 stem_with_blanks = add_blank_characters(stem,len(unique_questions_generated))
-                #print(stem,len(unique_questions_generated))
             else:
                 stem_with_blanks = stem
             
@@ -539,14 +510,10 @@ def numeric_question(points,stem,num_questions_desired,override_duplicate_stem,f
     must be larger than 1E-4. All values lower than that will be interpreted as zero. So, 
     ensure that appropriate units are chosen such that the answer is larger than 1E-4 and 
     that students are given necessary instructions about how to express their answers."""
-    # print(stem,correct_answer,parameters,num_questions_desired)
     unique_questions_generated = []
 
     # Generate the requested number of versions of this question
-    while len(unique_questions_generated) < num_questions_desired:    
-        # correct_answer = 
-        #print(input_parameters)
-        # par = []
+    while len(unique_questions_generated) < num_questions_desired:
 
         # Generate the random parameters for this instance of the question
         par = [round(random.randint(input_parameters[0][i], input_parameters[1][i])) 
@@ -559,13 +526,9 @@ def numeric_question(points,stem,num_questions_desired,override_duplicate_stem,f
         for j in range(0,len(par)):
             parameter_name = "par"+str(j)
             revised_stem  = re.sub(parameter_name,str(par[j]),revised_stem)
-            # print(revised_stem)
         # Calculate the correct answer based on the formula supplied in the JSON file
-        # correct_answer = par[0]+par[1]
-        # print(par,formula)
         correct_answer = round_sigfigs(eval(formula),3)
         answer_precision = correct_answer*percent_precision/100.0
-        #print(correct_answer,answer_precision)
         unique_questions_generated.append(format_numeric_question((len(unique_questions_generated)+1),\
             points,revised_stem,correct_answer,answer_precision,image))
 
@@ -587,10 +550,10 @@ def transit_graph(points,stem,num_questions_desired,override_duplicate_stem,plan
     # Is used to decide when we are done generating questions.
     unique_questions_generated = []
 
-    # Calculate the number of possible versions of this question
-    #    unique_answer_sets = len(correct_options)*math.comb(len(incorrect_options),4)
-    #    if unique_answer_sets < num_questions_desired:
-    #        raise Exception('number of desired questions not possible given number of distractors and solutions')
+    # Unlike the other question types, we don't try to calculate the number of possible
+    # versions up front here. The planet parameters are drawn from continuous ranges, so
+    # in practice there is no meaningful limit. If a question really cannot be generated,
+    # the attempt limit below will stop it with an error.
 
     # Generate the requested number of versions of this question
     attempts = 0
@@ -612,18 +575,12 @@ def transit_graph(points,stem,num_questions_desired,override_duplicate_stem,plan
         fixed parameters defining a specific planet. So we go through the list of planet parameters provided
         and, if a range is provided, than we choose a specific value for this instance of the question.'''
         fixed_planet_parameters = [dict() for x in range(len(planet_parameters))]
-        # print("Fixed planet parameters:\n", fixed_planet_parameters)
         for i in range(len(planet_parameters)):
-            # print(planet_parameters[i])
             for planet_parameter_key in planet_parameters[i]:
                 if type(planet_parameters[i][planet_parameter_key]) is list:
                     fixed_planet_parameters[i][planet_parameter_key] = random.uniform(planet_parameters[i][planet_parameter_key][0],planet_parameters[i][planet_parameter_key][1])
                 else:
                     fixed_planet_parameters[i][planet_parameter_key] = planet_parameters[i][planet_parameter_key]
-        #print("\n\n Fixed planet parameters:\n", fixed_planet_parameters)
-        # print('----- NEW QUESTION ----')
-        # print('Fixed planet parameters:')
-        # print(fixed_planet_parameters)
         fixed_graph_parameters = {}
         for graph_parameter_key in graph_parameters:
             if type(graph_parameters[graph_parameter_key]) is list:
@@ -695,5 +652,4 @@ def transit_graph(points,stem,num_questions_desired,override_duplicate_stem,plan
             previous_answer_sets.append(new_set)
             unique_questions_generated.append(format_multiple_choice(\
                 str(len(unique_questions_generated)+1),points,stem_with_blanks,correct_answer[0],distractors,image_file))
-            # print(unique_questions_generated)
     return unique_questions_generated
