@@ -13,6 +13,7 @@ dependencies = [
     "inflect>=7.0",
     "matplotlib>=3.8",
     "numpy>=1.26",
+    "pretty-hr-diagram",
     # batman-package imports distutils at runtime, which was removed from the
     # standard library in Python 3.12; setuptools provides a replacement.
     "setuptools>=69; python_version >= '3.12'",
@@ -36,3 +37,6 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/astro_homework"]
+
+[tool.uv.sources]
+pretty-hr-diagram = { git = "https://github.com/reidma/pretty-hr-diagram", rev = "v1.0.0" }
