@@ -2,6 +2,7 @@ import argparse
 import json
 import os
 import shutil
+import warnings
 
 from .question_types import (
     static_multiple_choice,
@@ -61,6 +62,27 @@ def generate_questions(input_json_file, output_path):
     # to the markdown file itself, so text2qti should be run from the output path.
     markdown_filename = str(quiz_data_from_file['quiz_name']).replace(' ', '_') + '.md'
     markdown_output_location = os.path.join(output_path, markdown_filename)
+
+    # Collect any warnings raised while the questions are generated, so that they can
+    # all be shown together at the end of the run instead of getting lost among the
+    # progress messages.
+    with warnings.catch_warnings(record=True) as caught_warnings:
+        warnings.simplefilter("always")
+        write_quiz(markdown_output_location, quiz_data_from_file, quiz_description, output_image_path)
+
+    print("*******************************************************")
+    print("Finished processing questions.")
+    print("\nFinished writing questions to file: " + markdown_output_location)
+    print("\n->Run 'text2qti " + markdown_filename + "' from the output directory to convert the markdown file to a QTI file that can be imported into your LMS.")
+
+    if caught_warnings:
+        print("\n*******************************************************")
+        print("WARNINGS - please review these before using the quiz:")
+        for caught_warning in caught_warnings:
+            print("\n- " + str(caught_warning.message))
+
+
+def write_quiz(markdown_output_location, quiz_data_from_file, quiz_description, output_image_path):
     with open(markdown_output_location, 'w') as markdown_output_file:
         markdown_output_file.write('Quiz title: ' + str(quiz_data_from_file['quiz_name']) + '\n')
         if quiz_description:
@@ -145,11 +167,6 @@ def generate_questions(input_json_file, output_path):
 
             if question['versions_requested'] > 1:
                 markdown_output_file.write("\nEND_GROUP\n")
-
-    print("*******************************************************")
-    print("Finished processing questions.")
-    print("\nFinished writing questions to file: " + markdown_output_location)
-    print("\n->Run 'text2qti " + markdown_filename + "' from the output directory to convert the markdown file to a QTI file that can be imported into your LMS.")
 
 
 def main():
