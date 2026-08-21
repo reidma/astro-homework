@@ -9,11 +9,14 @@ from hr_diagram import plot_hr_diagram
 def generate_hr_question_graph(point_positions,diagram_parameters,filename):
     # Draw an HR diagram with the question's points marked on it in red. The
     # points are labelled A, B, C, ... automatically by the library. Any option
-    # accepted by plot_hr_diagram can be set through diagram_parameters; the
-    # defaults below choose a light background and a lower resolution than the
-    # library's own, both of which suit questions bound for a learning
-    # management system.
-    plot_parameters = {'dpi': 110, 'dark': False}
+    # accepted by plot_hr_diagram can be set through diagram_parameters,
+    # including all of its show_* feature toggles. The defaults below differ
+    # from the library's own: a lower resolution to keep quiz files a
+    # reasonable size, and the mass/lifetime annotations and constant-radius
+    # lines turned off, since they can give away the answer or clutter a
+    # question-sized image.
+    plot_parameters = {'dpi': 77, 'dark': True,
+        'show_ms_annotations': False, 'show_radius_lines': False}
     plot_parameters.update(diagram_parameters)
     # These three are managed here and can't be overridden by the question file.
     for reserved_key in ('points','savepath','show'):
