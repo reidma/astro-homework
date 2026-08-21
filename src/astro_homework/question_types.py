@@ -2,9 +2,10 @@ import random
 import math
 import re
 import os
+import warnings
 from .formatting import format_multiple_choice, format_numeric_question, format_multiple_answer
 from .utilities import add_blank_characters, correct_articles, round_sigfigs, select_random_items_from_list, get_image_filename, check_all_that_apply, evaluate_formula
-from .make_graphs import generate_transit_graph
+from .make_graphs import generate_transit_graph, generate_hr_question_graph
 
 # Generous ceiling on candidate-generation attempts, per unique item needed.
 # Attempts are cheap, so this is far more than any feasible question requires,
@@ -655,6 +656,146 @@ def transit_graph(points,stem,num_questions_desired,override_duplicate_stem,plan
 
             previous_answer_sets.append(new_set)
             previous_planet_parameters.append(fixed_planet_parameters)
+            unique_questions_generated.append(format_multiple_choice(\
+                str(len(unique_questions_generated)+1),points,stem_with_blanks,correct_answer[0],distractors,image_reference))
+    return unique_questions_generated
+
+def draw_within_range(value):
+    # A diagram point property can be a fixed number or a [low, high] range.
+    if isinstance(value,list):
+        return random.uniform(min(value),max(value))
+    return value
+
+def draw_within_log_range(value):
+    # As above, but drawn uniformly in the logarithm, which is appropriate for
+    # quantities like luminosity that span many powers of ten. Drawing linearly
+    # would bunch the points towards the top of their regions on a log axis.
+    if isinstance(value,list):
+        low = min(value)
+        high = max(value)
+        if low <= 0:
+            raise Exception('Ranges drawn logarithmically (like luminosity) must be positive')
+        return 10**random.uniform(math.log10(low),math.log10(high))
+    return value
+
+def warn_about_overlapping_regions(diagram_points,stem):
+    # Two points whose regions overlap, or even just share a boundary, can be drawn
+    # in positions that make the question ambiguous: a distractor could land in the
+    # same part of the diagram as the correct answer. Warn the author when that is
+    # possible. Fixed values are treated as ranges of zero width.
+    def as_range(value):
+        if isinstance(value,list):
+            return (min(value),max(value))
+        return (value,value)
+    for i in range(len(diagram_points)):
+        for j in range(i+1,len(diagram_points)):
+            teff_i = as_range(diagram_points[i]['teff'])
+            teff_j = as_range(diagram_points[j]['teff'])
+            lum_i = as_range(diagram_points[i]['lum'])
+            lum_j = as_range(diagram_points[j]['lum'])
+            teffs_overlap = (teff_i[0] <= teff_j[1]) and (teff_j[0] <= teff_i[1])
+            lums_overlap = (lum_i[0] <= lum_j[1]) and (lum_j[0] <= lum_i[1])
+            if teffs_overlap and lums_overlap:
+                warnings.warn('In the question "' + ' '.join(stem.split()[:10]) + '...", diagram points ' \
+                    + str(i+1) + ' and ' + str(j+1) + ' have regions that overlap or touch. ' \
+                    + 'This could produce an ambiguous question. Consider separating the regions.')
+
+def hr_diagram_question(points,stem,num_questions_desired,override_duplicate_stem,diagram_points,question_mode,diagram_parameters,output_image_path):
+    '''A question about labelled points on a Hertzsprung-Russell diagram, drawn with
+    the pretty-hr-diagram library. Each point is placed randomly within an
+    author-supplied rectangular region of the diagram, so every version of the
+    question looks a little different. In 'tagged_correct' mode, the points are
+    labelled A through E on the diagram and the student identifies the one tagged
+    "correct" in the quiz file (for example, "Which of the labelled points could be
+    a red supergiant?"). In 'descriptor_mismatch' mode, each point also carries a
+    descriptor; the answer options pair each label with its descriptor, and the
+    student identifies the pairing that is wrong. The author guarantees the
+    mismatch by giving the tagged point a region that contradicts its
+    descriptor.'''
+
+    standard_answers = ["A","B","C","D","E"]
+
+    # The multiple choice format needs exactly one correct answer and four
+    # distractors, so there must be exactly five points on the diagram.
+    if len(diagram_points) != len(standard_answers):
+        raise Exception('An hr_diagram question needs exactly ' + str(len(standard_answers)) \
+            + ' diagram_points, but ' + str(len(diagram_points)) + ' were supplied')
+
+    tagged_points = [point for point in diagram_points if point.get('correct')]
+    if len(tagged_points) != 1:
+        raise Exception('Exactly one of the diagram_points must be tagged with "correct": true')
+
+    if question_mode == 'descriptor_mismatch':
+        for point in diagram_points:
+            if 'descriptor' not in point:
+                raise Exception('In descriptor_mismatch mode, every diagram point needs a "descriptor"')
+    elif question_mode != 'tagged_correct':
+        raise Exception('question_mode for an hr_diagram question must be "tagged_correct" or "descriptor_mismatch"')
+
+    warn_about_overlapping_regions(diagram_points,stem)
+
+    # A list to keep track of sets of answers previously used so we don't duplicate them
+    previous_answer_sets = []
+
+    # The answers are often the same letters from version to version, with the real
+    # variation living in the diagram, so also keep track of where the points were drawn.
+    previous_point_positions = []
+
+    # A list that keeps track of all of the unique questions generated. The length of this list
+    # Is used to decide when we are done generating questions.
+    unique_questions_generated = []
+
+    # Generate the requested number of versions of this question
+    attempts = 0
+    while len(unique_questions_generated) < num_questions_desired:
+        attempts += 1
+        check_attempt_limit(attempts,num_questions_desired,len(unique_questions_generated),stem)
+
+        # Shuffle the order of the points so that the correct answer isn't always the same letter.
+        shuffled_points = diagram_points[:]
+        random.shuffle(shuffled_points)
+        correct_index = [k for k, point in enumerate(shuffled_points) if point.get('correct')][0]
+
+        # Choose a position for each point within its region.
+        drawn_positions = [(draw_within_range(point['teff']),draw_within_log_range(point['lum'])) \
+            for point in shuffled_points]
+
+        # Build the answers for the chosen question mode.
+        if question_mode == 'tagged_correct':
+            correct_answer = [standard_answers[correct_index]]
+            distractors = [answer for answer in standard_answers if answer != correct_answer[0]]
+        else:
+            pairings = [standard_answers[k] + ': ' + str(shuffled_points[k]['descriptor']) \
+                for k in range(len(shuffled_points))]
+            correct_answer = [pairings[correct_index]]
+            distractors = [pairing for pairing in pairings if pairing != correct_answer[0]]
+
+        # Produce a list of all of the answers used for this version of the question and
+        # sort them so that they can be compared to previously generated sets
+        new_set = correct_answer + distractors
+        new_set.sort()
+
+        # Accept this version if either its answers or its point positions differ from
+        # every previous version.
+        if (new_set not in previous_answer_sets) or (drawn_positions not in previous_point_positions):
+
+            # Plot the diagram for this question
+            if not os.path.exists(output_image_path):
+                os.makedirs(output_image_path)
+            image_basename = get_image_filename(stem)+'_'+str(len(unique_questions_generated))+'.png'
+            image_file = os.path.join(output_image_path,image_basename)
+            image_reference = os.path.join('images',image_basename)
+            print("Creating image file: ",image_file)
+            generate_hr_question_graph(drawn_positions,diagram_parameters,image_file)
+
+            # Override stem deduplication if specified in JSON file
+            if override_duplicate_stem:
+                stem_with_blanks = add_blank_characters(stem,len(unique_questions_generated))
+            else:
+                stem_with_blanks = stem
+
+            previous_answer_sets.append(new_set)
+            previous_point_positions.append(drawn_positions)
             unique_questions_generated.append(format_multiple_choice(\
                 str(len(unique_questions_generated)+1),points,stem_with_blanks,correct_answer[0],distractors,image_reference))
     return unique_questions_generated

@@ -11,6 +11,7 @@ from .question_types import (
     numeric_question,
     multiple_answer,
     transit_graph,
+    hr_diagram_question,
 )
 from .utilities import write_questions_to_file, add_external_link_to_stem
 
@@ -121,6 +122,12 @@ def generate_questions(input_json_file, output_path):
                     question['versions_requested'], question['override_duplicate_stem'],
                     details['planet_parameters'], details['graph_parameters'], details['zoom_level'],
                     output_image_path, details.get('focus_parameter'), details.get('distractor_multipliers'))
+            elif question_type == 'hr_diagram':
+                details = question['hr_diagram']
+                new_questions = hr_diagram_question(question.get('points', 1), question['stem'],
+                    question['versions_requested'], question['override_duplicate_stem'],
+                    details['diagram_points'], details['question_mode'],
+                    details.get('diagram_parameters', {}), output_image_path)
             else:
                 raise Exception('Unrecognized question type')
 

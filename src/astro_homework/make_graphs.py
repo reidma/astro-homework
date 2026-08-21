@@ -4,6 +4,21 @@ import math
 from matplotlib import pyplot as plt
 import batman
 import numpy as np
+from hr_diagram import plot_hr_diagram
+
+def generate_hr_question_graph(point_positions,diagram_parameters,filename):
+    # Draw an HR diagram with the question's points marked on it in red. The
+    # points are labelled A, B, C, ... automatically by the library. Any option
+    # accepted by plot_hr_diagram can be set through diagram_parameters; the
+    # defaults below choose a light background and a lower resolution than the
+    # library's own, both of which suit questions bound for a learning
+    # management system.
+    plot_parameters = {'dpi': 110, 'dark': False}
+    plot_parameters.update(diagram_parameters)
+    # These three are managed here and can't be overridden by the question file.
+    for reserved_key in ('points','savepath','show'):
+        plot_parameters.pop(reserved_key,None)
+    plot_hr_diagram(points=point_positions,savepath=filename,show=False,**plot_parameters)
 
 def generate_transit_graph(fixed_planet_parameters,fixed_graph_parameters,zoom_level,labels,filename):
 
