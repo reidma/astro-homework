@@ -75,7 +75,7 @@
         {
             "question_type": "ranked_list_multiple_choice",
             "points": 1,
-            "explanatory note": "For this question, you supply a list that is ordered according to some logic. The code will randomly generate 5 lists of length answer_list_length, of which num_correct_answers will be ordered correctly. The student must select the list that is ordered correctly. Ideally the number of items in ranked_list should be significantly larger than answer_list_length.",
+            "explanatory note": "For this question, you supply a list that is ordered according to some logic. The code will randomly generate 5 lists of length answer_list_length, of which num_correct_answers will be ordered correctly. The student must select the list that is ordered correctly. Ideally the number of items in ranked_list should be significantly larger than answer_list_length. With num_correct_answers set to 1 (or omitted), the question is formatted as ordinary multiple choice, as here.",
             "stem": "Which of the following lists correctly orders these objects by size, from smallest to largest?",
             "versions_requested": 10,
             "override_duplicate_stem": true,
@@ -83,14 +83,13 @@
             {
                 "ranked_list": ["Pluto","the Moon","Earth","Jupiter","the Sun","the solar system","the Milky Way galaxy","the Local Group","the universe"],
                 "answer_list_length": 4,
-                "num_correct_answers": 1,
-                "force_multiple_choice": false
+                "num_correct_answers": 1
             }
         },
         {
             "question_type": "ranked_list_multiple_choice",
             "points": 1,
-            "explanatory note": "This question is identical to the previous one, but emphasizes the possibility of creating multiple correct answers, controlled by num_correct_answers.",
+            "explanatory note": "This question is identical to the previous one, but emphasizes the possibility of creating multiple correct answers, controlled by num_correct_answers. When num_correct_answers is greater than 1, the question must be formatted as multiple answer, and you have to confirm that by setting force_multiple_answer to true, so that the format of a question is never a surprise. Remember to tell students in the stem to select all that apply.",
             "stem": "Which of the following lists correctly orders these objects by size, from smallest to largest? Select all that apply.",
             "versions_requested": 10,
             "override_duplicate_stem": true,
@@ -99,7 +98,7 @@
                 "ranked_list": ["Pluto","the Moon","Earth","Jupiter","the Sun","the solar system","the Milky Way galaxy","the Local Group","the universe"],
                 "answer_list_length": 4,
                 "num_correct_answers": 2,
-                "force_multiple_choice": false
+                "force_multiple_answer": true
             }
         },
         {
@@ -119,7 +118,7 @@
                         "Flamingo": ["pink","egg-laying","bird"]
                     },
                 "num_correct_answers": 3,
-                "force_multiple_choice": false
+                "force_multiple_answer": true
             }
         },
         {
@@ -139,7 +138,7 @@
                         "Flamingo": ["pink","egg-laying","bird"]
                     },
                 "num_correct_answers": 3,
-                "force_multiple_choice": false
+                "force_multiple_answer": true
             }
         },
         {

@@ -88,7 +88,12 @@ def get_image_filename(stem):
     image_string = hashlib.md5(stem.encode()).hexdigest()+'_'+date_string
     return image_string
 
-def check_all_that_apply(stem):
-    # Ensure that the stem doesn't end with the phrase "all that apply.":
-    if stem.endswith("all that apply."):
-        warnings.warn('You really should not force multiple choice formatting when the stem ends with "all that apply." This would imply to students that they must be able to select more than one answer, but you have disabled this functionality, which will be very confusing. Please remove the phrase "all that apply." from the stem or set force_multiple_choice to false.')
+def warn_if_stem_says_all_that_apply(stem):
+    # A stem inviting students to select "all that apply" on a question that is
+    # formatted as ordinary multiple choice (exactly one selectable answer) would be
+    # very confusing. Warn the author so they can reword the stem, or make the
+    # question a genuine multiple-answer question.
+    if 'all that apply' in stem.lower():
+        warnings.warn('The stem "' + ' '.join(stem.split()[:10]) + '..." says "all that apply", '
+            + 'but the question is formatted as multiple choice, so students can only select one answer. '
+            + 'Reword the stem, or use force_multiple_answer to format the question as multiple answer.')

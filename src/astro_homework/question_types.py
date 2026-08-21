@@ -4,7 +4,7 @@ import re
 import os
 import warnings
 from .formatting import format_multiple_choice, format_numeric_question, format_multiple_answer
-from .utilities import add_blank_characters, correct_articles, round_sigfigs, select_random_items_from_list, get_image_filename, check_all_that_apply, evaluate_formula
+from .utilities import add_blank_characters, correct_articles, round_sigfigs, select_random_items_from_list, get_image_filename, warn_if_stem_says_all_that_apply, evaluate_formula
 from .make_graphs import generate_transit_graph, generate_hr_question_graph
 
 # Generous ceiling on candidate-generation attempts, per unique item needed.
@@ -21,15 +21,43 @@ def check_attempt_limit(attempts,num_needed,num_found,stem):
             + str(attempts) + ' attempts: only ' + str(num_found) + ' of the ' + str(num_needed) \
             + ' unique items needed could be found. The requested number of versions may exceed the number of possible unique combinations of answers and parameters.')
 
+def should_format_as_multiple_answer(num_correct_answers,force_multiple_answer,stem):
+    '''Decide whether a question will be formatted as multiple choice (students select
+    exactly one answer) or multiple answer (students may select several). Multiple
+    choice is the default when there is one correct answer. More than one correct
+    answer requires multiple-answer formatting, and the author must confirm that by
+    setting force_multiple_answer to true, so that the format of a question is never
+    a surprise. Setting force_multiple_answer to true with a single correct answer is
+    also allowed: students then see a select-all-that-apply question of which only one
+    answer happens to be true, which is a legitimate (harder) style of question, but
+    the author is warned in case it was not intentional.'''
+    if (num_correct_answers < 1) or (num_correct_answers > 5):
+        raise Exception('num_correct_answers must be between 1 and 5, but the question "' \
+            + ' '.join(stem.split()[:10]) + '..." has it set to ' + str(num_correct_answers))
+    if (num_correct_answers > 1) and not force_multiple_answer:
+        raise Exception('The question "' + ' '.join(stem.split()[:10]) + '..." has num_correct_answers = ' \
+            + str(num_correct_answers) + ', which requires multiple-answer formatting. Set force_multiple_answer to true to confirm that, or set num_correct_answers to 1 for a multiple choice question.')
+    if force_multiple_answer:
+        if num_correct_answers == 1:
+            warnings.warn('The question "' + ' '.join(stem.split()[:10]) + '..." is formatted as multiple answer but has only one correct answer. '
+                + 'Students will not know how many answers to select. This is allowed, but make sure it is intentional and that the stem tells students to select all that apply.')
+        return True
+    # The question will be multiple choice, so warn if the stem promises otherwise.
+    warn_if_stem_says_all_that_apply(stem)
+    return False
+
 def multiple_answer(points,stem,num_questions_desired,override_duplicate_stem,correct_options,incorrect_options,num_correct_answers,image=None):
-    '''This is a traditional multiple-answer question. It takes a static stem and more than one correct answer.
+    '''This is a traditional multiple-answer question. It takes a static stem and one or
+    more correct answers out of five options. With five correct answers, every option is
+    correct; with one, the author is warned, because students will not know how many
+    answers they are expected to select.
     '''
 
-    # Check to ensure that the user has requested that at least two options be correct.
-    # Otherwise, students will be confused because the question will be marked as multiple-answer
-    # but there will be only one correct answer.
-    if (num_correct_answers < 2) or (num_correct_answers > 4):
-        raise Exception('For a multiple answer question, num_correct_answers must be more than 1 and less than 5')
+    if (num_correct_answers < 1) or (num_correct_answers > 5):
+        raise Exception('For a multiple answer question, num_correct_answers must be between 1 and 5')
+    if num_correct_answers == 1:
+        warnings.warn('The question "' + ' '.join(stem.split()[:10]) + '..." is a multiple answer question with only one correct answer. '
+            + 'Students will not know how many answers to select. This is allowed, but make sure it is intentional and that the stem tells students to select all that apply.')
 
     # A list to keep track of sets of answers previously used so we don't duplicate them
     previous_answer_sets = []
@@ -265,11 +293,16 @@ def ordered_multiple_choice(points,stem,num_questions_desired,override_duplicate
                 str(len(unique_questions_generated)+1),points,stem_with_blanks,subbed_correct_answer[0],subbed_distractors,image))
     return unique_questions_generated
 
-def ranked_list_multiple_choice(points,stem,num_questions_desired,override_duplicate_stem,ranked_list,list_length,num_correct_answers,force_multiple_choice=False,image=None):
-    '''A multiple choice question in which the goal is to determine which answer(s) correctly rank(s)
+def ranked_list_multiple_choice(points,stem,num_questions_desired,override_duplicate_stem,ranked_list,list_length,num_correct_answers=1,force_multiple_answer=False,image=None):
+    '''A question in which the goal is to determine which answer(s) correctly rank(s)
     a set of options. The author supplies a list of correctly ranked items
-    and from those we generate lists of incorrectly ranked items.'''
-    
+    and from those we generate lists of incorrectly ranked items. With one correct
+    answer the question is presented as ordinary multiple choice; with more than one
+    (confirmed by force_multiple_answer) it is presented as multiple answer.'''
+
+    # Decide up front whether this question will be multiple choice or multiple answer.
+    use_multiple_answer = should_format_as_multiple_answer(num_correct_answers,force_multiple_answer,stem)
+
     # A list to keep track of sets of answers previously used so we don't duplicate them
     previous_answer_sets = []
 
@@ -352,25 +385,24 @@ def ranked_list_multiple_choice(points,stem,num_questions_desired,override_dupli
 
             previous_answer_sets.append(used_answers)
 
-            # Give the user the option to force multiple choice formatting, in the case where there is only one correct answer
-
-            if force_multiple_choice and (num_correct_answers != 1):
-                raise Exception('You may not force multiple choice formatting when there is more than one correct answer')
-
-            if force_multiple_choice and (num_correct_answers == 1):
-                check_all_that_apply(stem)
+            if use_multiple_answer:
+                unique_questions_generated.append(format_multiple_answer(str(len(unique_questions_generated)+1),points,stem_with_blanks,correct_answers,distractors,image))
+            else:
                 unique_questions_generated.append(format_multiple_choice(str(len(unique_questions_generated)+1),\
                     points,stem_with_blanks,correct_answers[0],distractors,image))
-            else: 
-                unique_questions_generated.append(format_multiple_answer(str(len(unique_questions_generated)+1),points,stem_with_blanks,correct_answers,distractors,image))
-            
-    return unique_questions_generated  
 
-def multiple_choice_matching(points,stem,num_questions_desired,override_duplicate_stem,pairs,num_correct_answers,answer_match_or_mismatch,force_multiple_choice=False,image=None):
+    return unique_questions_generated
+
+def multiple_choice_matching(points,stem,num_questions_desired,override_duplicate_stem,pairs,num_correct_answers,answer_match_or_mismatch,force_multiple_answer=False,image=None):
     '''Given a list of pairs of items, choose the ones that either do or do not match.
     For example, each pair could consist of a geologic eon and an event supposed to have
     occurred during that eon. Students pick the one that is an incorrect pairing.
-    Whether the correct answer is a match or a mismatch must be specified.'''
+    Whether the correct answer is a match or a mismatch must be specified. With one
+    correct answer the question is presented as ordinary multiple choice; with more
+    than one (confirmed by force_multiple_answer) it is presented as multiple answer.'''
+
+    # Decide up front whether this question will be multiple choice or multiple answer.
+    use_multiple_answer = should_format_as_multiple_answer(num_correct_answers,force_multiple_answer,stem)
 
     # A list to keep track of sets of answers previously used so we don't duplicate them
     previous_answer_sets = []
@@ -486,18 +518,12 @@ def multiple_choice_matching(points,stem,num_questions_desired,override_duplicat
             for j in range(0,(5-num_correct_answers)):
                 distractor_strings.append(str(distractors[j][0])+', '+str(distractors[j][1]))
             
-            # Give the user the option to force multiple choice formatting, in the case where there is only one correct answer
-
-            if force_multiple_choice and (num_correct_answers != 1):
-                raise Exception('You may not force multiple choice formatting when there is more than one correct answer')
-
-            if force_multiple_choice and (num_correct_answers == 1):
-                check_all_that_apply(stem)
+            if use_multiple_answer:
+                unique_questions_generated.append(format_multiple_answer(str(len(unique_questions_generated)+1),\
+                    points,stem_with_blanks,correct_answer_strings,distractor_strings,image))
+            else:
                 unique_questions_generated.append(format_multiple_choice(str(len(unique_questions_generated)+1),\
                     points,stem_with_blanks,correct_answer_strings[0],distractor_strings,image))
-            else: 
-                unique_questions_generated.append(format_multiple_answer(str(len(unique_questions_generated)+1),\
-                    points,stem_with_blanks,correct_answer_strings,distractor_strings,image))              
 
             # Having chosen all the options for this instance of the question,
             # keep a copy of the ones that were used so we can compare the answers 

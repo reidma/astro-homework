@@ -371,83 +371,83 @@ points per question: 1
 
 Points: 1
 1.  Which of the following lists correctly orders these objects by size, from smallest to largest?
-[*] Pluto, Earth, the solar system, the Local Group
-[] the universe, Jupiter, the Sun, the solar system
-[] the universe, the Milky Way galaxy, the Local Group, Pluto
-[] the Milky Way galaxy, Pluto, the universe, the Sun
-[] the universe, the Moon, Earth, the Sun
+*a) Pluto, Earth, the solar system, the Local Group
+b) the universe, Jupiter, the Sun, the solar system
+c) the universe, the Milky Way galaxy, the Local Group, Pluto
+d) the Milky Way galaxy, Pluto, the universe, the Sun
+e) the universe, the Moon, Earth, the Sun
 
 Points: 1
 2.  Which of the following lists correctly orders these objects by size, from smallest to largest?&#8202
-[*] Pluto, Jupiter, the Sun, the Local Group
-[] Jupiter, Earth, the Local Group, the Milky Way galaxy
-[] Jupiter, the universe, the solar system, Earth
-[] Jupiter, the universe, Earth, the Milky Way galaxy
-[] the Sun, Jupiter, the Local Group, the universe
+*a) Pluto, Jupiter, the Sun, the Local Group
+b) Jupiter, Earth, the Local Group, the Milky Way galaxy
+c) Jupiter, the universe, the solar system, Earth
+d) Jupiter, the universe, Earth, the Milky Way galaxy
+e) the Sun, Jupiter, the Local Group, the universe
 
 Points: 1
 3.  Which of the following lists correctly orders these objects by size, from smallest to largest?&#8202&#8202
-[*] Pluto, Earth, Jupiter, the Local Group
-[] Earth, the Local Group, the solar system, the Sun
-[] the solar system, the Moon, the universe, the Local Group
-[] the Local Group, Pluto, the solar system, the Moon
-[] the Moon, Pluto, the Milky Way galaxy, the solar system
+*a) Pluto, Earth, Jupiter, the Local Group
+b) Earth, the Local Group, the solar system, the Sun
+c) the solar system, the Moon, the universe, the Local Group
+d) the Local Group, Pluto, the solar system, the Moon
+e) the Moon, Pluto, the Milky Way galaxy, the solar system
 
 Points: 1
 4.  Which of the following lists correctly orders these objects by size, from smallest to largest?&#8202&#8202&#8202
-[*] Pluto, Earth, the solar system, the Local Group
-[] the Milky Way galaxy, Earth, the Moon, the Local Group
-[] Pluto, the Local Group, Earth, the Milky Way galaxy
-[] the universe, the Moon, Pluto, the Local Group
-[] Jupiter, Pluto, the Sun, the solar system
+*a) Pluto, Earth, the solar system, the Local Group
+b) the Milky Way galaxy, Earth, the Moon, the Local Group
+c) Pluto, the Local Group, Earth, the Milky Way galaxy
+d) the universe, the Moon, Pluto, the Local Group
+e) Jupiter, Pluto, the Sun, the solar system
 
 Points: 1
 5.  Which of the following lists correctly orders these objects by size, from smallest to largest?&#8202&#8202&#8202&#8202
-[*] Earth, Jupiter, the Sun, the Local Group
-[] the solar system, Pluto, Earth, the Sun
-[] the universe, the Local Group, the Moon, the Sun
-[] the Local Group, the Sun, Pluto, the universe
-[] the Moon, Earth, the universe, Jupiter
+*a) Earth, Jupiter, the Sun, the Local Group
+b) the solar system, Pluto, Earth, the Sun
+c) the universe, the Local Group, the Moon, the Sun
+d) the Local Group, the Sun, Pluto, the universe
+e) the Moon, Earth, the universe, Jupiter
 
 Points: 1
 6.  Which of the following lists correctly orders these objects by size, from smallest to largest?&#8202&#8202&#8202&#8202&#8202
-[*] Earth, the solar system, the Local Group, the universe
-[] the universe, Earth, the Sun, the solar system
-[] the Milky Way galaxy, Earth, Jupiter, the solar system
-[] Pluto, the universe, the Milky Way galaxy, Earth
-[] Earth, the Local Group, the Moon, the solar system
+*a) Earth, the solar system, the Local Group, the universe
+b) the universe, Earth, the Sun, the solar system
+c) the Milky Way galaxy, Earth, Jupiter, the solar system
+d) Pluto, the universe, the Milky Way galaxy, Earth
+e) Earth, the Local Group, the Moon, the solar system
 
 Points: 1
 7.  Which of the following lists correctly orders these objects by size, from smallest to largest?&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Pluto, the Moon, the solar system, the Local Group
-[] the Milky Way galaxy, Pluto, the universe, Jupiter
-[] the Moon, Pluto, the Sun, the solar system
-[] the universe, the Sun, the Local Group, the Milky Way galaxy
-[] the solar system, the universe, the Moon, Earth
+*a) Pluto, the Moon, the solar system, the Local Group
+b) the Milky Way galaxy, Pluto, the universe, Jupiter
+c) the Moon, Pluto, the Sun, the solar system
+d) the universe, the Sun, the Local Group, the Milky Way galaxy
+e) the solar system, the universe, the Moon, Earth
 
 Points: 1
 8.  Which of the following lists correctly orders these objects by size, from smallest to largest?&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Pluto, Jupiter, the solar system, the universe
-[] Pluto, the Milky Way galaxy, the Local Group, Jupiter
-[] the solar system, Jupiter, the Local Group, the Milky Way galaxy
-[] Jupiter, the universe, Earth, the Sun
-[] the Moon, the solar system, Earth, Jupiter
+*a) Pluto, Jupiter, the solar system, the universe
+b) Pluto, the Milky Way galaxy, the Local Group, Jupiter
+c) the solar system, Jupiter, the Local Group, the Milky Way galaxy
+d) Jupiter, the universe, Earth, the Sun
+e) the Moon, the solar system, Earth, Jupiter
 
 Points: 1
 9.  Which of the following lists correctly orders these objects by size, from smallest to largest?&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] the Moon, Earth, the Milky Way galaxy, the Local Group
-[] the Sun, Earth, the Milky Way galaxy, Pluto
-[] the Sun, the Moon, the Milky Way galaxy, Jupiter
-[] the Sun, the Local Group, Earth, the Moon
-[] Jupiter, Pluto, Earth, the Moon
+*a) the Moon, Earth, the Milky Way galaxy, the Local Group
+b) the Sun, Earth, the Milky Way galaxy, Pluto
+c) the Sun, the Moon, the Milky Way galaxy, Jupiter
+d) the Sun, the Local Group, Earth, the Moon
+e) Jupiter, Pluto, Earth, the Moon
 
 Points: 1
 10.  Which of the following lists correctly orders these objects by size, from smallest to largest?&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Jupiter, the Sun, the Milky Way galaxy, the universe
-[] the Sun, the universe, the solar system, Jupiter
-[] the Moon, the universe, the Milky Way galaxy, the Local Group
-[] the Sun, the Milky Way galaxy, the Moon, the universe
-[] Pluto, the Local Group, Earth, the Milky Way galaxy
+*a) Jupiter, the Sun, the Milky Way galaxy, the universe
+b) the Sun, the universe, the solar system, Jupiter
+c) the Moon, the universe, the Milky Way galaxy, the Local Group
+d) the Sun, the Milky Way galaxy, the Moon, the universe
+e) Pluto, the Local Group, Earth, the Milky Way galaxy
 
 END_GROUP
 

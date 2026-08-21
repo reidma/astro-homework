@@ -31,20 +31,43 @@ def parse_arguments():
     return parser.parse_args()
 
 
-def check_for_outdated_field_names(quiz_data_from_file):
-    # The fields num_correct and number_correct_options_desired were renamed to
-    # num_correct_answers in August 2026. A quiz file still using the old names
-    # would fail later with a confusing KeyError, so stop early with a clear
-    # explanation instead.
-    outdated_names = ('num_correct', 'number_correct_options_desired')
+# Question types that always have exactly one correct answer, so the fields that
+# control multiple-answer formatting do not apply to them.
+SINGLE_ANSWER_QUESTION_TYPES = ('static_multiple_choice', 'multiple_choice_with_variables',
+    'ordered_multiple_choice', 'numeric_question', 'transit_graph', 'hr_diagram')
+
+
+def validate_quiz_file(quiz_data_from_file):
+    # Catch outdated or contradictory fields up front, before any generation starts,
+    # so that quiz files fail with clear explanations rather than confusing errors
+    # partway through a run.
     for question_number, question in enumerate(quiz_data_from_file['questions'], start=1):
+        location = 'Question ' + str(question_number) + ' of this quiz file'
         for value in question.values():
             if isinstance(value, dict):
-                for outdated_name in outdated_names:
+                # The fields num_correct and number_correct_options_desired were renamed
+                # to num_correct_answers in August 2026.
+                for outdated_name in ('num_correct', 'number_correct_options_desired'):
                     if outdated_name in value:
-                        raise Exception('Question ' + str(question_number) + ' of this quiz file uses the outdated field name "'
+                        raise Exception(location + ' uses the outdated field name "'
                             + outdated_name + '", which has been renamed to "num_correct_answers". '
                             + 'Please update the quiz file before continuing.')
+                # force_multiple_choice was removed in August 2026, when multiple choice
+                # became the default format for questions with one correct answer.
+                if 'force_multiple_choice' in value:
+                    raise Exception(location + ' uses "force_multiple_choice", which has been removed. '
+                        + 'Multiple choice is now the default format whenever num_correct_answers is 1 (or is omitted), so delete this field. '
+                        + 'For a question with more than one correct answer, set "force_multiple_answer": true instead, which formats the question as multiple answer. '
+                        + 'Please update the quiz file before continuing.')
+        question_type = question.get('question_type')
+        if question_type in SINGLE_ANSWER_QUESTION_TYPES and question_type in question:
+            for inapplicable_name in ('num_correct_answers', 'force_multiple_answer'):
+                if inapplicable_name in question[question_type]:
+                    raise Exception(location + ' is a ' + question_type + ' question, which always has exactly one correct answer, '
+                        + 'so "' + inapplicable_name + '" does not apply to it and should be removed. '
+                        + 'For a question with multiple correct answers, use the multiple_answer, ranked_list_multiple_choice, or multiple_choice_matching types.')
+        if question_type == 'multiple_answer' and question_type in question and 'num_correct_answers' not in question[question_type]:
+            raise Exception(location + ' is a multiple_answer question but does not specify num_correct_answers. Please add it (between 1 and 5).')
 
 
 def generate_questions(input_json_file, output_path):
@@ -53,7 +76,7 @@ def generate_questions(input_json_file, output_path):
     with open(input_json_file) as quiz_JSON_file:
         quiz_data_from_file = json.load(quiz_JSON_file)
 
-    check_for_outdated_field_names(quiz_data_from_file)
+    validate_quiz_file(quiz_data_from_file)
 
     # Read in the .md file containing the quiz description, if the JSON file names one.
     # The quiz description will go at the top of each quiz generated.
@@ -141,14 +164,15 @@ def write_quiz(markdown_output_location, quiz_data_from_file, quiz_description, 
                 details = question['ranked_list_multiple_choice']
                 new_questions = ranked_list_multiple_choice(question.get('points', 1), question['stem'],
                     question['versions_requested'], question['override_duplicate_stem'],
-                    details['ranked_list'], details['answer_list_length'], details['num_correct_answers'],
-                    details['force_multiple_choice'], question.get('image'))
+                    details['ranked_list'], details['answer_list_length'],
+                    details.get('num_correct_answers', 1), details.get('force_multiple_answer', False),
+                    question.get('image'))
             elif question_type == 'multiple_choice_matching':
                 details = question['multiple_choice_matching']
                 new_questions = multiple_choice_matching(question.get('points', 1), question['stem'],
                     question['versions_requested'], question['override_duplicate_stem'],
-                    details['pairs'], details['num_correct_answers'], details['answer_match_or_mismatch'],
-                    details['force_multiple_choice'], question.get('image'))
+                    details['pairs'], details.get('num_correct_answers', 1), details['answer_match_or_mismatch'],
+                    details.get('force_multiple_answer', False), question.get('image'))
             elif question_type == 'numeric_question':
                 details = question['numeric_question']
                 new_questions = numeric_question(question.get('points', 1), question['stem'],
