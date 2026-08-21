@@ -9,6 +9,7 @@ firing (and staying quiet) as intended, and the up-front quiz file validation.
 import random
 import warnings
 
+import numpy as np
 import pytest
 
 from astro_homework.main import validate_quiz_file
@@ -16,6 +17,7 @@ from astro_homework.question_types import (
     multiple_answer,
     multiple_choice_matching,
     ranked_list_multiple_choice,
+    transit_graph,
 )
 
 RANKED_LIST = ["a", "b", "c", "d", "e", "f", "g", "h"]
@@ -175,3 +177,27 @@ def test_valid_modern_file_passes_validation():
     question = {"question_type": "ranked_list_multiple_choice",
                 "ranked_list_multiple_choice": {"num_correct_answers": 2, "force_multiple_answer": True}}
     validate_quiz_file(quiz_with(question))
+
+
+# --- transit_graph tagged_correct answer options vs planet count ---
+
+def make_transit(num_planets, tmp_path):
+    random.seed(3)
+    np.random.seed(3)
+    planet_parameters = [{"orbital_period": 1.0 + 0.3 * k,
+                          "planet_radius": [0.1 + 0.05 * k, 0.11 + 0.05 * k],
+                          "orbital_eccentricity": 0} for k in range(num_planets)]
+    planet_parameters[0]["correct"] = True
+    return transit_graph(1, "Which of these planets has the largest radius?", 1, True,
+                         planet_parameters, {"noise_level": 0.001, "num_points": 200},
+                         "multi_transit", str(tmp_path / "images"), "tagged_correct", None)
+
+def test_tagged_correct_with_fewer_than_five_planets_warns(tmp_path):
+    with pytest.warns(UserWarning, match="answer\\(s\\) E will not correspond"):
+        make_transit(4, tmp_path)
+
+def test_tagged_correct_with_five_planets_stays_quiet(tmp_path):
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        make_transit(5, tmp_path)
+    assert_no_warnings(caught)

@@ -566,6 +566,15 @@ def transit_graph(points,stem,num_questions_desired,override_duplicate_stem,plan
     # Define standard answers:
     standard_answers = ["A","B","C","D","E"]
 
+    # In tagged_correct mode the answer options always run from A to E, but only the
+    # plotted planets are labelled on the graph. Warn if there are fewer planets than
+    # answer options, because students will hunt for the missing planets.
+    if (focus_parameter == "tagged_correct") and (len(planet_parameters) < len(standard_answers)):
+        missing_answers = ', '.join(standard_answers[len(planet_parameters):])
+        warnings.warn('The question "' + ' '.join(stem.split()[:10]) + '..." plots only ' + str(len(planet_parameters))
+            + ' planets, but its answer options always run from A to E, so answer(s) ' + missing_answers
+            + ' will not correspond to any actual planet. This is likely to confuse students, who will look for the missing planet(s). Consider using 5 planets.')
+
     # A list to keep track of sets of answers previously used so we don't duplicate them
     previous_answer_sets = []
 
