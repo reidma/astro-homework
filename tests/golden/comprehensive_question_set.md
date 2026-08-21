@@ -50,8 +50,8 @@ GROUP
 pick: 1
 points per question: 1
 
-Points: 1    
-1.  What is this a picture of?
+Points: 1
+1.  What is this a picture of?<br><br>
     ![caption](images/pexels-cat.jpg)
 *a) A cute animal
 b) A dog
@@ -59,8 +59,8 @@ c) A lizard
 d) A wedge of cheese
 e) A bonobo
 
-Points: 1    
-2.  What is this a picture of?&#8202
+Points: 1
+2.  What is this a picture of?&#8202<br><br>
     ![caption](images/pexels-cat.jpg)
 *a) A gray tabby
 b) A lizard
@@ -68,8 +68,8 @@ c) A bonobo
 d) A bicycle
 e) A dog
 
-Points: 1    
-3.  What is this a picture of?&#8202&#8202
+Points: 1
+3.  What is this a picture of?&#8202&#8202<br><br>
     ![caption](images/pexels-cat.jpg)
 *a) A cat
 b) A bonobo
@@ -77,8 +77,8 @@ c) A wedge of cheese
 d) A dog
 e) A bird
 
-Points: 1    
-4.  What is this a picture of?&#8202&#8202&#8202
+Points: 1
+4.  What is this a picture of?&#8202&#8202&#8202<br><br>
     ![caption](images/pexels-cat.jpg)
 *a) A cat
 b) A lizard
@@ -86,8 +86,8 @@ c) A wedge of cheese
 d) A bicycle
 e) A bird
 
-Points: 1    
-5.  What is this a picture of?&#8202&#8202&#8202&#8202
+Points: 1
+5.  What is this a picture of?&#8202&#8202&#8202&#8202<br><br>
     ![caption](images/pexels-cat.jpg)
 *a) A gray tabby
 b) A wedge of cheese
@@ -95,8 +95,8 @@ c) A bicycle
 d) A dog
 e) A bonobo
 
-Points: 1    
-6.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202
+Points: 1
+6.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202<br><br>
     ![caption](images/pexels-cat.jpg)
 *a) A cute animal
 b) A bird
@@ -104,8 +104,8 @@ c) A wedge of cheese
 d) A dog
 e) A lizard
 
-Points: 1    
-7.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202
+Points: 1
+7.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202<br><br>
     ![caption](images/pexels-cat.jpg)
 *a) A gray tabby
 b) A lizard
@@ -113,8 +113,8 @@ c) A wedge of cheese
 d) A bicycle
 e) A bonobo
 
-Points: 1    
-8.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202&#8202
+Points: 1
+8.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202&#8202<br><br>
     ![caption](images/pexels-cat.jpg)
 *a) A cute animal
 b) A bicycle
@@ -122,8 +122,8 @@ c) A lizard
 d) A wedge of cheese
 e) A bird
 
-Points: 1    
-9.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
+Points: 1
+9.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202<br><br>
     ![caption](images/pexels-cat.jpg)
 *a) A cat
 b) A bird
@@ -131,8 +131,8 @@ c) A bonobo
 d) A wedge of cheese
 e) A bicycle
 
-Points: 1    
-10.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
+Points: 1
+10.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202<br><br>
      ![caption](images/pexels-cat.jpg)
 *a) A cat
 b) A lizard
@@ -140,8 +140,8 @@ c) A dog
 d) A wedge of cheese
 e) A bird
 
-Points: 1    
-11.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
+Points: 1
+11.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202<br><br>
      ![caption](images/pexels-cat.jpg)
 *a) A cat
 b) A wedge of cheese
@@ -149,8 +149,8 @@ c) A bicycle
 d) A lizard
 e) A bonobo
 
-Points: 1    
-12.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
+Points: 1
+12.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202<br><br>
      ![caption](images/pexels-cat.jpg)
 *a) A cute animal
 b) A bonobo
@@ -158,8 +158,8 @@ c) A lizard
 d) A dog
 e) A bicycle
 
-Points: 1    
-13.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
+Points: 1
+13.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202<br><br>
      ![caption](images/pexels-cat.jpg)
 *a) A cat
 b) A bicycle
@@ -167,8 +167,8 @@ c) A dog
 d) A lizard
 e) A wedge of cheese
 
-Points: 1    
-14.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
+Points: 1
+14.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202<br><br>
      ![caption](images/pexels-cat.jpg)
 *a) A cute animal
 b) A dog
@@ -176,8 +176,8 @@ c) A bicycle
 d) A wedge of cheese
 e) A bird
 
-Points: 1    
-15.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
+Points: 1
+15.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202<br><br>
      ![caption](images/pexels-cat.jpg)
 *a) A cat
 b) A lizard
@@ -919,8 +919,8 @@ GROUP
 pick: 1
 points per question: 1
 
-Points: 1    
-1.  Which of these planets has the largest radius?
+Points: 1
+1.  Which of these planets has the largest radius?<br><br>
     ![caption](images/generated/0fb7db2e19301b3b3d718c0321b6300b_TIMESTAMP_0.png)
 *a) B
 b) D
@@ -928,8 +928,8 @@ c) C
 d) A
 e) E
 
-Points: 1    
-2.  Which of these planets has the largest radius?&#8202
+Points: 1
+2.  Which of these planets has the largest radius?&#8202<br><br>
     ![caption](images/generated/0fb7db2e19301b3b3d718c0321b6300b_TIMESTAMP_1.png)
 *a) A
 b) E
@@ -937,8 +937,8 @@ c) C
 d) B
 e) D
 
-Points: 1    
-3.  Which of these planets has the largest radius?&#8202&#8202
+Points: 1
+3.  Which of these planets has the largest radius?&#8202&#8202<br><br>
     ![caption](images/generated/0fb7db2e19301b3b3d718c0321b6300b_TIMESTAMP_2.png)
 *a) B
 b) A
@@ -946,8 +946,8 @@ c) D
 d) E
 e) C
 
-Points: 1    
-4.  Which of these planets has the largest radius?&#8202&#8202&#8202
+Points: 1
+4.  Which of these planets has the largest radius?&#8202&#8202&#8202<br><br>
     ![caption](images/generated/0fb7db2e19301b3b3d718c0321b6300b_TIMESTAMP_3.png)
 *a) B
 b) A
@@ -955,8 +955,8 @@ c) E
 d) D
 e) C
 
-Points: 1    
-5.  Which of these planets has the largest radius?&#8202&#8202&#8202&#8202
+Points: 1
+5.  Which of these planets has the largest radius?&#8202&#8202&#8202&#8202<br><br>
     ![caption](images/generated/0fb7db2e19301b3b3d718c0321b6300b_TIMESTAMP_4.png)
 *a) B
 b) D
@@ -970,8 +970,8 @@ GROUP
 pick: 1
 points per question: 1
 
-Points: 1    
-1.  How many planets are represented by this graph??
+Points: 1
+1.  How many planets are represented by this graph??<br><br>
     ![caption](images/generated/d17667bf79c5890572bdc943316004c6_TIMESTAMP_0.png)
 *a) 3
 b) 0
@@ -979,8 +979,8 @@ c) 1
 d) 2
 e) 4
 
-Points: 1    
-2.  How many planets are represented by this graph??&#8202
+Points: 1
+2.  How many planets are represented by this graph??&#8202<br><br>
     ![caption](images/generated/d17667bf79c5890572bdc943316004c6_TIMESTAMP_1.png)
 *a) 3
 b) 0
@@ -988,8 +988,8 @@ c) 1
 d) 2
 e) 4
 
-Points: 1    
-3.  How many planets are represented by this graph??&#8202&#8202
+Points: 1
+3.  How many planets are represented by this graph??&#8202&#8202<br><br>
     ![caption](images/generated/d17667bf79c5890572bdc943316004c6_TIMESTAMP_2.png)
 *a) 1
 b) 0
@@ -997,8 +997,8 @@ c) 2
 d) 3
 e) 4
 
-Points: 1    
-4.  How many planets are represented by this graph??&#8202&#8202&#8202
+Points: 1
+4.  How many planets are represented by this graph??&#8202&#8202&#8202<br><br>
     ![caption](images/generated/d17667bf79c5890572bdc943316004c6_TIMESTAMP_3.png)
 *a) 3
 b) 0
@@ -1006,8 +1006,8 @@ c) 1
 d) 2
 e) 4
 
-Points: 1    
-5.  How many planets are represented by this graph??&#8202&#8202&#8202&#8202
+Points: 1
+5.  How many planets are represented by this graph??&#8202&#8202&#8202&#8202<br><br>
     ![caption](images/generated/d17667bf79c5890572bdc943316004c6_TIMESTAMP_4.png)
 *a) 3
 b) 0
@@ -1021,8 +1021,8 @@ GROUP
 pick: 1
 points per question: 1
 
-Points: 1    
-1.  Which of the following light curves shows the planet with the largest radius?
+Points: 1
+1.  Which of the following light curves shows the planet with the largest radius?<br><br>
     ![caption](images/generated/546a40866aa806a3a2dee7db8624dcda_TIMESTAMP_0.png)
 *a) B
 b) D
@@ -1030,8 +1030,8 @@ c) A
 d) C
 e) E
 
-Points: 1    
-2.  Which of the following light curves shows the planet with the largest radius?&#8202
+Points: 1
+2.  Which of the following light curves shows the planet with the largest radius?&#8202<br><br>
     ![caption](images/generated/546a40866aa806a3a2dee7db8624dcda_TIMESTAMP_1.png)
 *a) A
 b) E
@@ -1039,8 +1039,8 @@ c) D
 d) C
 e) B
 
-Points: 1    
-3.  Which of the following light curves shows the planet with the largest radius?&#8202&#8202
+Points: 1
+3.  Which of the following light curves shows the planet with the largest radius?&#8202&#8202<br><br>
     ![caption](images/generated/546a40866aa806a3a2dee7db8624dcda_TIMESTAMP_2.png)
 *a) C
 b) B
@@ -1048,8 +1048,8 @@ c) E
 d) D
 e) A
 
-Points: 1    
-4.  Which of the following light curves shows the planet with the largest radius?&#8202&#8202&#8202
+Points: 1
+4.  Which of the following light curves shows the planet with the largest radius?&#8202&#8202&#8202<br><br>
     ![caption](images/generated/546a40866aa806a3a2dee7db8624dcda_TIMESTAMP_3.png)
 *a) D
 b) A
@@ -1057,8 +1057,8 @@ c) B
 d) C
 e) E
 
-Points: 1    
-5.  Which of the following light curves shows the planet with the largest radius?&#8202&#8202&#8202&#8202
+Points: 1
+5.  Which of the following light curves shows the planet with the largest radius?&#8202&#8202&#8202&#8202<br><br>
     ![caption](images/generated/546a40866aa806a3a2dee7db8624dcda_TIMESTAMP_4.png)
 *a) D
 b) E
@@ -1072,8 +1072,8 @@ GROUP
 pick: 1
 points per question: 1
 
-Points: 1    
-1.  What is the radius of the exoplanet shown in the following light curve?
+Points: 1
+1.  What is the radius of the exoplanet shown in the following light curve?<br><br>
     ![caption](images/generated/98d85d821cc4f5749f78aaf80f28dda8_TIMESTAMP_0.png)
 *a) 0.116
 b) 0.058
@@ -1081,8 +1081,8 @@ c) 0.232
 d) 0.464
 e) 0.162
 
-Points: 1    
-2.  What is the radius of the exoplanet shown in the following light curve?&#8202
+Points: 1
+2.  What is the radius of the exoplanet shown in the following light curve?&#8202<br><br>
     ![caption](images/generated/98d85d821cc4f5749f78aaf80f28dda8_TIMESTAMP_1.png)
 *a) 0.13
 b) 0.065
@@ -1090,8 +1090,8 @@ c) 0.26
 d) 0.52
 e) 0.182
 
-Points: 1    
-3.  What is the radius of the exoplanet shown in the following light curve?&#8202&#8202
+Points: 1
+3.  What is the radius of the exoplanet shown in the following light curve?&#8202&#8202<br><br>
     ![caption](images/generated/98d85d821cc4f5749f78aaf80f28dda8_TIMESTAMP_2.png)
 *a) 0.126
 b) 0.063
@@ -1105,8 +1105,8 @@ GROUP
 pick: 1
 points per question: 1
 
-Points: 1    
-1.  Which of the labelled points on this HR diagram could correspond to a red supergiant?
+Points: 1
+1.  Which of the labelled points on this HR diagram could correspond to a red supergiant?<br><br>
     ![caption](images/generated/86ee42a0ecf5b7c5eb30a1f104419430_TIMESTAMP_0.png)
 *a) D
 b) A
@@ -1114,8 +1114,8 @@ c) B
 d) C
 e) E
 
-Points: 1    
-2.  Which of the labelled points on this HR diagram could correspond to a red supergiant?&#8202
+Points: 1
+2.  Which of the labelled points on this HR diagram could correspond to a red supergiant?&#8202<br><br>
     ![caption](images/generated/86ee42a0ecf5b7c5eb30a1f104419430_TIMESTAMP_1.png)
 *a) D
 b) A
@@ -1123,8 +1123,8 @@ c) B
 d) C
 e) E
 
-Points: 1    
-3.  Which of the labelled points on this HR diagram could correspond to a red supergiant?&#8202&#8202
+Points: 1
+3.  Which of the labelled points on this HR diagram could correspond to a red supergiant?&#8202&#8202<br><br>
     ![caption](images/generated/86ee42a0ecf5b7c5eb30a1f104419430_TIMESTAMP_2.png)
 *a) C
 b) A
@@ -1138,8 +1138,8 @@ GROUP
 pick: 1
 points per question: 1
 
-Points: 1    
-1.  Each labelled point on this HR diagram is paired with a descriptor below. Which pairing is incorrect?
+Points: 1
+1.  Each labelled point on this HR diagram is paired with a descriptor below. Which pairing is incorrect?<br><br>
     ![caption](images/generated/ae2188415c7b2cf22a103c7e1c460110_TIMESTAMP_0.png)
 *a) E: main-sequence star
 b) A: blue supergiant
@@ -1147,8 +1147,8 @@ c) B: Sun-like star
 d) C: white dwarf
 e) D: red dwarf
 
-Points: 1    
-2.  Each labelled point on this HR diagram is paired with a descriptor below. Which pairing is incorrect?&#8202
+Points: 1
+2.  Each labelled point on this HR diagram is paired with a descriptor below. Which pairing is incorrect?&#8202<br><br>
     ![caption](images/generated/ae2188415c7b2cf22a103c7e1c460110_TIMESTAMP_1.png)
 *a) E: main-sequence star
 b) A: white dwarf
@@ -1156,8 +1156,8 @@ c) B: Sun-like star
 d) C: red dwarf
 e) D: blue supergiant
 
-Points: 1    
-3.  Each labelled point on this HR diagram is paired with a descriptor below. Which pairing is incorrect?&#8202&#8202
+Points: 1
+3.  Each labelled point on this HR diagram is paired with a descriptor below. Which pairing is incorrect?&#8202&#8202<br><br>
     ![caption](images/generated/ae2188415c7b2cf22a103c7e1c460110_TIMESTAMP_2.png)
 *a) A: main-sequence star
 b) B: white dwarf

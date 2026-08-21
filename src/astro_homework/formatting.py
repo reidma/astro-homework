@@ -8,9 +8,12 @@ def format_numeric_question(question_num,points,stem,correct_answer,answer_preci
     indent_string = " "*(len(str(question_num))-1)
 
     if image:
+        # The <br> tags push the image onto its own line, with a blank line after the
+        # stem, when the question is rendered. The layout of the image line itself
+        # must not be changed: text2qti requires it character-for-character.
         formatted_multiple_choice_string = textwrap.dedent(rf"""
                 Points: {points}
-                {question_num}.  {stem}
+                {question_num}.  {stem}<br><br>
                     {indent_string}![caption]({image})
                 =   {correct_answer} +- {answer_precision}
                 """)
@@ -39,9 +42,12 @@ def format_multiple_answer(question_num,points,stem,correct_answers,distractors,
         distractors_string+= "[] "+str(distractor)+"\n                "
 
     if image:
+        # The <br> tags push the image onto its own line, with a blank line after the
+        # stem, when the question is rendered. The layout of the image line itself
+        # must not be changed: text2qti requires it character-for-character.
         formatted_multiple_answer_string = textwrap.dedent(rf"""
                 Points: {points}
-                {question_num}.  {stem}
+                {question_num}.  {stem}<br><br>
                     {indent_string}![caption]({image})
                 {correct_string}{distractors_string}""")
     else:
@@ -61,9 +67,12 @@ def format_multiple_choice(question_num,points,stem,correct_answer,distractors,i
 
     if image:
         # For now, use an rf string, inheriting the formatting from text2qti. May need to revise this.
+        # The <br> tags push the image onto its own line, with a blank line after the
+        # stem, when the question is rendered. The layout of the image line itself
+        # must not be changed: text2qti requires it character-for-character.
         formatted_multiple_choice_string = textwrap.dedent(rf"""
-                    Points: {points}    
-                    {question_num}.  {stem}
+                    Points: {points}
+                    {question_num}.  {stem}<br><br>
                         {indent_string}![caption]({image})
                     *a) {correct_answer}
                     b) {distractors[0]}
