@@ -1,6 +1,7 @@
 import argparse
 import json
 import os
+import shutil
 
 from .question_types import (
     static_multiple_choice,
@@ -46,10 +47,14 @@ def generate_questions(input_json_file, output_path):
     if not os.path.exists(output_path):
         os.makedirs(output_path)
 
-    # Check that the image directory exists and if not, create it
-    output_image_path = os.path.join(output_path, 'images/')
-    if not os.path.exists(output_image_path):
-        os.makedirs(output_image_path)
+    # Automatically generated images go in their own subdirectory, images/generated/,
+    # which is cleared at the start of each run so that it only ever contains the
+    # images belonging to the most recent run. Nothing outside this subdirectory is
+    # ever deleted, so hand-selected images placed in images/ are always safe.
+    output_image_path = os.path.join(output_path, 'images', 'generated')
+    if os.path.exists(output_image_path):
+        shutil.rmtree(output_image_path)
+    os.makedirs(output_image_path)
 
     # The output markdown file is named after the quiz and written to the output path,
     # alongside the images directory. The image references inside it are paths relative

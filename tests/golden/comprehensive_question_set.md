@@ -921,7 +921,7 @@ points per question: 1
 
 Points: 1    
 1.  Which of these planets has the largest radius?
-    ![caption](images/0fb7db2e19301b3b3d718c0321b6300b_TIMESTAMP_0.png)
+    ![caption](images/generated/0fb7db2e19301b3b3d718c0321b6300b_TIMESTAMP_0.png)
 *a) B
 b) D
 c) C
@@ -930,7 +930,7 @@ e) E
 
 Points: 1    
 2.  Which of these planets has the largest radius?&#8202
-    ![caption](images/0fb7db2e19301b3b3d718c0321b6300b_TIMESTAMP_1.png)
+    ![caption](images/generated/0fb7db2e19301b3b3d718c0321b6300b_TIMESTAMP_1.png)
 *a) A
 b) E
 c) C
@@ -939,7 +939,7 @@ e) D
 
 Points: 1    
 3.  Which of these planets has the largest radius?&#8202&#8202
-    ![caption](images/0fb7db2e19301b3b3d718c0321b6300b_TIMESTAMP_2.png)
+    ![caption](images/generated/0fb7db2e19301b3b3d718c0321b6300b_TIMESTAMP_2.png)
 *a) B
 b) A
 c) D
@@ -948,7 +948,7 @@ e) C
 
 Points: 1    
 4.  Which of these planets has the largest radius?&#8202&#8202&#8202
-    ![caption](images/0fb7db2e19301b3b3d718c0321b6300b_TIMESTAMP_3.png)
+    ![caption](images/generated/0fb7db2e19301b3b3d718c0321b6300b_TIMESTAMP_3.png)
 *a) B
 b) A
 c) E
@@ -957,7 +957,7 @@ e) C
 
 Points: 1    
 5.  Which of these planets has the largest radius?&#8202&#8202&#8202&#8202
-    ![caption](images/0fb7db2e19301b3b3d718c0321b6300b_TIMESTAMP_4.png)
+    ![caption](images/generated/0fb7db2e19301b3b3d718c0321b6300b_TIMESTAMP_4.png)
 *a) B
 b) D
 c) E
@@ -972,7 +972,7 @@ points per question: 1
 
 Points: 1    
 1.  How many planets are represented by this graph??
-    ![caption](images/d17667bf79c5890572bdc943316004c6_TIMESTAMP_0.png)
+    ![caption](images/generated/d17667bf79c5890572bdc943316004c6_TIMESTAMP_0.png)
 *a) 3
 b) 0
 c) 1
@@ -981,7 +981,7 @@ e) 4
 
 Points: 1    
 2.  How many planets are represented by this graph??&#8202
-    ![caption](images/d17667bf79c5890572bdc943316004c6_TIMESTAMP_1.png)
+    ![caption](images/generated/d17667bf79c5890572bdc943316004c6_TIMESTAMP_1.png)
 *a) 3
 b) 0
 c) 1
@@ -990,7 +990,7 @@ e) 4
 
 Points: 1    
 3.  How many planets are represented by this graph??&#8202&#8202
-    ![caption](images/d17667bf79c5890572bdc943316004c6_TIMESTAMP_2.png)
+    ![caption](images/generated/d17667bf79c5890572bdc943316004c6_TIMESTAMP_2.png)
 *a) 1
 b) 0
 c) 2
@@ -999,7 +999,7 @@ e) 4
 
 Points: 1    
 4.  How many planets are represented by this graph??&#8202&#8202&#8202
-    ![caption](images/d17667bf79c5890572bdc943316004c6_TIMESTAMP_3.png)
+    ![caption](images/generated/d17667bf79c5890572bdc943316004c6_TIMESTAMP_3.png)
 *a) 3
 b) 0
 c) 1
@@ -1008,7 +1008,7 @@ e) 4
 
 Points: 1    
 5.  How many planets are represented by this graph??&#8202&#8202&#8202&#8202
-    ![caption](images/d17667bf79c5890572bdc943316004c6_TIMESTAMP_4.png)
+    ![caption](images/generated/d17667bf79c5890572bdc943316004c6_TIMESTAMP_4.png)
 *a) 3
 b) 0
 c) 1
@@ -1023,7 +1023,7 @@ points per question: 1
 
 Points: 1    
 1.  Which of the following light curves shows the planet with the largest radius?
-    ![caption](images/546a40866aa806a3a2dee7db8624dcda_TIMESTAMP_0.png)
+    ![caption](images/generated/546a40866aa806a3a2dee7db8624dcda_TIMESTAMP_0.png)
 *a) B
 b) D
 c) A
@@ -1032,7 +1032,7 @@ e) E
 
 Points: 1    
 2.  Which of the following light curves shows the planet with the largest radius?&#8202
-    ![caption](images/546a40866aa806a3a2dee7db8624dcda_TIMESTAMP_1.png)
+    ![caption](images/generated/546a40866aa806a3a2dee7db8624dcda_TIMESTAMP_1.png)
 *a) A
 b) E
 c) D
@@ -1041,7 +1041,7 @@ e) B
 
 Points: 1    
 3.  Which of the following light curves shows the planet with the largest radius?&#8202&#8202
-    ![caption](images/546a40866aa806a3a2dee7db8624dcda_TIMESTAMP_2.png)
+    ![caption](images/generated/546a40866aa806a3a2dee7db8624dcda_TIMESTAMP_2.png)
 *a) C
 b) B
 c) E
@@ -1050,7 +1050,7 @@ e) A
 
 Points: 1    
 4.  Which of the following light curves shows the planet with the largest radius?&#8202&#8202&#8202
-    ![caption](images/546a40866aa806a3a2dee7db8624dcda_TIMESTAMP_3.png)
+    ![caption](images/generated/546a40866aa806a3a2dee7db8624dcda_TIMESTAMP_3.png)
 *a) D
 b) A
 c) B
@@ -1059,7 +1059,7 @@ e) E
 
 Points: 1    
 5.  Which of the following light curves shows the planet with the largest radius?&#8202&#8202&#8202&#8202
-    ![caption](images/546a40866aa806a3a2dee7db8624dcda_TIMESTAMP_4.png)
+    ![caption](images/generated/546a40866aa806a3a2dee7db8624dcda_TIMESTAMP_4.png)
 *a) D
 b) E
 c) A
@@ -1074,7 +1074,7 @@ points per question: 1
 
 Points: 1    
 1.  What is the radius of the exoplanet shown in the following light curve?
-    ![caption](images/98d85d821cc4f5749f78aaf80f28dda8_TIMESTAMP_0.png)
+    ![caption](images/generated/98d85d821cc4f5749f78aaf80f28dda8_TIMESTAMP_0.png)
 *a) 0.116
 b) 0.058
 c) 0.232
@@ -1083,7 +1083,7 @@ e) 0.162
 
 Points: 1    
 2.  What is the radius of the exoplanet shown in the following light curve?&#8202
-    ![caption](images/98d85d821cc4f5749f78aaf80f28dda8_TIMESTAMP_1.png)
+    ![caption](images/generated/98d85d821cc4f5749f78aaf80f28dda8_TIMESTAMP_1.png)
 *a) 0.13
 b) 0.065
 c) 0.26
@@ -1092,7 +1092,7 @@ e) 0.182
 
 Points: 1    
 3.  What is the radius of the exoplanet shown in the following light curve?&#8202&#8202
-    ![caption](images/98d85d821cc4f5749f78aaf80f28dda8_TIMESTAMP_2.png)
+    ![caption](images/generated/98d85d821cc4f5749f78aaf80f28dda8_TIMESTAMP_2.png)
 *a) 0.126
 b) 0.063
 c) 0.252
@@ -1107,7 +1107,7 @@ points per question: 1
 
 Points: 1    
 1.  Which of the labelled points on this HR diagram could correspond to a red supergiant?
-    ![caption](images/86ee42a0ecf5b7c5eb30a1f104419430_TIMESTAMP_0.png)
+    ![caption](images/generated/86ee42a0ecf5b7c5eb30a1f104419430_TIMESTAMP_0.png)
 *a) D
 b) A
 c) B
@@ -1116,7 +1116,7 @@ e) E
 
 Points: 1    
 2.  Which of the labelled points on this HR diagram could correspond to a red supergiant?&#8202
-    ![caption](images/86ee42a0ecf5b7c5eb30a1f104419430_TIMESTAMP_1.png)
+    ![caption](images/generated/86ee42a0ecf5b7c5eb30a1f104419430_TIMESTAMP_1.png)
 *a) D
 b) A
 c) B
@@ -1125,7 +1125,7 @@ e) E
 
 Points: 1    
 3.  Which of the labelled points on this HR diagram could correspond to a red supergiant?&#8202&#8202
-    ![caption](images/86ee42a0ecf5b7c5eb30a1f104419430_TIMESTAMP_2.png)
+    ![caption](images/generated/86ee42a0ecf5b7c5eb30a1f104419430_TIMESTAMP_2.png)
 *a) C
 b) A
 c) B
@@ -1140,7 +1140,7 @@ points per question: 1
 
 Points: 1    
 1.  Each labelled point on this HR diagram is paired with a descriptor below. Which pairing is incorrect?
-    ![caption](images/ae2188415c7b2cf22a103c7e1c460110_TIMESTAMP_0.png)
+    ![caption](images/generated/ae2188415c7b2cf22a103c7e1c460110_TIMESTAMP_0.png)
 *a) E: main-sequence star
 b) A: blue supergiant
 c) B: Sun-like star
@@ -1149,7 +1149,7 @@ e) D: red dwarf
 
 Points: 1    
 2.  Each labelled point on this HR diagram is paired with a descriptor below. Which pairing is incorrect?&#8202
-    ![caption](images/ae2188415c7b2cf22a103c7e1c460110_TIMESTAMP_1.png)
+    ![caption](images/generated/ae2188415c7b2cf22a103c7e1c460110_TIMESTAMP_1.png)
 *a) E: main-sequence star
 b) A: white dwarf
 c) B: Sun-like star
@@ -1158,7 +1158,7 @@ e) D: blue supergiant
 
 Points: 1    
 3.  Each labelled point on this HR diagram is paired with a descriptor below. Which pairing is incorrect?&#8202&#8202
-    ![caption](images/ae2188415c7b2cf22a103c7e1c460110_TIMESTAMP_2.png)
+    ![caption](images/generated/ae2188415c7b2cf22a103c7e1c460110_TIMESTAMP_2.png)
 *a) A: main-sequence star
 b) B: white dwarf
 c) C: Sun-like star

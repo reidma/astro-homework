@@ -644,7 +644,7 @@ def transit_graph(points,stem,num_questions_desired,override_duplicate_stem,plan
             # output path too, so it refers to the image by a path relative to itself.
             image_basename = image_string+'_'+str(len(unique_questions_generated))+'.png'
             image_file = os.path.join(output_image_path,image_basename)
-            image_reference = os.path.join('images',image_basename)
+            image_reference = os.path.join('images','generated',image_basename)
             print("Creating image file: ",image_file)
             generate_transit_graph(fixed_planet_parameters,fixed_graph_parameters,zoom_level,labels,image_file)
             
@@ -784,7 +784,7 @@ def hr_diagram_question(points,stem,num_questions_desired,override_duplicate_ste
                 os.makedirs(output_image_path)
             image_basename = get_image_filename(stem)+'_'+str(len(unique_questions_generated))+'.png'
             image_file = os.path.join(output_image_path,image_basename)
-            image_reference = os.path.join('images',image_basename)
+            image_reference = os.path.join('images','generated',image_basename)
             print("Creating image file: ",image_file)
             generate_hr_question_graph(drawn_positions,diagram_parameters,image_file)
 
