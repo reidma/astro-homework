@@ -7,7 +7,7 @@ license = { file = "LICENSE" }
 authors = [
     { name = "Michael Reid" },
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "batman-package>=2.5",
     "inflect>=7.0",
