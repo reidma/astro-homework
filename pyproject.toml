@@ -39,4 +39,4 @@ build-backend = "hatchling.build"
 packages = ["src/astro_homework"]
 
 [tool.uv.sources]
-pretty-hr-diagram = { git = "https://github.com/reidma/pretty-hr-diagram", rev = "v1.0.0" }
+pretty-hr-diagram = { git = "https://github.com/reidma/pretty-hr-diagram", rev = "v1.1.0" }

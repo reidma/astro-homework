@@ -41,14 +41,15 @@ def test_comprehensive_question_set_matches_golden(tmp_path, monkeypatch):
         "Generated markdown differs from the golden snapshot"
     )
 
-    # The transit_graph and hr_diagram questions in the example should produce image files.
+    # The transit_graph and hr_diagram questions in the example should produce image
+    # files: 24 question images plus one region preview.
     generated_images = list((tmp_path / "images" / "generated").glob("*.png"))
-    assert len(generated_images) == 24
+    assert len(generated_images) == 25
 
     # A second run in the same directory should clear images/generated/ first, so
-    # the image count must stay at exactly 24 rather than accumulating.
+    # the image count must stay the same rather than accumulating.
     random.seed(SEED)
     np.random.seed(SEED)
     main()
     generated_images = list((tmp_path / "images" / "generated").glob("*.png"))
-    assert len(generated_images) == 24
+    assert len(generated_images) == 25

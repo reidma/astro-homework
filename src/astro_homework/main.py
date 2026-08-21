@@ -196,7 +196,8 @@ def write_quiz(markdown_output_location, quiz_data_from_file, quiz_description, 
                 new_questions = hr_diagram_question(question.get('points', 1), question['stem'],
                     question['versions_requested'], question['override_duplicate_stem'],
                     details['diagram_points'], details['question_mode'],
-                    details.get('diagram_parameters', {}), output_image_path)
+                    details.get('diagram_parameters', {}), output_image_path,
+                    details.get('region_preview', False))
             else:
                 raise Exception('Unrecognized question type')
 

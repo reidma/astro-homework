@@ -18,10 +18,25 @@ def generate_hr_question_graph(point_positions,diagram_parameters,filename):
     plot_parameters = {'dpi': 77, 'dark': True,
         'show_ms_annotations': False, 'show_radius_lines': False}
     plot_parameters.update(diagram_parameters)
-    # These three are managed here and can't be overridden by the question file.
-    for reserved_key in ('points','savepath','show'):
+    # These are managed here and can't be overridden by the question file.
+    for reserved_key in ('points','regions','savepath','show'):
         plot_parameters.pop(reserved_key,None)
     plot_hr_diagram(points=point_positions,savepath=filename,show=False,**plot_parameters)
+
+def generate_hr_region_preview(labelled_regions,sample_positions,diagram_parameters,filename):
+    # Draw the authoring-aid version of an HR diagram question: the author's
+    # rectangular regions, labelled, with an unlabelled dot at every position that
+    # was drawn for a version of the question. This lets the author check at a
+    # glance that the regions are where they intended and that the dots land
+    # inside them. This diagram is for the author only and is never referenced by
+    # the generated quiz, because it gives away the answer.
+    plot_parameters = {'dpi': 77, 'dark': True,
+        'show_ms_annotations': False, 'show_radius_lines': False}
+    plot_parameters.update(diagram_parameters)
+    for reserved_key in ('points','regions','savepath','show'):
+        plot_parameters.pop(reserved_key,None)
+    unlabelled_points = [(teff,lum,None) for (teff,lum) in sample_positions]
+    plot_hr_diagram(regions=labelled_regions,points=unlabelled_points,savepath=filename,show=False,**plot_parameters)
 
 def generate_transit_graph(fixed_planet_parameters,fixed_graph_parameters,zoom_level,labels,filename):
 

@@ -32,7 +32,7 @@ requires-dist = [
     { name = "inflect", specifier = ">=7.0" },
     { name = "matplotlib", specifier = ">=3.8" },
     { name = "numpy", specifier = ">=1.26" },
-    { name = "pretty-hr-diagram", git = "https://github.com/reidma/pretty-hr-diagram?rev=v1.0.0" },
+    { name = "pretty-hr-diagram", git = "https://github.com/reidma/pretty-hr-diagram?rev=v1.1.0" },
     { name = "setuptools", marker = "python_full_version >= '3.12'", specifier = ">=69" },
     { name = "simpleeval", specifier = ">=1.0.7" },
 ]
@@ -681,8 +681,8 @@ wheels = [
 
 [[package]]
 name = "pretty-hr-diagram"
-version = "1.0.0"
-source = { git = "https://github.com/reidma/pretty-hr-diagram?rev=v1.0.0#f0de170da808fc8c44658e2bb9d2f3585fe9e612" }
+version = "1.1.0"
+source = { git = "https://github.com/reidma/pretty-hr-diagram?rev=v1.1.0#65bb9b1af8f9c3da8de68a1896ea2956f5a8297b" }
 dependencies = [
     { name = "matplotlib" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },

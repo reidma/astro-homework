@@ -256,13 +256,14 @@
         {
             "question_type": "hr_diagram",
             "points": 1,
-            "explanatory note": "This question shows an HR diagram with five points on it, labelled A through E, drawn by the pretty-hr-diagram library. Each point is placed randomly within the rectangular region you define with its teff (surface temperature in K) and lum (luminosity in solar luminosities) ranges, so every version of the question looks a little different. Exactly one point must be tagged with 'correct': true; in tagged_correct mode, that point's letter is the correct answer. Make sure that the region of the correct point matches whatever the stem asks about, and that no distractor's region could also satisfy the stem. The code warns you if any two regions overlap or share a boundary, because points drawn in overlapping regions could make the question ambiguous. Options accepted by the library's plot_hr_diagram function can be passed through diagram_parameters, for example to turn diagram features on or off or to change the resolution.",
+            "explanatory note": "This question shows an HR diagram with five points on it, labelled A through E, drawn by the pretty-hr-diagram library. Each point is placed randomly within the rectangular region you define with its teff (surface temperature in K) and lum (luminosity in solar luminosities) ranges, so every version of the question looks a little different. Exactly one point must be tagged with 'correct': true; in tagged_correct mode, that point's letter is the correct answer. Make sure that the region of the correct point matches whatever the stem asks about, and that no distractor's region could also satisfy the stem. The code warns you if any two regions overlap or share a boundary, because points drawn in overlapping regions could make the question ambiguous. Options accepted by the library's plot_hr_diagram function can be passed through diagram_parameters, for example to turn diagram features on or off or to change the resolution. Setting region_preview to true, as here, produces one extra diagram showing your regions with every drawn point on it, so you can quickly check that the regions are where you intended and the dots land inside them. The preview is for your eyes only: it is never referenced by the generated quiz, because it gives away the answer.",
             "stem": "Which of the labelled points on this HR diagram could correspond to a red supergiant?",
             "versions_requested": 3,
             "override_duplicate_stem": true,
             "hr_diagram":
             {
                 "question_mode": "tagged_correct",
+                "region_preview": true,
                 "diagram_points":
                 [
                     {"teff": [3000,4500], "lum": [10000,300000], "correct": true},

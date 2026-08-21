@@ -5,7 +5,7 @@ import os
 import warnings
 from .formatting import format_multiple_choice, format_numeric_question, format_multiple_answer
 from .utilities import add_blank_characters, correct_articles, round_sigfigs, select_random_items_from_list, get_image_filename, warn_if_stem_says_all_that_apply, evaluate_formula
-from .make_graphs import generate_transit_graph, generate_hr_question_graph
+from .make_graphs import generate_transit_graph, generate_hr_question_graph, generate_hr_region_preview
 
 # Generous ceiling on candidate-generation attempts, per unique item needed.
 # Attempts are cheap, so this is far more than any feasible question requires,
@@ -713,15 +713,18 @@ def draw_within_log_range(value):
         return 10**random.uniform(math.log10(low),math.log10(high))
     return value
 
+def as_range(value):
+    # A diagram point property can be a fixed number or a [low, high] range;
+    # treat fixed values as ranges of zero width.
+    if isinstance(value,list):
+        return (min(value),max(value))
+    return (value,value)
+
 def warn_about_overlapping_regions(diagram_points,stem):
     # Two points whose regions overlap, or even just share a boundary, can be drawn
     # in positions that make the question ambiguous: a distractor could land in the
     # same part of the diagram as the correct answer. Warn the author when that is
-    # possible. Fixed values are treated as ranges of zero width.
-    def as_range(value):
-        if isinstance(value,list):
-            return (min(value),max(value))
-        return (value,value)
+    # possible.
     for i in range(len(diagram_points)):
         for j in range(i+1,len(diagram_points)):
             teff_i = as_range(diagram_points[i]['teff'])
@@ -735,7 +738,7 @@ def warn_about_overlapping_regions(diagram_points,stem):
                     + str(i+1) + ' and ' + str(j+1) + ' have regions that overlap or touch. ' \
                     + 'This could produce an ambiguous question. Consider separating the regions.')
 
-def hr_diagram_question(points,stem,num_questions_desired,override_duplicate_stem,diagram_points,question_mode,diagram_parameters,output_image_path):
+def hr_diagram_question(points,stem,num_questions_desired,override_duplicate_stem,diagram_points,question_mode,diagram_parameters,output_image_path,region_preview=False):
     '''A question about labelled points on a Hertzsprung-Russell diagram, drawn with
     the pretty-hr-diagram library. Each point is placed randomly within an
     author-supplied rectangular region of the diagram, so every version of the
@@ -775,6 +778,10 @@ def hr_diagram_question(points,stem,num_questions_desired,override_duplicate_ste
     # The answers are often the same letters from version to version, with the real
     # variation living in the diagram, so also keep track of where the points were drawn.
     previous_point_positions = []
+
+    # Collect every position drawn for an accepted version, so that the region
+    # preview (if requested) can show the author where all of the dots landed.
+    all_drawn_positions = []
 
     # A list that keeps track of all of the unique questions generated. The length of this list
     # Is used to decide when we are done generating questions.
@@ -831,6 +838,27 @@ def hr_diagram_question(points,stem,num_questions_desired,override_duplicate_ste
 
             previous_answer_sets.append(new_set)
             previous_point_positions.append(drawn_positions)
+            all_drawn_positions.extend(drawn_positions)
             unique_questions_generated.append(format_multiple_choice(\
                 str(len(unique_questions_generated)+1),points,stem_with_blanks,correct_answer[0],distractors,image_reference))
+
+    # If requested, draw the authoring-aid preview: the regions the points are drawn
+    # from, labelled in the order they appear in the quiz file, with a dot at every
+    # position used by any version. This file is for the author's eyes only and is
+    # deliberately not referenced by the generated quiz, since it reveals the answer.
+    if region_preview:
+        labelled_regions = []
+        for k, point in enumerate(diagram_points):
+            teff_range = as_range(point['teff'])
+            lum_range = as_range(point['lum'])
+            label = str(k+1)
+            if 'descriptor' in point:
+                label += ': ' + str(point['descriptor'])
+            if point.get('correct'):
+                label += ' (correct)'
+            labelled_regions.append((teff_range[0],teff_range[1],lum_range[0],lum_range[1],label))
+        preview_file = os.path.join(output_image_path,get_image_filename(stem)+'_region_preview.png')
+        print("Creating region preview (for the author only): ",preview_file)
+        generate_hr_region_preview(labelled_regions,all_drawn_positions,diagram_parameters,preview_file)
+
     return unique_questions_generated
