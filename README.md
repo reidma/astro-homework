@@ -102,6 +102,14 @@ If you request more versions than the supplied answers can support, the program 
 
 Because the graphs are generated randomly, review them for clarity before releasing an assignment; occasionally a graph comes out crowded and hard to interpret.
 
+**hr_diagram** — Generates a Hertzsprung-Russell diagram with five points marked on it in red, labelled A through E, using the [pretty-hr-diagram](https://github.com/reidma/pretty-hr-diagram) library (installed automatically as a dependency). Supply:
+
+* `diagram_points` — a list of exactly five points. Each point has `teff` (surface temperature in K) and `lum` (luminosity in solar luminosities), given either as fixed numbers or as `[min, max]` ranges defining a rectangular region of the diagram; each version of the question draws a random position within each region (luminosities are drawn uniformly in the logarithm, matching the diagram's log axis). Exactly one point must carry `"correct": true`. The points are shuffled for each version, so the correct letter varies.
+* `question_mode` — `"tagged_correct"` asks the student to identify the tagged point (for example, "Which of the labelled points could be a red supergiant?"); the answer options are the letters A–E. `"descriptor_mismatch"` requires every point to also carry a `descriptor`; the answer options pair each letter with its descriptor, and the student identifies the incorrect pairing. You guarantee the mismatch by giving the tagged point a region that contradicts its descriptor — all the other descriptors must genuinely match their regions.
+* `diagram_parameters` (optional) — passed through to the library's `plot_hr_diagram` function, so you can toggle diagram features (`show_gaia_sample`, `show_famous_stars`, ...) or change the resolution. The defaults here use a light background (`dark: false`) and a lower resolution (`dpi: 110`) than the library's own, to keep quiz files a reasonable size.
+
+Two cautions. The regions must not overlap or share a boundary — a distractor point drawn in the same part of the diagram as the correct answer makes the question ambiguous, and the program warns you if that is possible. And as with transit graphs, review the generated diagrams before releasing an assignment.
+
 ## Development
 
 The project carries a regression test that generates the comprehensive example with fixed random seeds and compares the output word-for-word against a saved snapshot:

@@ -6,42 +6,42 @@ points per question: 1
 
 Points: 1
 1.  Which of the following is a food?
-*a) cheese
-b) pencil
-c) towel
-d) toothbrush
-e) laptop
+*a) lettuce
+b) towel
+c) laptop
+d) toaster
+e) toothbrush
 
 Points: 1
 2.  Which of the following is a food?&#8202
-*a) hotdog
-b) toaster
-c) bicycle
-d) towel
+*a) lettuce
+b) laptop
+c) pencil
+d) bicycle
 e) toothbrush
 
 Points: 1
 3.  Which of the following is a food?&#8202&#8202
-*a) lemon
-b) towel
+*a) cheese
+b) toothbrush
 c) pencil
-d) laptop
-e) toothbrush
+d) towel
+e) toaster
 
 Points: 1
 4.  Which of the following is a food?&#8202&#8202&#8202
-*a) lettuce
-b) towel
-c) toothbrush
-d) laptop
-e) pencil
+*a) lemon
+b) toaster
+c) laptop
+d) towel
+e) bicycle
 
 Points: 1
 5.  Which of the following is a food?&#8202&#8202&#8202&#8202
-*a) lettuce
-b) toaster
-c) laptop
-d) toothbrush
+*a) hotdog
+b) towel
+c) toaster
+d) laptop
 e) pencil
 
 END_GROUP
@@ -53,91 +53,91 @@ points per question: 1
 Points: 1    
 1.  What is this a picture of?
     ![caption](images/pexels-cat.jpg)
-*a) A cat
-b) A bicycle
-c) A wedge of cheese
+*a) A cute animal
+b) A wedge of cheese
+c) A dog
 d) A lizard
-e) A bonobo
+e) A bird
 
 Points: 1    
 2.  What is this a picture of?&#8202
     ![caption](images/pexels-cat.jpg)
-*a) A cute animal
-b) A bird
-c) A bicycle
-d) A bonobo
-e) A wedge of cheese
+*a) A gray tabby
+b) A lizard
+c) A bird
+d) A bicycle
+e) A bonobo
 
 Points: 1    
 3.  What is this a picture of?&#8202&#8202
     ![caption](images/pexels-cat.jpg)
-*a) A cat
-b) A wedge of cheese
-c) A lizard
-d) A dog
-e) A bicycle
+*a) A cute animal
+b) A dog
+c) A bicycle
+d) A lizard
+e) A bird
 
 Points: 1    
 4.  What is this a picture of?&#8202&#8202&#8202
     ![caption](images/pexels-cat.jpg)
-*a) A cat
+*a) A gray tabby
+b) A wedge of cheese
+c) A dog
+d) A lizard
+e) A bicycle
+
+Points: 1    
+5.  What is this a picture of?&#8202&#8202&#8202&#8202
+    ![caption](images/pexels-cat.jpg)
+*a) A cute animal
 b) A wedge of cheese
 c) A lizard
 d) A bicycle
 e) A bird
 
 Points: 1    
-5.  What is this a picture of?&#8202&#8202&#8202&#8202
-    ![caption](images/pexels-cat.jpg)
-*a) A cute animal
-b) A lizard
-c) A bonobo
-d) A bird
-e) A dog
-
-Points: 1    
 6.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202
     ![caption](images/pexels-cat.jpg)
-*a) A cat
-b) A bicycle
-c) A lizard
-d) A bird
-e) A dog
+*a) A cute animal
+b) A bonobo
+c) A bird
+d) A lizard
+e) A bicycle
 
 Points: 1    
 7.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202
     ![caption](images/pexels-cat.jpg)
-*a) A cute animal
-b) A lizard
-c) A bonobo
-d) A bicycle
-e) A wedge of cheese
+*a) A gray tabby
+b) A bird
+c) A bicycle
+d) A wedge of cheese
+e) A lizard
 
 Points: 1    
 8.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202&#8202
     ![caption](images/pexels-cat.jpg)
 *a) A cat
-b) A wedge of cheese
-c) A bird
-d) A bicycle
-e) A dog
+b) A lizard
+c) A wedge of cheese
+d) A dog
+e) A bird
 
 Points: 1    
 9.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
     ![caption](images/pexels-cat.jpg)
 *a) A cat
-b) A bird
-c) A bonobo
-d) A bicycle
+b) A bicycle
+c) A lizard
+d) A bonobo
 e) A dog
 
 Points: 1    
 10.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
      ![caption](images/pexels-cat.jpg)
-*a) A cat
+*a) A cute animal
 b) A bonobo
-c) A wedge of cheese
-d) A dog
+c) A dog
+d) A lizard
 e) A bicycle
 
 Points: 1    
@@ -147,43 +147,43 @@ Points: 1
 b) A bonobo
 c) A lizard
 d) A wedge of cheese
-e) A bird
+e) A bicycle
 
 Points: 1    
 12.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
      ![caption](images/pexels-cat.jpg)
 *a) A cat
 b) A bicycle
-c) A dog
+c) A wedge of cheese
 d) A lizard
 e) A bonobo
 
 Points: 1    
 13.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
      ![caption](images/pexels-cat.jpg)
-*a) A gray tabby
-b) A wedge of cheese
-c) A bonobo
+*a) A cute animal
+b) A bonobo
+c) A wedge of cheese
 d) A bird
-e) A dog
+e) A bicycle
 
 Points: 1    
 14.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
      ![caption](images/pexels-cat.jpg)
-*a) A gray tabby
-b) A lizard
-c) A bicycle
-d) A bonobo
-e) A wedge of cheese
+*a) A cute animal
+b) A bonobo
+c) A bird
+d) A wedge of cheese
+e) A lizard
 
 Points: 1    
 15.  What is this a picture of?&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
      ![caption](images/pexels-cat.jpg)
-*a) A cute animal
-b) A wedge of cheese
+*a) A gray tabby
+b) A bonobo
 c) A dog
-d) A bicycle
-e) A bonobo
+d) A lizard
+e) A bicycle
 
 END_GROUP
 
@@ -193,83 +193,83 @@ points per question: 1
 
 Points: 1
 1.  Which of the following is NOT a conventionally accepted name for a stage in the life cycle of a star? Select all that apply.
-[*] green supergiant
+[*] orange dwarf
 [*] proton star
-[] neutron star
+[] blue supergiant
 [] white dwarf
-[] red dwarf
+[] neutron star
 
 Points: 1
 2.  Which of the following is NOT a conventionally accepted name for a stage in the life cycle of a star? Select all that apply.&#8202
+[*] green supergiant
 [*] ultranova
-[*] orange dwarf
-[] horizontal branch star
-[] red dwarf
+[] red supergiant
+[] black hole
 [] white dwarf
 
 Points: 1
 3.  Which of the following is NOT a conventionally accepted name for a stage in the life cycle of a star? Select all that apply.&#8202&#8202
-[*] green supergiant
-[*] ultranova
-[] red dwarf
-[] red giant
+[*] white hole
+[*] proton star
+[] red supergiant
 [] horizontal branch star
+[] white dwarf
 
 Points: 1
 4.  Which of the following is NOT a conventionally accepted name for a stage in the life cycle of a star? Select all that apply.&#8202&#8202&#8202
-[*] ultranova
-[*] orange dwarf
+[*] brown dwarf
+[*] proton star
+[] red dwarf
 [] white dwarf
-[] red giant
-[] blue supergiant
+[] neutron star
 
 Points: 1
 5.  Which of the following is NOT a conventionally accepted name for a stage in the life cycle of a star? Select all that apply.&#8202&#8202&#8202&#8202
+[*] green supergiant
 [*] brown dwarf
-[*] orange dwarf
-[] neutron star
-[] horizontal branch star
+[] red dwarf
 [] red giant
+[] red supergiant
 
 Points: 1
 6.  Which of the following is NOT a conventionally accepted name for a stage in the life cycle of a star? Select all that apply.&#8202&#8202&#8202&#8202&#8202
 [*] orange dwarf
 [*] proton star
-[] neutron star
+[] white dwarf
+[] red supergiant
 [] horizontal branch star
-[] red dwarf
 
 Points: 1
 7.  Which of the following is NOT a conventionally accepted name for a stage in the life cycle of a star? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202
-[*] white hole
-[*] proton star
-[] horizontal branch star
-[] white dwarf
+[*] orange dwarf
+[*] ultranova
+[] red dwarf
+[] red supergiant
 [] neutron star
 
 Points: 1
 8.  Which of the following is NOT a conventionally accepted name for a stage in the life cycle of a star? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] ultranova
+[*] orange dwarf
 [*] brown dwarf
 [] red dwarf
+[] red supergiant
 [] blue supergiant
-[] black hole
 
 Points: 1
 9.  Which of the following is NOT a conventionally accepted name for a stage in the life cycle of a star? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] green supergiant
-[*] orange dwarf
+[*] proton star
+[*] brown dwarf
 [] neutron star
-[] blue supergiant
 [] red supergiant
+[] black hole
 
 Points: 1
 10.  Which of the following is NOT a conventionally accepted name for a stage in the life cycle of a star? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] orange dwarf
-[*] white hole
-[] red supergiant
+[*] ultranova
+[*] green supergiant
 [] horizontal branch star
-[] neutron star
+[] red giant
+[] red dwarf
 
 END_GROUP
 
@@ -279,43 +279,43 @@ points per question: 1
 
 Points: 1
 1.  Compared to the Sun, a red dwarf would be:
-*a) smaller
-b) bigger
-c) shorter-lived
-d) hotter
-e) more massive
+*a) less massive
+b) more massive
+c) hotter
+d) shorter-lived
+e) bigger
 
 Points: 1
-2.  Compared to the Sun, a red dwarf would be:&#8202
-*a) longer-lived
-b) shorter-lived
-c) hotter
-d) bigger
-e) more massive
+2.  Compared to the Sun, a blue supergiant would be:&#8202
+*a) bigger
+b) smaller
+c) less massive
+d) longer-lived
+e) cooler
 
 Points: 1
 3.  Compared to the Sun, a blue supergiant would be:&#8202&#8202
-*a) more massive
-b) less massive
-c) longer-lived
-d) smaller
-e) cooler
-
-Points: 1
-4.  Compared to the Sun, a blue supergiant would be:&#8202&#8202&#8202
 *a) shorter-lived
 b) longer-lived
-c) cooler
-d) smaller
+c) smaller
+d) cooler
 e) less massive
 
 Points: 1
-5.  Compared to the Sun, a yellow dwarf would be:&#8202&#8202&#8202&#8202
-*a) about the same size
-b) longer-lived
-c) much bigger
-d) much less massive
-e) cooler
+4.  Compared to the Sun, a yellow dwarf would be:&#8202&#8202&#8202
+*a) about the same lifespan
+b) much less massive
+c) cooler
+d) longer-lived
+e) much bigger
+
+Points: 1
+5.  Compared to the Sun, a red dwarf would be:&#8202&#8202&#8202&#8202
+*a) cooler
+b) shorter-lived
+c) hotter
+d) more massive
+e) bigger
 
 END_GROUP
 
@@ -326,42 +326,42 @@ points per question: 1
 Points: 1
 1.  Compared to a mouse, a bowhead whale has a greater:
 *a) size
-b) number of noses
-c) color
+b) color
+c) number of eyes
+d) number of legs
+e) number of noses
+
+Points: 1
+2.  Compared to a fruit fly, a mouse has a greater:&#8202
+*a) lifespan
+b) color
+c) number of noses
 d) number of eyes
 e) number of legs
 
 Points: 1
-2.  Compared to a cat, an elephant has a greater:&#8202
-*a) lifespan
-b) number of noses
-c) number of eyes
+3.  Compared to a cat, a bowhead whale has a greater:&#8202&#8202
+*a) size
+b) color
+c) number of noses
+d) number of legs
+e) number of eyes
+
+Points: 1
+4.  Compared to a mouse, a bowhead whale has a greater:&#8202&#8202&#8202
+*a) mass
+b) number of eyes
+c) number of noses
 d) number of legs
 e) color
 
 Points: 1
-3.  Compared to a mouse, a cat has a greater:&#8202&#8202
-*a) mass
-b) number of noses
-c) number of legs
-d) color
-e) number of eyes
-
-Points: 1
-4.  Compared to a fruit fly, a mouse has a greater:&#8202&#8202&#8202
-*a) size
-b) color
-c) number of legs
-d) number of noses
-e) number of eyes
-
-Points: 1
 5.  Compared to a fruit fly, a cat has a greater:&#8202&#8202&#8202&#8202
 *a) size
-b) number of legs
-c) number of eyes
+b) number of eyes
+c) color
 d) number of noses
-e) color
+e) number of legs
 
 END_GROUP
 
@@ -371,83 +371,83 @@ points per question: 1
 
 Points: 1
 1.  Which of the following lists correctly orders these objects by size, from smallest to largest?
-[*] the Sun, the solar system, the Milky Way galaxy, the universe
-[] the solar system, Pluto, Jupiter, the Sun
-[] Earth, the Local Group, the Milky Way galaxy, the solar system
-[] Earth, the Local Group, the universe, the solar system
-[] the Local Group, the Moon, Pluto, Earth
+[*] the Moon, Jupiter, the Milky Way galaxy, the universe
+[] Jupiter, the Local Group, the solar system, the universe
+[] Pluto, the Moon, the Milky Way galaxy, Earth
+[] Jupiter, the Moon, the Local Group, Pluto
+[] the Milky Way galaxy, the solar system, the Moon, the universe
 
 Points: 1
 2.  Which of the following lists correctly orders these objects by size, from smallest to largest?&#8202
-[*] Pluto, Earth, the Sun, the solar system
-[] the Sun, the Milky Way galaxy, Pluto, the solar system
-[] Pluto, the solar system, the Moon, Earth
-[] the universe, the Moon, the Local Group, the solar system
-[] the Moon, Jupiter, Pluto, the universe
+[*] Pluto, the Moon, Jupiter, the solar system
+[] the Sun, Pluto, Jupiter, Earth
+[] the Milky Way galaxy, the Moon, the universe, Pluto
+[] the Sun, Earth, Pluto, the universe
+[] the Local Group, the universe, the solar system, Jupiter
 
 Points: 1
 3.  Which of the following lists correctly orders these objects by size, from smallest to largest?&#8202&#8202
-[*] Pluto, Jupiter, the solar system, the universe
-[] the Local Group, Earth, the Moon, the solar system
-[] Jupiter, the Moon, the Sun, the universe
-[] Earth, Jupiter, the Milky Way galaxy, the Moon
-[] Earth, Jupiter, the Moon, the universe
+[*] Pluto, the Moon, Earth, Jupiter
+[] Pluto, Jupiter, the Moon, the Local Group
+[] the solar system, Pluto, the Moon, Earth
+[] Jupiter, the universe, the Local Group, the Milky Way galaxy
+[] the Moon, Earth, the solar system, Jupiter
 
 Points: 1
 4.  Which of the following lists correctly orders these objects by size, from smallest to largest?&#8202&#8202&#8202
-[*] Pluto, the Moon, the solar system, the universe
-[] the Milky Way galaxy, the Local Group, Jupiter, Pluto
-[] Pluto, the solar system, Jupiter, the Milky Way galaxy
-[] the Local Group, Earth, the Moon, the solar system
-[] the solar system, the universe, Jupiter, the Sun
+[*] Jupiter, the solar system, the Milky Way galaxy, the universe
+[] the Milky Way galaxy, the universe, the solar system, the Moon
+[] the universe, the Sun, the solar system, Jupiter
+[] the solar system, the Moon, the Local Group, the Sun
+[] Jupiter, the Milky Way galaxy, the solar system, Pluto
 
 Points: 1
 5.  Which of the following lists correctly orders these objects by size, from smallest to largest?&#8202&#8202&#8202&#8202
-[*] Earth, the Sun, the solar system, the Milky Way galaxy
-[] the Local Group, the Moon, the Milky Way galaxy, Jupiter
-[] the Sun, Jupiter, the Milky Way galaxy, the Local Group
-[] the universe, Earth, the solar system, the Local Group
-[] the solar system, Jupiter, the Sun, the Moon
+[*] Jupiter, the solar system, the Milky Way galaxy, the Local Group
+[] the Local Group, the universe, Jupiter, the Moon
+[] the Moon, the Milky Way galaxy, Jupiter, Pluto
+[] the solar system, the universe, Earth, Jupiter
+[] Earth, the universe, the Milky Way galaxy, the Sun
 
 Points: 1
 6.  Which of the following lists correctly orders these objects by size, from smallest to largest?&#8202&#8202&#8202&#8202&#8202
-[*] the Moon, the solar system, the Milky Way galaxy, the universe
-[] Pluto, the universe, the solar system, the Local Group
-[] Earth, the Sun, the universe, the Moon
-[] the Local Group, Jupiter, the Milky Way galaxy, the Sun
-[] the solar system, Earth, the Milky Way galaxy, the Sun
+[*] the Moon, Earth, the Sun, the Local Group
+[] the Local Group, the solar system, Pluto, Earth
+[] the Local Group, the solar system, the Moon, Pluto
+[] Jupiter, the Milky Way galaxy, the Local Group, Earth
+[] Jupiter, the universe, Earth, the Milky Way galaxy
 
 Points: 1
 7.  Which of the following lists correctly orders these objects by size, from smallest to largest?&#8202&#8202&#8202&#8202&#8202&#8202
-[*] the Moon, Jupiter, the Sun, the universe
-[] the Moon, the Milky Way galaxy, Jupiter, the universe
-[] the universe, the Moon, the solar system, Jupiter
-[] the Moon, Jupiter, the solar system, the Sun
-[] Pluto, the Local Group, the Sun, Jupiter
+[*] Pluto, the Moon, the Sun, the universe
+[] the universe, the Sun, the Moon, the solar system
+[] the Local Group, the Milky Way galaxy, the Moon, Pluto
+[] Jupiter, the Moon, the universe, the Local Group
+[] Earth, the Moon, the Local Group, the Milky Way galaxy
 
 Points: 1
 8.  Which of the following lists correctly orders these objects by size, from smallest to largest?&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] the Moon, Jupiter, the Sun, the solar system
-[] Jupiter, Earth, the solar system, the universe
-[] the Moon, the universe, the Local Group, the Milky Way galaxy
-[] Jupiter, the Moon, the Sun, the solar system
-[] the solar system, Pluto, Jupiter, the Moon
+[*] Pluto, Earth, the Sun, the Local Group
+[] the solar system, the Local Group, Pluto, the Sun
+[] the solar system, the Milky Way galaxy, the universe, Jupiter
+[] Earth, the universe, the Local Group, the Sun
+[] Pluto, the Sun, the Moon, Jupiter
 
 Points: 1
 9.  Which of the following lists correctly orders these objects by size, from smallest to largest?&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Pluto, the solar system, the Local Group, the universe
-[] the universe, the Sun, the Milky Way galaxy, Earth
-[] Jupiter, the Moon, the Sun, Earth
-[] the solar system, the Local Group, Pluto, the universe
-[] the Moon, the Sun, Jupiter, Earth
+[*] Pluto, Jupiter, the Sun, the Local Group
+[] Jupiter, the universe, the Moon, the Sun
+[] the universe, the Moon, Earth, the solar system
+[] the Milky Way galaxy, the Moon, the Sun, the solar system
+[] the Milky Way galaxy, the universe, the solar system, Earth
 
 Points: 1
 10.  Which of the following lists correctly orders these objects by size, from smallest to largest?&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Pluto, the Moon, the solar system, the Milky Way galaxy
-[] the Moon, the Milky Way galaxy, Pluto, Jupiter
-[] the Milky Way galaxy, the Local Group, Pluto, Jupiter
-[] the solar system, the Moon, Jupiter, the Sun
-[] Jupiter, the Local Group, Earth, the Moon
+[*] Pluto, Earth, the solar system, the Milky Way galaxy
+[] Pluto, the Local Group, the Sun, the solar system
+[] the Local Group, Earth, the Sun, the solar system
+[] the Milky Way galaxy, Earth, Jupiter, the solar system
+[] the universe, the solar system, Pluto, the Milky Way galaxy
 
 END_GROUP
 
@@ -457,83 +457,83 @@ points per question: 1
 
 Points: 1
 1.  Which of the following lists correctly orders these objects by size, from smallest to largest? Select all that apply.
-[*] the Sun, the Milky Way galaxy, the Local Group, the universe
-[*] the Moon, the solar system, the Local Group, the universe
-[] the Local Group, the Milky Way galaxy, Jupiter, the solar system
-[] the Local Group, Pluto, the solar system, the Milky Way galaxy
-[] Earth, the Sun, Pluto, the solar system
+[*] Pluto, the Moon, the Sun, the solar system
+[*] Jupiter, the solar system, the Milky Way galaxy, the universe
+[] Jupiter, the Moon, the solar system, the Milky Way galaxy
+[] the Local Group, Earth, the Moon, the Sun
+[] the Milky Way galaxy, the Sun, the Moon, the Local Group
 
 Points: 1
 2.  Which of the following lists correctly orders these objects by size, from smallest to largest? Select all that apply.&#8202
-[*] Pluto, Jupiter, the Sun, the solar system
-[*] Pluto, Earth, the Sun, the universe
-[] the Sun, the universe, Earth, Pluto
-[] Jupiter, the Local Group, Pluto, the Milky Way galaxy
-[] the Moon, the Milky Way galaxy, Jupiter, the Local Group
+[*] the Moon, the solar system, the Milky Way galaxy, the universe
+[*] the Moon, Earth, Jupiter, the Sun
+[] the solar system, Jupiter, the universe, the Sun
+[] the Local Group, Pluto, the Sun, the Milky Way galaxy
+[] the Sun, the Moon, the Milky Way galaxy, the Local Group
 
 Points: 1
 3.  Which of the following lists correctly orders these objects by size, from smallest to largest? Select all that apply.&#8202&#8202
-[*] Pluto, Earth, Jupiter, the Milky Way galaxy
-[*] the Moon, the solar system, the Milky Way galaxy, the universe
-[] the solar system, the Milky Way galaxy, the universe, Pluto
-[] the Local Group, the Milky Way galaxy, the Sun, Jupiter
-[] the universe, the Milky Way galaxy, the solar system, Pluto
+[*] Pluto, the Moon, Earth, the universe
+[*] Pluto, Jupiter, the solar system, the Local Group
+[] Jupiter, the solar system, the Moon, the Sun
+[] the Sun, the universe, Pluto, Earth
+[] Jupiter, the Sun, the Moon, Pluto
 
 Points: 1
 4.  Which of the following lists correctly orders these objects by size, from smallest to largest? Select all that apply.&#8202&#8202&#8202
-[*] Jupiter, the Sun, the Milky Way galaxy, the Local Group
-[*] Earth, Jupiter, the Sun, the Local Group
-[] the Milky Way galaxy, the Local Group, Earth, the Sun
-[] the Local Group, the Sun, the solar system, the Moon
-[] Earth, Jupiter, Pluto, the Milky Way galaxy
+[*] Pluto, the Moon, Jupiter, the universe
+[*] Jupiter, the solar system, the Local Group, the universe
+[] the Milky Way galaxy, the Sun, Pluto, the Local Group
+[] the solar system, the Moon, Earth, the Sun
+[] the Sun, the Local Group, Pluto, the universe
 
 Points: 1
 5.  Which of the following lists correctly orders these objects by size, from smallest to largest? Select all that apply.&#8202&#8202&#8202&#8202
-[*] the Moon, the Sun, the Milky Way galaxy, the Local Group
-[*] Pluto, Earth, the Local Group, the universe
-[] the Moon, the solar system, Jupiter, Pluto
-[] Earth, the Moon, the Sun, the universe
-[] the Milky Way galaxy, Jupiter, Earth, the Sun
+[*] Jupiter, the Sun, the Milky Way galaxy, the Local Group
+[*] the Sun, the solar system, the Local Group, the universe
+[] the Sun, Earth, the solar system, the Moon
+[] the Milky Way galaxy, the Local Group, Earth, Pluto
+[] the solar system, the universe, the Moon, Jupiter
 
 Points: 1
 6.  Which of the following lists correctly orders these objects by size, from smallest to largest? Select all that apply.&#8202&#8202&#8202&#8202&#8202
-[*] Pluto, Earth, Jupiter, the solar system
-[*] the solar system, the Milky Way galaxy, the Local Group, the universe
-[] Earth, the universe, Pluto, the Sun
-[] the Sun, Earth, the Local Group, the Moon
-[] Jupiter, the solar system, the universe, Pluto
+[*] Pluto, the Moon, Jupiter, the Milky Way galaxy
+[*] Jupiter, the Milky Way galaxy, the Local Group, the universe
+[] Pluto, the universe, Jupiter, the Local Group
+[] the Milky Way galaxy, the Moon, Jupiter, the Sun
+[] Jupiter, the solar system, Earth, Pluto
 
 Points: 1
 7.  Which of the following lists correctly orders these objects by size, from smallest to largest? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Pluto, the Moon, Earth, the Milky Way galaxy
-[*] the Moon, the Milky Way galaxy, the Local Group, the universe
-[] the Local Group, the universe, the Moon, the solar system
-[] Pluto, the Sun, the universe, the Local Group
-[] the solar system, Earth, the Moon, Jupiter
+[*] Pluto, the Moon, the Milky Way galaxy, the universe
+[*] Pluto, the solar system, the Milky Way galaxy, the universe
+[] Pluto, the Milky Way galaxy, the solar system, Jupiter
+[] Earth, the Sun, the universe, the solar system
+[] the Local Group, Earth, the universe, the Sun
 
 Points: 1
 8.  Which of the following lists correctly orders these objects by size, from smallest to largest? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] the Moon, the solar system, the Local Group, the universe
-[*] Jupiter, the Sun, the Local Group, the universe
-[] the Local Group, the solar system, the universe, the Milky Way galaxy
-[] the Local Group, the Moon, Pluto, Earth
-[] the Local Group, the solar system, Pluto, the Sun
+[*] Pluto, Jupiter, the Milky Way galaxy, the universe
+[*] Pluto, Jupiter, the Local Group, the universe
+[] Pluto, the Local Group, the universe, the Moon
+[] the Milky Way galaxy, the Moon, the solar system, the Local Group
+[] the universe, the Moon, Pluto, Earth
 
 Points: 1
 9.  Which of the following lists correctly orders these objects by size, from smallest to largest? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Earth, Jupiter, the solar system, the universe
-[*] Pluto, Earth, the Sun, the solar system
-[] the Sun, Jupiter, the universe, the Moon
-[] the Sun, Pluto, the solar system, Jupiter
-[] the Moon, the Sun, Pluto, the Local Group
+[*] Pluto, the Sun, the Milky Way galaxy, the Local Group
+[*] the Moon, the Milky Way galaxy, the Local Group, the universe
+[] the Milky Way galaxy, the universe, Earth, the solar system
+[] the Sun, the Local Group, Earth, the Milky Way galaxy
+[] Earth, the Moon, the Sun, the universe
 
 Points: 1
 10.  Which of the following lists correctly orders these objects by size, from smallest to largest? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Pluto, Jupiter, the Local Group, the universe
-[*] Pluto, Earth, the Sun, the universe
-[] Jupiter, the Milky Way galaxy, the solar system, Earth
-[] the Local Group, the solar system, the universe, Earth
-[] the Local Group, Pluto, the solar system, Jupiter
+[*] Pluto, Earth, the Milky Way galaxy, the Local Group
+[*] Pluto, Earth, the Local Group, the universe
+[] the Sun, the Milky Way galaxy, Earth, Pluto
+[] the Moon, Pluto, the Local Group, Earth
+[] the Milky Way galaxy, the solar system, the Sun, the universe
 
 END_GROUP
 
@@ -543,163 +543,163 @@ points per question: 1
 
 Points: 1
 1.  Which of the following animals is correctly paired with one of its characteristics? Select all that apply.
-[*] Dolphin, aquatic
-[*] Cat, common housepet
+[*] Flamingo, pink
 [*] Dolphin, gray
-[] Cat, can dive to hundreds of meters
-[] Flamingo, gray
+[*] Cat, feline
+[] Dolphin, feline
+[] Cat, egg-laying
 
 Points: 1
 2.  Which of the following animals is correctly paired with one of its characteristics? Select all that apply.&#8202
-[*] Cat, common housepet
-[*] Cat, feline
+[*] Dolphin, aquatic
 [*] Flamingo, egg-laying
-[] Dolphin, furry
-[] Dolphin, egg-laying
+[*] Flamingo, bird
+[] Dolphin, common housepet
+[] Flamingo, gray
 
 Points: 1
 3.  Which of the following animals is correctly paired with one of its characteristics? Select all that apply.&#8202&#8202
-[*] Flamingo, egg-laying
-[*] Cat, furry
 [*] Cat, feline
-[] Cat, aquatic
-[] Flamingo, furry
+[*] Cat, furry
+[*] Flamingo, pink
+[] Flamingo, common housepet
+[] Flamingo, gray
 
 Points: 1
 4.  Which of the following animals is correctly paired with one of its characteristics? Select all that apply.&#8202&#8202&#8202
 [*] Dolphin, gray
-[*] Cat, feline
 [*] Flamingo, pink
-[] Dolphin, bird
-[] Cat, pink
+[*] Dolphin, aquatic
+[] Dolphin, egg-laying
+[] Cat, bird
 
 Points: 1
 5.  Which of the following animals is correctly paired with one of its characteristics? Select all that apply.&#8202&#8202&#8202&#8202
-[*] Flamingo, bird
-[*] Cat, furry
+[*] Dolphin, gray
+[*] Flamingo, pink
 [*] Cat, feline
-[] Dolphin, pink
-[] Cat, pink
+[] Cat, egg-laying
+[] Cat, bird
 
 Points: 1
 6.  Which of the following animals is correctly paired with one of its characteristics? Select all that apply.&#8202&#8202&#8202&#8202&#8202
-[*] Dolphin, gray
-[*] Flamingo, egg-laying
-[*] Flamingo, pink
-[] Flamingo, aquatic
-[] Flamingo, can dive to hundreds of meters
+[*] Flamingo, bird
+[*] Dolphin, can dive to hundreds of meters
+[*] Cat, furry
+[] Cat, can dive to hundreds of meters
+[] Dolphin, common housepet
 
 Points: 1
 7.  Which of the following animals is correctly paired with one of its characteristics? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Flamingo, pink
 [*] Flamingo, bird
+[*] Cat, common housepet
 [*] Dolphin, can dive to hundreds of meters
-[] Flamingo, aquatic
+[] Dolphin, pink
 [] Cat, bird
 
 Points: 1
 8.  Which of the following animals is correctly paired with one of its characteristics? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Cat, feline
-[*] Dolphin, aquatic
 [*] Dolphin, can dive to hundreds of meters
-[] Cat, aquatic
+[*] Flamingo, pink
+[*] Cat, furry
 [] Dolphin, egg-laying
+[] Flamingo, furry
 
 Points: 1
 9.  Which of the following animals is correctly paired with one of its characteristics? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
 [*] Cat, furry
 [*] Dolphin, gray
-[*] Flamingo, pink
+[*] Cat, feline
 [] Cat, gray
-[] Cat, bird
+[] Cat, aquatic
 
 Points: 1
 10.  Which of the following animals is correctly paired with one of its characteristics? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Flamingo, bird
-[*] Dolphin, can dive to hundreds of meters
 [*] Dolphin, aquatic
-[] Dolphin, bird
-[] Dolphin, feline
+[*] Dolphin, gray
+[*] Cat, common housepet
+[] Flamingo, gray
+[] Cat, gray
 
 Points: 1
 11.  Which of the following animals is correctly paired with one of its characteristics? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Dolphin, aquatic
-[*] Flamingo, bird
-[*] Cat, furry
-[] Dolphin, bird
-[] Dolphin, common housepet
+[*] Cat, common housepet
+[*] Dolphin, gray
+[*] Cat, feline
+[] Flamingo, feline
+[] Dolphin, feline
 
 Points: 1
 12.  Which of the following animals is correctly paired with one of its characteristics? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Dolphin, can dive to hundreds of meters
-[*] Cat, furry
-[*] Dolphin, aquatic
+[*] Dolphin, gray
+[*] Flamingo, pink
+[*] Cat, common housepet
+[] Flamingo, aquatic
 [] Flamingo, can dive to hundreds of meters
-[] Flamingo, feline
 
 Points: 1
 13.  Which of the following animals is correctly paired with one of its characteristics? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
+[*] Flamingo, bird
+[*] Cat, common housepet
 [*] Dolphin, gray
-[*] Dolphin, aquatic
-[*] Flamingo, egg-laying
-[] Cat, gray
-[] Cat, pink
+[] Flamingo, furry
+[] Flamingo, gray
 
 Points: 1
 14.  Which of the following animals is correctly paired with one of its characteristics? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Cat, common housepet
-[*] Cat, feline
-[*] Flamingo, pink
-[] Cat, gray
+[*] Dolphin, gray
+[*] Dolphin, aquatic
+[*] Dolphin, can dive to hundreds of meters
+[] Dolphin, egg-laying
 [] Dolphin, furry
 
 Points: 1
 15.  Which of the following animals is correctly paired with one of its characteristics? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Cat, furry
-[*] Cat, common housepet
 [*] Dolphin, gray
-[] Flamingo, gray
-[] Flamingo, aquatic
-
-Points: 1
-16.  Which of the following animals is correctly paired with one of its characteristics? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Cat, common housepet
-[*] Dolphin, gray
-[*] Dolphin, can dive to hundreds of meters
-[] Dolphin, pink
-[] Flamingo, aquatic
-
-Points: 1
-17.  Which of the following animals is correctly paired with one of its characteristics? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Dolphin, aquatic
-[*] Cat, furry
 [*] Flamingo, bird
-[] Flamingo, feline
-[] Cat, aquatic
-
-Points: 1
-18.  Which of the following animals is correctly paired with one of its characteristics? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
 [*] Dolphin, aquatic
-[*] Cat, furry
-[*] Flamingo, pink
-[] Cat, aquatic
+[] Cat, can dive to hundreds of meters
 [] Flamingo, common housepet
 
 Points: 1
-19.  Which of the following animals is correctly paired with one of its characteristics? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Flamingo, pink
+16.  Which of the following animals is correctly paired with one of its characteristics? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
+[*] Flamingo, bird
 [*] Cat, common housepet
+[*] Dolphin, gray
+[] Flamingo, feline
+[] Cat, can dive to hundreds of meters
+
+Points: 1
+17.  Which of the following animals is correctly paired with one of its characteristics? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
+[*] Flamingo, egg-laying
+[*] Dolphin, aquatic
 [*] Cat, feline
-[] Cat, egg-laying
-[] Dolphin, pink
+[] Flamingo, common housepet
+[] Cat, bird
+
+Points: 1
+18.  Which of the following animals is correctly paired with one of its characteristics? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
+[*] Flamingo, bird
+[*] Cat, furry
+[*] Flamingo, egg-laying
+[] Dolphin, furry
+[] Flamingo, aquatic
+
+Points: 1
+19.  Which of the following animals is correctly paired with one of its characteristics? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
+[*] Dolphin, gray
+[*] Cat, furry
+[*] Flamingo, bird
+[] Dolphin, bird
+[] Dolphin, egg-laying
 
 Points: 1
 20.  Which of the following animals is correctly paired with one of its characteristics? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
 [*] Dolphin, aquatic
 [*] Flamingo, egg-laying
-[*] Flamingo, bird
-[] Flamingo, common housepet
-[] Flamingo, furry
+[*] Cat, common housepet
+[] Cat, gray
+[] Flamingo, aquatic
 
 END_GROUP
 
@@ -709,163 +709,163 @@ points per question: 1
 
 Points: 1
 1.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.
-[*] Flamingo, furry
-[*] Cat, egg-laying
-[*] Cat, bird
-[] Dolphin, can dive to hundreds of meters
-[] Dolphin, aquatic
+[*] Cat, aquatic
+[*] Flamingo, can dive to hundreds of meters
+[*] Dolphin, pink
+[] Cat, common housepet
+[] Cat, furry
 
 Points: 1
 2.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202
-[*] Flamingo, furry
+[*] Dolphin, egg-laying
+[*] Dolphin, bird
 [*] Dolphin, common housepet
-[*] Flamingo, gray
-[] Dolphin, aquatic
-[] Dolphin, gray
+[] Dolphin, can dive to hundreds of meters
+[] Cat, common housepet
 
 Points: 1
 3.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202
+[*] Cat, can dive to hundreds of meters
+[*] Dolphin, pink
 [*] Dolphin, egg-laying
-[*] Flamingo, common housepet
-[*] Flamingo, can dive to hundreds of meters
-[] Cat, furry
-[] Flamingo, pink
+[] Dolphin, gray
+[] Cat, common housepet
 
 Points: 1
 4.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202
-[*] Cat, gray
+[*] Dolphin, bird
+[*] Flamingo, aquatic
 [*] Cat, can dive to hundreds of meters
-[*] Dolphin, pink
-[] Dolphin, aquatic
-[] Cat, common housepet
+[] Flamingo, egg-laying
+[] Flamingo, bird
 
 Points: 1
 5.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202&#8202
-[*] Dolphin, feline
-[*] Dolphin, common housepet
-[*] Flamingo, common housepet
-[] Dolphin, can dive to hundreds of meters
-[] Dolphin, aquatic
+[*] Flamingo, aquatic
+[*] Cat, aquatic
+[*] Cat, egg-laying
+[] Cat, furry
+[] Cat, feline
 
 Points: 1
 6.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202&#8202&#8202
-[*] Dolphin, bird
+[*] Flamingo, can dive to hundreds of meters
 [*] Dolphin, egg-laying
-[*] Cat, bird
-[] Dolphin, can dive to hundreds of meters
-[] Flamingo, egg-laying
+[*] Cat, gray
+[] Dolphin, gray
+[] Flamingo, bird
 
 Points: 1
 7.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Dolphin, feline
-[*] Cat, pink
-[*] Flamingo, can dive to hundreds of meters
-[] Flamingo, bird
-[] Dolphin, can dive to hundreds of meters
-
-Points: 1
-8.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Flamingo, can dive to hundreds of meters
+[*] Dolphin, furry
 [*] Flamingo, feline
-[*] Flamingo, aquatic
-[] Flamingo, pink
-[] Cat, common housepet
-
-Points: 1
-9.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Cat, can dive to hundreds of meters
-[*] Cat, egg-laying
-[*] Cat, bird
-[] Cat, common housepet
-[] Flamingo, pink
-
-Points: 1
-10.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Flamingo, can dive to hundreds of meters
-[*] Cat, bird
-[*] Flamingo, aquatic
-[] Cat, feline
-[] Flamingo, pink
-
-Points: 1
-11.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Dolphin, common housepet
-[*] Cat, pink
-[*] Flamingo, furry
-[] Cat, common housepet
-[] Dolphin, aquatic
-
-Points: 1
-12.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Cat, egg-laying
-[*] Flamingo, gray
-[*] Flamingo, can dive to hundreds of meters
-[] Cat, furry
-[] Cat, common housepet
-
-Points: 1
-13.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Cat, pink
-[*] Flamingo, furry
-[*] Flamingo, common housepet
-[] Cat, furry
-[] Flamingo, pink
-
-Points: 1
-14.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Flamingo, common housepet
-[*] Flamingo, can dive to hundreds of meters
-[*] Flamingo, gray
-[] Cat, common housepet
-[] Dolphin, aquatic
-
-Points: 1
-15.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Flamingo, furry
-[*] Cat, can dive to hundreds of meters
-[*] Cat, pink
-[] Dolphin, gray
+[*] Cat, gray
+[] Dolphin, can dive to hundreds of meters
 [] Flamingo, egg-laying
 
 Points: 1
-16.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Flamingo, aquatic
-[*] Dolphin, common housepet
-[*] Cat, aquatic
+8.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202
+[*] Cat, egg-laying
+[*] Dolphin, pink
+[*] Cat, can dive to hundreds of meters
+[] Dolphin, gray
 [] Cat, furry
+
+Points: 1
+9.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
+[*] Dolphin, common housepet
+[*] Flamingo, can dive to hundreds of meters
+[*] Dolphin, furry
+[] Dolphin, gray
+[] Cat, furry
+
+Points: 1
+10.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
+[*] Flamingo, common housepet
+[*] Flamingo, gray
+[*] Flamingo, aquatic
+[] Dolphin, can dive to hundreds of meters
+[] Cat, furry
+
+Points: 1
+11.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
+[*] Flamingo, gray
+[*] Flamingo, common housepet
+[*] Dolphin, common housepet
+[] Dolphin, gray
 [] Flamingo, bird
+
+Points: 1
+12.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
+[*] Flamingo, aquatic
+[*] Cat, gray
+[*] Cat, can dive to hundreds of meters
+[] Cat, feline
+[] Dolphin, can dive to hundreds of meters
+
+Points: 1
+13.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
+[*] Cat, bird
+[*] Flamingo, furry
+[*] Dolphin, egg-laying
+[] Dolphin, can dive to hundreds of meters
+[] Dolphin, gray
+
+Points: 1
+14.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
+[*] Flamingo, aquatic
+[*] Dolphin, furry
+[*] Flamingo, common housepet
+[] Cat, feline
+[] Dolphin, gray
+
+Points: 1
+15.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
+[*] Cat, bird
+[*] Cat, gray
+[*] Dolphin, bird
+[] Flamingo, bird
+[] Cat, common housepet
+
+Points: 1
+16.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
+[*] Flamingo, feline
+[*] Cat, pink
+[*] Cat, aquatic
+[] Cat, common housepet
+[] Dolphin, gray
 
 Points: 1
 17.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
 [*] Dolphin, furry
-[*] Dolphin, pink
-[*] Cat, gray
-[] Flamingo, pink
-[] Cat, feline
+[*] Flamingo, common housepet
+[*] Flamingo, feline
+[] Dolphin, gray
+[] Dolphin, can dive to hundreds of meters
 
 Points: 1
 18.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Cat, aquatic
 [*] Dolphin, egg-laying
-[*] Flamingo, aquatic
-[] Flamingo, pink
-[] Flamingo, bird
+[*] Flamingo, common housepet
+[*] Flamingo, feline
+[] Dolphin, aquatic
+[] Flamingo, egg-laying
 
 Points: 1
 19.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Flamingo, furry
-[*] Cat, can dive to hundreds of meters
-[*] Flamingo, aquatic
-[] Flamingo, bird
-[] Dolphin, gray
+[*] Flamingo, common housepet
+[*] Cat, gray
+[*] Dolphin, egg-laying
+[] Flamingo, egg-laying
+[] Cat, common housepet
 
 Points: 1
 20.  Which of the following are INCORRECT pairings of a type of star and its description? Select all that apply.&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202&#8202
-[*] Cat, egg-laying
-[*] Flamingo, can dive to hundreds of meters
+[*] Dolphin, feline
+[*] Dolphin, common housepet
 [*] Flamingo, common housepet
-[] Dolphin, aquatic
-[] Cat, common housepet
+[] Dolphin, gray
+[] Flamingo, bird
 
 END_GROUP
 
@@ -874,44 +874,44 @@ pick: 1
 points per question: 1
 
 Points: 2
-1.  Consider a spacecraft capable of traveling at 8 percent of the speed of light. How many times could such a spacecraft cross a galaxy 1.73 hundred thousand light years in diameter within 3362 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
-=   1550.0 +- 77.5
+1.  Consider a spacecraft capable of traveling at 8 percent of the speed of light. How many times could such a spacecraft cross a galaxy 0.624 hundred thousand light years in diameter within 4095 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
+=   5250.0 +- 262.5
 
 Points: 2
-2.  Consider a spacecraft capable of traveling at 19 percent of the speed of light. How many times could such a spacecraft cross a galaxy 1.15 hundred thousand light years in diameter within 4183 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
-=   6910.0 +- 345.5
+2.  Consider a spacecraft capable of traveling at 21 percent of the speed of light. How many times could such a spacecraft cross a galaxy 0.587 hundred thousand light years in diameter within 3887 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
+=   13900.0 +- 695.0
 
 Points: 2
-3.  Consider a spacecraft capable of traveling at 11 percent of the speed of light. How many times could such a spacecraft cross a galaxy 1.97 hundred thousand light years in diameter within 3290 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
-=   1840.0 +- 92.0
+3.  Consider a spacecraft capable of traveling at 20 percent of the speed of light. How many times could such a spacecraft cross a galaxy 0.924 hundred thousand light years in diameter within 2455 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
+=   5310.0 +- 265.5
 
 Points: 2
-4.  Consider a spacecraft capable of traveling at 10 percent of the speed of light. How many times could such a spacecraft cross a galaxy 0.854 hundred thousand light years in diameter within 2402 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
-=   2810.0 +- 140.5
+4.  Consider a spacecraft capable of traveling at 12 percent of the speed of light. How many times could such a spacecraft cross a galaxy 1.43 hundred thousand light years in diameter within 1497 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
+=   1260.0 +- 63.0
 
 Points: 2
-5.  Consider a spacecraft capable of traveling at 21 percent of the speed of light. How many times could such a spacecraft cross a galaxy 1.29 hundred thousand light years in diameter within 2953 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
-=   4810.0 +- 240.5
+5.  Consider a spacecraft capable of traveling at 11 percent of the speed of light. How many times could such a spacecraft cross a galaxy 0.878 hundred thousand light years in diameter within 3346 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
+=   4190.0 +- 209.5
 
 Points: 2
-6.  Consider a spacecraft capable of traveling at 20 percent of the speed of light. How many times could such a spacecraft cross a galaxy 1.95 hundred thousand light years in diameter within 3282 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
-=   3370.0 +- 168.5
+6.  Consider a spacecraft capable of traveling at 18 percent of the speed of light. How many times could such a spacecraft cross a galaxy 1.22 hundred thousand light years in diameter within 1545 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
+=   2280.0 +- 114.0
 
 Points: 2
-7.  Consider a spacecraft capable of traveling at 22 percent of the speed of light. How many times could such a spacecraft cross a galaxy 0.535 hundred thousand light years in diameter within 3134 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
-=   12900.0 +- 645.0
+7.  Consider a spacecraft capable of traveling at 16 percent of the speed of light. How many times could such a spacecraft cross a galaxy 1.7 hundred thousand light years in diameter within 4163 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
+=   3920.0 +- 196.0
 
 Points: 2
-8.  Consider a spacecraft capable of traveling at 10 percent of the speed of light. How many times could such a spacecraft cross a galaxy 1.26 hundred thousand light years in diameter within 3773 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
-=   2990.0 +- 149.5
+8.  Consider a spacecraft capable of traveling at 9 percent of the speed of light. How many times could such a spacecraft cross a galaxy 0.515 hundred thousand light years in diameter within 2625 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
+=   4590.0 +- 229.5
 
 Points: 2
-9.  Consider a spacecraft capable of traveling at 14 percent of the speed of light. How many times could such a spacecraft cross a galaxy 1.89 hundred thousand light years in diameter within 1345 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
-=   996.0 +- 49.8
+9.  Consider a spacecraft capable of traveling at 15 percent of the speed of light. How many times could such a spacecraft cross a galaxy 0.913 hundred thousand light years in diameter within 3430 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
+=   5640.0 +- 282.0
 
 Points: 2
-10.  Consider a spacecraft capable of traveling at 23 percent of the speed of light. How many times could such a spacecraft cross a galaxy 0.54 hundred thousand light years in diameter within 1816 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
-=   7730.0 +- 386.5
+10.  Consider a spacecraft capable of traveling at 22 percent of the speed of light. How many times could such a spacecraft cross a galaxy 0.558 hundred thousand light years in diameter within 4735 million years? Only count single crossings and express your answer as a whole number. So, if your answer were that the spacecraft could cross back and forth across the galaxy a single time, you would enter '2'.
+=   18700.0 +- 935.0
 
 END_GROUP
 
@@ -921,48 +921,48 @@ points per question: 1
 
 Points: 1    
 1.  Which of these planets has the largest radius?
-    ![caption](images/0fb7db2e19301b3b3d718c0321b6300b_20260820150837_0.png)
-*a) B
-b) E
-c) A
+    ![caption](images/0fb7db2e19301b3b3d718c0321b6300b_20260821113914_0.png)
+*a) C
+b) A
+c) E
 d) D
-e) C
+e) B
 
 Points: 1    
 2.  Which of these planets has the largest radius?&#8202
-    ![caption](images/0fb7db2e19301b3b3d718c0321b6300b_20260820150837_1.png)
-*a) C
-b) E
-c) A
-d) B
+    ![caption](images/0fb7db2e19301b3b3d718c0321b6300b_20260821113914_1.png)
+*a) B
+b) C
+c) E
+d) A
 e) D
 
 Points: 1    
 3.  Which of these planets has the largest radius?&#8202&#8202
-    ![caption](images/0fb7db2e19301b3b3d718c0321b6300b_20260820150837_2.png)
+    ![caption](images/0fb7db2e19301b3b3d718c0321b6300b_20260821113914_2.png)
 *a) D
-b) C
-c) A
-d) E
-e) B
+b) A
+c) C
+d) B
+e) E
 
 Points: 1    
 4.  Which of these planets has the largest radius?&#8202&#8202&#8202
-    ![caption](images/0fb7db2e19301b3b3d718c0321b6300b_20260820150838_3.png)
+    ![caption](images/0fb7db2e19301b3b3d718c0321b6300b_20260821113914_3.png)
 *a) D
-b) E
-c) B
-d) A
-e) C
+b) A
+c) E
+d) C
+e) B
 
 Points: 1    
 5.  Which of these planets has the largest radius?&#8202&#8202&#8202&#8202
-    ![caption](images/0fb7db2e19301b3b3d718c0321b6300b_20260820150838_4.png)
-*a) A
-b) E
-c) D
-d) C
-e) B
+    ![caption](images/0fb7db2e19301b3b3d718c0321b6300b_20260821113914_4.png)
+*a) C
+b) D
+c) B
+d) A
+e) E
 
 END_GROUP
 
@@ -972,16 +972,16 @@ points per question: 1
 
 Points: 1    
 1.  How many planets are represented by this graph??
-    ![caption](images/d17667bf79c5890572bdc943316004c6_20260820150838_0.png)
-*a) 1
+    ![caption](images/d17667bf79c5890572bdc943316004c6_20260821113914_0.png)
+*a) 3
 b) 0
-c) 2
-d) 3
+c) 1
+d) 2
 e) 4
 
 Points: 1    
 2.  How many planets are represented by this graph??&#8202
-    ![caption](images/d17667bf79c5890572bdc943316004c6_20260820150838_1.png)
+    ![caption](images/d17667bf79c5890572bdc943316004c6_20260821113914_1.png)
 *a) 2
 b) 0
 c) 1
@@ -990,16 +990,16 @@ e) 4
 
 Points: 1    
 3.  How many planets are represented by this graph??&#8202&#8202
-    ![caption](images/d17667bf79c5890572bdc943316004c6_20260820150838_2.png)
-*a) 2
+    ![caption](images/d17667bf79c5890572bdc943316004c6_20260821113914_2.png)
+*a) 1
 b) 0
-c) 1
+c) 2
 d) 3
 e) 4
 
 Points: 1    
 4.  How many planets are represented by this graph??&#8202&#8202&#8202
-    ![caption](images/d17667bf79c5890572bdc943316004c6_20260820150838_3.png)
+    ![caption](images/d17667bf79c5890572bdc943316004c6_20260821113914_3.png)
 *a) 2
 b) 0
 c) 1
@@ -1008,7 +1008,7 @@ e) 4
 
 Points: 1    
 5.  How many planets are represented by this graph??&#8202&#8202&#8202&#8202
-    ![caption](images/d17667bf79c5890572bdc943316004c6_20260820150838_4.png)
+    ![caption](images/d17667bf79c5890572bdc943316004c6_20260821113914_4.png)
 *a) 2
 b) 0
 c) 1
@@ -1023,46 +1023,46 @@ points per question: 1
 
 Points: 1    
 1.  Which of the following light curves shows the planet with the largest radius?
-    ![caption](images/546a40866aa806a3a2dee7db8624dcda_20260820150838_0.png)
-*a) A
-b) C
-c) E
-d) D
-e) B
+    ![caption](images/546a40866aa806a3a2dee7db8624dcda_20260821113915_0.png)
+*a) C
+b) A
+c) B
+d) E
+e) D
 
 Points: 1    
 2.  Which of the following light curves shows the planet with the largest radius?&#8202
-    ![caption](images/546a40866aa806a3a2dee7db8624dcda_20260820150838_1.png)
-*a) A
+    ![caption](images/546a40866aa806a3a2dee7db8624dcda_20260821113915_1.png)
+*a) D
 b) B
-c) D
+c) A
 d) C
 e) E
 
 Points: 1    
 3.  Which of the following light curves shows the planet with the largest radius?&#8202&#8202
-    ![caption](images/546a40866aa806a3a2dee7db8624dcda_20260820150838_2.png)
+    ![caption](images/546a40866aa806a3a2dee7db8624dcda_20260821113915_2.png)
 *a) B
-b) D
-c) E
-d) C
-e) A
+b) C
+c) D
+d) A
+e) E
 
 Points: 1    
 4.  Which of the following light curves shows the planet with the largest radius?&#8202&#8202&#8202
-    ![caption](images/546a40866aa806a3a2dee7db8624dcda_20260820150838_3.png)
-*a) A
-b) C
-c) E
-d) B
-e) D
+    ![caption](images/546a40866aa806a3a2dee7db8624dcda_20260821113915_3.png)
+*a) C
+b) B
+c) D
+d) A
+e) E
 
 Points: 1    
 5.  Which of the following light curves shows the planet with the largest radius?&#8202&#8202&#8202&#8202
-    ![caption](images/546a40866aa806a3a2dee7db8624dcda_20260820150838_4.png)
-*a) C
-b) A
-c) D
+    ![caption](images/546a40866aa806a3a2dee7db8624dcda_20260821113915_4.png)
+*a) A
+b) D
+c) C
 d) E
 e) B
 
@@ -1074,29 +1074,95 @@ points per question: 1
 
 Points: 1    
 1.  What is the radius of the exoplanet shown in the following light curve?
-    ![caption](images/98d85d821cc4f5749f78aaf80f28dda8_20260820150838_0.png)
-*a) 0.122
-b) 0.061
-c) 0.244
-d) 0.488
-e) 0.171
+    ![caption](images/98d85d821cc4f5749f78aaf80f28dda8_20260821113915_0.png)
+*a) 0.108
+b) 0.054
+c) 0.216
+d) 0.432
+e) 0.151
 
 Points: 1    
 2.  What is the radius of the exoplanet shown in the following light curve?&#8202
-    ![caption](images/98d85d821cc4f5749f78aaf80f28dda8_20260820150838_1.png)
-*a) 0.107
-b) 0.0535
-c) 0.214
-d) 0.428
-e) 0.15
+    ![caption](images/98d85d821cc4f5749f78aaf80f28dda8_20260821113915_1.png)
+*a) 0.138
+b) 0.069
+c) 0.276
+d) 0.552
+e) 0.193
 
 Points: 1    
 3.  What is the radius of the exoplanet shown in the following light curve?&#8202&#8202
-    ![caption](images/98d85d821cc4f5749f78aaf80f28dda8_20260820150838_2.png)
-*a) 0.119
-b) 0.0595
-c) 0.238
-d) 0.476
-e) 0.167
+    ![caption](images/98d85d821cc4f5749f78aaf80f28dda8_20260821113915_2.png)
+*a) 0.144
+b) 0.072
+c) 0.288
+d) 0.576
+e) 0.202
+
+END_GROUP
+
+GROUP
+pick: 1
+points per question: 1
+
+Points: 1    
+1.  Which of the labelled points on this HR diagram could correspond to a red supergiant?
+    ![caption](images/86ee42a0ecf5b7c5eb30a1f104419430_20260821113915_0.png)
+*a) A
+b) B
+c) C
+d) D
+e) E
+
+Points: 1    
+2.  Which of the labelled points on this HR diagram could correspond to a red supergiant?&#8202
+    ![caption](images/86ee42a0ecf5b7c5eb30a1f104419430_20260821113916_1.png)
+*a) C
+b) A
+c) B
+d) D
+e) E
+
+Points: 1    
+3.  Which of the labelled points on this HR diagram could correspond to a red supergiant?&#8202&#8202
+    ![caption](images/86ee42a0ecf5b7c5eb30a1f104419430_20260821113917_2.png)
+*a) E
+b) A
+c) B
+d) C
+e) D
+
+END_GROUP
+
+GROUP
+pick: 1
+points per question: 1
+
+Points: 1    
+1.  Each labelled point on this HR diagram is paired with a descriptor below. Which pairing is incorrect?
+    ![caption](images/ae2188415c7b2cf22a103c7e1c460110_20260821113918_0.png)
+*a) A: main-sequence star
+b) B: white dwarf
+c) C: blue supergiant
+d) D: Sun-like star
+e) E: red dwarf
+
+Points: 1    
+2.  Each labelled point on this HR diagram is paired with a descriptor below. Which pairing is incorrect?&#8202
+    ![caption](images/ae2188415c7b2cf22a103c7e1c460110_20260821113919_1.png)
+*a) A: main-sequence star
+b) B: red dwarf
+c) C: Sun-like star
+d) D: white dwarf
+e) E: blue supergiant
+
+Points: 1    
+3.  Each labelled point on this HR diagram is paired with a descriptor below. Which pairing is incorrect?&#8202&#8202
+    ![caption](images/ae2188415c7b2cf22a103c7e1c460110_20260821113919_2.png)
+*a) D: main-sequence star
+b) A: white dwarf
+c) B: blue supergiant
+d) C: red dwarf
+e) E: Sun-like star
 
 END_GROUP

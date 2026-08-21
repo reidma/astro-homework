@@ -238,6 +238,46 @@
                 "distractor_multipliers": [0.5,2.0,4.0,1.4],
                 "zoom_level": "single_transit"
             }
+        },
+        {
+            "question_type": "hr_diagram",
+            "points": 1,
+            "explanatory note": "This question shows an HR diagram with five points on it, labelled A through E, drawn by the pretty-hr-diagram library. Each point is placed randomly within the rectangular region you define with its teff (surface temperature in K) and lum (luminosity in solar luminosities) ranges, so every version of the question looks a little different. Exactly one point must be tagged with 'correct': true; in tagged_correct mode, that point's letter is the correct answer. Make sure that the region of the correct point matches whatever the stem asks about, and that no distractor's region could also satisfy the stem. The code warns you if any two regions overlap or share a boundary, because points drawn in overlapping regions could make the question ambiguous. Options accepted by the library's plot_hr_diagram function can be passed through diagram_parameters, for example to turn diagram features on or off or to change the resolution.",
+            "stem": "Which of the labelled points on this HR diagram could correspond to a red supergiant?",
+            "versions_requested": 3,
+            "override_duplicate_stem": true,
+            "hr_diagram":
+            {
+                "question_mode": "tagged_correct",
+                "diagram_points":
+                [
+                    {"teff": [3000,4500], "lum": [10000,300000], "correct": true},
+                    {"teff": [8000,20000], "lum": [0.0001,0.01]},
+                    {"teff": [2600,3800], "lum": [0.0001,0.01]},
+                    {"teff": [5000,6500], "lum": [0.3,3]},
+                    {"teff": [22000,40000], "lum": [1000,100000]}
+                ]
+            }
+        },
+        {
+            "question_type": "hr_diagram",
+            "points": 1,
+            "explanatory note": "This is the other mode of the hr_diagram question. Every point carries a descriptor, and the answer options pair each point's letter with its descriptor. The point tagged 'correct': true is the one whose pairing is wrong: you guarantee the mismatch by giving it a region that contradicts its descriptor. Here, the point described as a main-sequence star is drawn in the red supergiant region, so its pairing is the correct answer. All of the other descriptors must genuinely match their regions, and the descriptors should be distinct from one another.",
+            "stem": "Each labelled point on this HR diagram is paired with a descriptor below. Which pairing is incorrect?",
+            "versions_requested": 3,
+            "override_duplicate_stem": true,
+            "hr_diagram":
+            {
+                "question_mode": "descriptor_mismatch",
+                "diagram_points":
+                [
+                    {"teff": [3000,4500], "lum": [10000,300000], "descriptor": "main-sequence star", "correct": true},
+                    {"teff": [8000,20000], "lum": [0.0001,0.01], "descriptor": "white dwarf"},
+                    {"teff": [2600,3800], "lum": [0.0001,0.01], "descriptor": "red dwarf"},
+                    {"teff": [5000,6500], "lum": [0.3,3], "descriptor": "Sun-like star"},
+                    {"teff": [22000,40000], "lum": [1000,100000], "descriptor": "blue supergiant"}
+                ]
+            }
         }
     ]
 }

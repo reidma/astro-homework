@@ -1100,3 +1100,69 @@ d) 0.504
 e) 0.176
 
 END_GROUP
+
+GROUP
+pick: 1
+points per question: 1
+
+Points: 1    
+1.  Which of the labelled points on this HR diagram could correspond to a red supergiant?
+    ![caption](images/86ee42a0ecf5b7c5eb30a1f104419430_TIMESTAMP_0.png)
+*a) D
+b) A
+c) B
+d) C
+e) E
+
+Points: 1    
+2.  Which of the labelled points on this HR diagram could correspond to a red supergiant?&#8202
+    ![caption](images/86ee42a0ecf5b7c5eb30a1f104419430_TIMESTAMP_1.png)
+*a) D
+b) A
+c) B
+d) C
+e) E
+
+Points: 1    
+3.  Which of the labelled points on this HR diagram could correspond to a red supergiant?&#8202&#8202
+    ![caption](images/86ee42a0ecf5b7c5eb30a1f104419430_TIMESTAMP_2.png)
+*a) C
+b) A
+c) B
+d) D
+e) E
+
+END_GROUP
+
+GROUP
+pick: 1
+points per question: 1
+
+Points: 1    
+1.  Each labelled point on this HR diagram is paired with a descriptor below. Which pairing is incorrect?
+    ![caption](images/ae2188415c7b2cf22a103c7e1c460110_TIMESTAMP_0.png)
+*a) E: main-sequence star
+b) A: blue supergiant
+c) B: Sun-like star
+d) C: white dwarf
+e) D: red dwarf
+
+Points: 1    
+2.  Each labelled point on this HR diagram is paired with a descriptor below. Which pairing is incorrect?&#8202
+    ![caption](images/ae2188415c7b2cf22a103c7e1c460110_TIMESTAMP_1.png)
+*a) E: main-sequence star
+b) A: white dwarf
+c) B: Sun-like star
+d) C: red dwarf
+e) D: blue supergiant
+
+Points: 1    
+3.  Each labelled point on this HR diagram is paired with a descriptor below. Which pairing is incorrect?&#8202&#8202
+    ![caption](images/ae2188415c7b2cf22a103c7e1c460110_TIMESTAMP_2.png)
+*a) A: main-sequence star
+b) B: white dwarf
+c) C: Sun-like star
+d) D: red dwarf
+e) E: blue supergiant
+
+END_GROUP

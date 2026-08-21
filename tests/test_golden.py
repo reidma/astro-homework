@@ -41,6 +41,6 @@ def test_comprehensive_question_set_matches_golden(tmp_path, monkeypatch):
         "Generated markdown differs from the golden snapshot"
     )
 
-    # The transit_graph questions in the example should produce image files.
+    # The transit_graph and hr_diagram questions in the example should produce image files.
     generated_images = list((tmp_path / "images").glob("*.png"))
-    assert len(generated_images) == 18
+    assert len(generated_images) == 24
