@@ -31,11 +31,29 @@ def parse_arguments():
     return parser.parse_args()
 
 
+def check_for_outdated_field_names(quiz_data_from_file):
+    # The fields num_correct and number_correct_options_desired were renamed to
+    # num_correct_answers in August 2026. A quiz file still using the old names
+    # would fail later with a confusing KeyError, so stop early with a clear
+    # explanation instead.
+    outdated_names = ('num_correct', 'number_correct_options_desired')
+    for question_number, question in enumerate(quiz_data_from_file['questions'], start=1):
+        for value in question.values():
+            if isinstance(value, dict):
+                for outdated_name in outdated_names:
+                    if outdated_name in value:
+                        raise Exception('Question ' + str(question_number) + ' of this quiz file uses the outdated field name "'
+                            + outdated_name + '", which has been renamed to "num_correct_answers". '
+                            + 'Please update the quiz file before continuing.')
+
+
 def generate_questions(input_json_file, output_path):
 
     # Read in the JSON file that contains the content of the quiz.
     with open(input_json_file) as quiz_JSON_file:
         quiz_data_from_file = json.load(quiz_JSON_file)
+
+    check_for_outdated_field_names(quiz_data_from_file)
 
     # Read in the .md file containing the quiz description, if the JSON file names one.
     # The quiz description will go at the top of each quiz generated.
