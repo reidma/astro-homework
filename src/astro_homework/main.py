@@ -123,13 +123,13 @@ def write_quiz(markdown_output_location, quiz_data_from_file, quiz_description, 
                 details = question['ranked_list_multiple_choice']
                 new_questions = ranked_list_multiple_choice(question.get('points', 1), question['stem'],
                     question['versions_requested'], question['override_duplicate_stem'],
-                    details['ranked_list'], details['answer_list_length'], details['num_correct'],
+                    details['ranked_list'], details['answer_list_length'], details['num_correct_answers'],
                     details['force_multiple_choice'], question.get('image'))
             elif question_type == 'multiple_choice_matching':
                 details = question['multiple_choice_matching']
                 new_questions = multiple_choice_matching(question.get('points', 1), question['stem'],
                     question['versions_requested'], question['override_duplicate_stem'],
-                    details['pairs'], details['num_correct'], details['answer_match_or_mismatch'],
+                    details['pairs'], details['num_correct_answers'], details['answer_match_or_mismatch'],
                     details['force_multiple_choice'], question.get('image'))
             elif question_type == 'numeric_question':
                 details = question['numeric_question']
@@ -142,7 +142,7 @@ def write_quiz(markdown_output_location, quiz_data_from_file, quiz_description, 
                 new_questions = multiple_answer(question.get('points', 1), question['stem'],
                     question['versions_requested'], question['override_duplicate_stem'],
                     details['correct_answers'], details['distractors'],
-                    details['number_correct_options_desired'], question.get('image'))
+                    details['num_correct_answers'], question.get('image'))
             elif question_type == 'transit_graph':
                 details = question['transit_graph']
                 new_questions = transit_graph(question.get('points', 1), question['stem'],

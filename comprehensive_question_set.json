@@ -33,7 +33,7 @@
         {
             "question_type": "multiple_answer",
             "points": 1,
-            "explanatory note": "This is a multiple answer question, which allows for more than one correct answer. The number of correct answers is specified by the 'number_correct_options_desired' parameter. Sentence when authoring questions like this, you should remember to include an instruction to the student to select all answers that apply. The code will try to check for this, but it's your responsibility to make sure it is there.",
+            "explanatory note": "This is a multiple answer question, which allows for more than one correct answer. The number of correct answers is specified by the 'num_correct_answers' parameter. Sentence when authoring questions like this, you should remember to include an instruction to the student to select all answers that apply. The code will try to check for this, but it's your responsibility to make sure it is there.",
             "stem": "Which of the following is NOT a conventionally accepted name for a stage in the life cycle of a star? Select all that apply.",
             "override_duplicate_stem": true,
             "versions_requested": 10,
@@ -41,7 +41,7 @@
             {
                 "correct_answers": ["green supergiant","brown dwarf","orange dwarf","proton star","white hole","ultranova"],
                 "distractors": ["red supergiant","white dwarf","red dwarf","blue supergiant","red giant","black hole","neutron star","horizontal branch star"],
-                "number_correct_options_desired": 2
+                "num_correct_answers": 2
             }
         },
         {
@@ -75,7 +75,7 @@
         {
             "question_type": "ranked_list_multiple_choice",
             "points": 1,
-            "explanatory note": "For this question, you supply a list that is ordered according to some logic. The code will randomly generate 5 lists of length answer_list_length, of which num_correct will be ordered correctly. The student must select the list that is ordered correctly. Ideally the number of items in ranked_list should be significantly larger than answer_list_length.",
+            "explanatory note": "For this question, you supply a list that is ordered according to some logic. The code will randomly generate 5 lists of length answer_list_length, of which num_correct_answers will be ordered correctly. The student must select the list that is ordered correctly. Ideally the number of items in ranked_list should be significantly larger than answer_list_length.",
             "stem": "Which of the following lists correctly orders these objects by size, from smallest to largest?",
             "versions_requested": 10,
             "override_duplicate_stem": true,
@@ -83,14 +83,14 @@
             {
                 "ranked_list": ["Pluto","the Moon","Earth","Jupiter","the Sun","the solar system","the Milky Way galaxy","the Local Group","the universe"],
                 "answer_list_length": 4,
-                "num_correct": 1,
+                "num_correct_answers": 1,
                 "force_multiple_choice": false
             }
         },
         {
             "question_type": "ranked_list_multiple_choice",
             "points": 1,
-            "explanatory note": "This question is identical to the previous one, but emphasizes the possibility of creating multiple correct answers, controlled by num_correct.",
+            "explanatory note": "This question is identical to the previous one, but emphasizes the possibility of creating multiple correct answers, controlled by num_correct_answers.",
             "stem": "Which of the following lists correctly orders these objects by size, from smallest to largest? Select all that apply.",
             "versions_requested": 10,
             "override_duplicate_stem": true,
@@ -98,14 +98,14 @@
             {
                 "ranked_list": ["Pluto","the Moon","Earth","Jupiter","the Sun","the solar system","the Milky Way galaxy","the Local Group","the universe"],
                 "answer_list_length": 4,
-                "num_correct": 2,
+                "num_correct_answers": 2,
                 "force_multiple_choice": false
             }
         },
         {
             "question_type": "multiple_choice_matching",
             "points": 1,
-            "explanatory note": "For this type of question, you supply items and things that match those items, such as descriptors or properties. If answer_match_or_mismatch is set to 'match', the correct answer will be an answer(s) that correctly pairs an item its property. This question has a serious potential logic problem you must be aware of: each list must contain properties that uniquely match the item they are paired with. In the example below, all of the properties of 'cat' pertain only to cats. If you were to supply a property that applied to multiple items, such as putting 'mammal', in the 'cat' list, this would lead to logic errors where the pairing of 'mammal' with 'dolphin' would be marked incorrect. This cannot currently be remedied by putting 'mammal' in both lists. Therefore, you must make sure that the properties you supply are unique to the items they are paired with. As with other questions, there can be multiple correct answers, controlled by num_correct, and you should be careful to add the appropriate text to the stem, e.g. 'Select all that apply'.",
+            "explanatory note": "For this type of question, you supply items and things that match those items, such as descriptors or properties. If answer_match_or_mismatch is set to 'match', the correct answer will be an answer(s) that correctly pairs an item its property. This question has a serious potential logic problem you must be aware of: each list must contain properties that uniquely match the item they are paired with. In the example below, all of the properties of 'cat' pertain only to cats. If you were to supply a property that applied to multiple items, such as putting 'mammal', in the 'cat' list, this would lead to logic errors where the pairing of 'mammal' with 'dolphin' would be marked incorrect. This cannot currently be remedied by putting 'mammal' in both lists. Therefore, you must make sure that the properties you supply are unique to the items they are paired with. As with other questions, there can be multiple correct answers, controlled by num_correct_answers, and you should be careful to add the appropriate text to the stem, e.g. 'Select all that apply'.",
             "stem": "Which of the following animals is correctly paired with one of its characteristics? Select all that apply.",
             "versions_requested": 20,
             "override_duplicate_stem": true,
@@ -118,7 +118,7 @@
                         "Dolphin": ["gray","aquatic","can dive to hundreds of meters"],
                         "Flamingo": ["pink","egg-laying","bird"]
                     },
-                "num_correct": 3,
+                "num_correct_answers": 3,
                 "force_multiple_choice": false
             }
         },
@@ -138,7 +138,7 @@
                         "Dolphin": ["gray","aquatic","can dive to hundreds of meters"],
                         "Flamingo": ["pink","egg-laying","bird"]
                     },
-                "num_correct": 3,
+                "num_correct_answers": 3,
                 "force_multiple_choice": false
             }
         },
@@ -253,7 +253,7 @@
                 [
                     {"teff": [3000,4500], "lum": [10000,300000], "correct": true},
                     {"teff": [8000,20000], "lum": [0.0001,0.01]},
-                    {"teff": [2600,3800], "lum": [0.0001,0.01]},
+                    {"teff": [2600,3800], "lum": [0.0001,0.01]},    
                     {"teff": [5000,6500], "lum": [0.3,3]},
                     {"teff": [22000,40000], "lum": [1000,100000]}
                 ]

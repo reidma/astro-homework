@@ -21,15 +21,15 @@ def check_attempt_limit(attempts,num_needed,num_found,stem):
             + str(attempts) + ' attempts: only ' + str(num_found) + ' of the ' + str(num_needed) \
             + ' unique items needed could be found. The requested number of versions may exceed the number of possible unique combinations of answers and parameters.')
 
-def multiple_answer(points,stem,num_questions_desired,override_duplicate_stem,correct_options,incorrect_options,number_correct_options_desired,image=None):
+def multiple_answer(points,stem,num_questions_desired,override_duplicate_stem,correct_options,incorrect_options,num_correct_answers,image=None):
     '''This is a traditional multiple-answer question. It takes a static stem and more than one correct answer.
     '''
 
     # Check to ensure that the user has requested that at least two options be correct.
     # Otherwise, students will be confused because the question will be marked as multiple-answer
     # but there will be only one correct answer.
-    if (number_correct_options_desired < 2) or (number_correct_options_desired > 4):
-        raise Exception('For a multiple answer question, number_correct_options_desired must be more than 1 and less than 5')
+    if (num_correct_answers < 2) or (num_correct_answers > 4):
+        raise Exception('For a multiple answer question, num_correct_answers must be more than 1 and less than 5')
 
     # A list to keep track of sets of answers previously used so we don't duplicate them
     previous_answer_sets = []
@@ -39,7 +39,7 @@ def multiple_answer(points,stem,num_questions_desired,override_duplicate_stem,co
     unique_questions_generated = []
 
     # Calculate the number of possible versions of this question
-    unique_answer_sets = math.comb(len(correct_options),number_correct_options_desired)*math.comb(len(incorrect_options),(5-number_correct_options_desired))
+    unique_answer_sets = math.comb(len(correct_options),num_correct_answers)*math.comb(len(incorrect_options),(5-num_correct_answers))
     if unique_answer_sets < num_questions_desired:
         raise Exception('number of desired questions not possible given number of distractors and solutions')
 
@@ -49,10 +49,10 @@ def multiple_answer(points,stem,num_questions_desired,override_duplicate_stem,co
         attempts += 1
         check_attempt_limit(attempts,num_questions_desired,len(unique_questions_generated),stem)
         # Select the correct answer randomly from among the correct options
-        correct_answers = random.sample(correct_options,number_correct_options_desired)
+        correct_answers = random.sample(correct_options,num_correct_answers)
 
         # Select the distractors randomly from among the incorrect answers
-        distractors = random.sample(incorrect_options,(5-number_correct_options_desired))
+        distractors = random.sample(incorrect_options,(5-num_correct_answers))
         
         # Produce a list of all of the answers used for this version of the question and 
         # sort them so that they can be compared to previously generated sets
@@ -265,7 +265,7 @@ def ordered_multiple_choice(points,stem,num_questions_desired,override_duplicate
                 str(len(unique_questions_generated)+1),points,stem_with_blanks,subbed_correct_answer[0],subbed_distractors,image))
     return unique_questions_generated
 
-def ranked_list_multiple_choice(points,stem,num_questions_desired,override_duplicate_stem,ranked_list,list_length,num_correct,force_multiple_choice=False,image=None):
+def ranked_list_multiple_choice(points,stem,num_questions_desired,override_duplicate_stem,ranked_list,list_length,num_correct_answers,force_multiple_choice=False,image=None):
     '''A multiple choice question in which the goal is to determine which answer(s) correctly rank(s)
     a set of options. The author supplies a list of correctly ranked items
     and from those we generate lists of incorrectly ranked items.'''
@@ -299,9 +299,9 @@ def ranked_list_multiple_choice(points,stem,num_questions_desired,override_dupli
         correct_answers = []
 
         correct_answer_attempts = 0
-        while len(correct_answers) < num_correct:
+        while len(correct_answers) < num_correct_answers:
             correct_answer_attempts += 1
-            check_attempt_limit(correct_answer_attempts,num_correct,len(correct_answers),stem)
+            check_attempt_limit(correct_answer_attempts,num_correct_answers,len(correct_answers),stem)
             # Construct the list that will be the correct answer
             correct_list_indices = random.sample(range(len(ranked_list)),list_length)
             correct_list_indices.sort()
@@ -316,9 +316,9 @@ def ranked_list_multiple_choice(points,stem,num_questions_desired,override_dupli
         
         # Generate the distractors, ensuring that each is unique
         distractor_attempts = 0
-        while len(distractors) < (5 - num_correct):
+        while len(distractors) < (5 - num_correct_answers):
             distractor_attempts += 1
-            check_attempt_limit(distractor_attempts,(5 - num_correct),len(distractors),stem)
+            check_attempt_limit(distractor_attempts,(5 - num_correct_answers),len(distractors),stem)
             distractor_indices = random.sample(range(len(ranked_list)),list_length)
             # Ensure that the distractor_indices are not in the correct order by putting them in the
             # correct order, then shuffling them and comparing to the original order:
@@ -354,10 +354,10 @@ def ranked_list_multiple_choice(points,stem,num_questions_desired,override_dupli
 
             # Give the user the option to force multiple choice formatting, in the case where there is only one correct answer
 
-            if force_multiple_choice and (num_correct != 1):
+            if force_multiple_choice and (num_correct_answers != 1):
                 raise Exception('You may not force multiple choice formatting when there is more than one correct answer')
 
-            if force_multiple_choice and (num_correct == 1):
+            if force_multiple_choice and (num_correct_answers == 1):
                 check_all_that_apply(stem)
                 unique_questions_generated.append(format_multiple_choice(str(len(unique_questions_generated)+1),\
                     points,stem_with_blanks,correct_answers[0],distractors,image))
@@ -366,7 +366,7 @@ def ranked_list_multiple_choice(points,stem,num_questions_desired,override_dupli
             
     return unique_questions_generated  
 
-def multiple_choice_matching(points,stem,num_questions_desired,override_duplicate_stem,pairs,num_correct,answer_match_or_mismatch,force_multiple_choice=False,image=None):
+def multiple_choice_matching(points,stem,num_questions_desired,override_duplicate_stem,pairs,num_correct_answers,answer_match_or_mismatch,force_multiple_choice=False,image=None):
     '''Given a list of pairs of items, choose the ones that either do or do not match.
     For example, each pair could consist of a geologic eon and an event supposed to have
     occurred during that eon. Students pick the one that is an incorrect pairing.
@@ -402,9 +402,9 @@ def multiple_choice_matching(points,stem,num_questions_desired,override_duplicat
     # times the total number of possible mismatches.
     total_possible_answer_combinations = 0
     if answer_match_or_mismatch == "match":
-        total_possible_answer_combinations = math.comb(unique_matches,num_correct)*math.comb(unique_mismatches,(5 - num_correct))
+        total_possible_answer_combinations = math.comb(unique_matches,num_correct_answers)*math.comb(unique_mismatches,(5 - num_correct_answers))
     elif answer_match_or_mismatch == "mismatch":
-        total_possible_answer_combinations = math.comb(unique_mismatches,num_correct)*math.comb(unique_matches,(5 - num_correct))
+        total_possible_answer_combinations = math.comb(unique_mismatches,num_correct_answers)*math.comb(unique_matches,(5 - num_correct_answers))
         
     if total_possible_answer_combinations < num_questions_desired:
         raise Exception('number of desired questions not possible given number of possible combinations of distractors and solutions')
@@ -423,11 +423,11 @@ def multiple_choice_matching(points,stem,num_questions_desired,override_duplicat
 
         # Determine the number of matches and mismatches needed
         if answer_match_or_mismatch == "match":
-            matches_needed = num_correct
-            mismatches_needed = 5 - num_correct
+            matches_needed = num_correct_answers
+            mismatches_needed = 5 - num_correct_answers
         elif answer_match_or_mismatch == "mismatch":
-            matches_needed = 5 - num_correct
-            mismatches_needed = num_correct
+            matches_needed = 5 - num_correct_answers
+            mismatches_needed = num_correct_answers
         else:
             raise Exception('Could not calculate necessary number of matches and mismatches for multiple choice matching question. Check JSON file.')
         
@@ -479,19 +479,19 @@ def multiple_choice_matching(points,stem,num_questions_desired,override_duplicat
                 stem_with_blanks = stem
             
             correct_answer_strings = []
-            for k in range(0,num_correct):
+            for k in range(0,num_correct_answers):
                 correct_answer_strings.append(str(correct_answers[k][0])+', '+str(correct_answers[k][1]))
 
             distractor_strings = []
-            for j in range(0,(5-num_correct)):
+            for j in range(0,(5-num_correct_answers)):
                 distractor_strings.append(str(distractors[j][0])+', '+str(distractors[j][1]))
             
             # Give the user the option to force multiple choice formatting, in the case where there is only one correct answer
 
-            if force_multiple_choice and (num_correct != 1):
+            if force_multiple_choice and (num_correct_answers != 1):
                 raise Exception('You may not force multiple choice formatting when there is more than one correct answer')
 
-            if force_multiple_choice and (num_correct == 1):
+            if force_multiple_choice and (num_correct_answers == 1):
                 check_all_that_apply(stem)
                 unique_questions_generated.append(format_multiple_choice(str(len(unique_questions_generated)+1),\
                     points,stem_with_blanks,correct_answer_strings[0],distractor_strings,image))
