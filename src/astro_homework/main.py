@@ -14,6 +14,7 @@ from .question_types import (
     multiple_answer,
     transit_graph,
     hr_diagram_question,
+    hr_diagram_clusters_question,
 )
 from .utilities import write_questions_to_file, add_external_link_to_stem
 
@@ -198,6 +199,14 @@ def write_quiz(markdown_output_location, quiz_data_from_file, quiz_description, 
                     details['diagram_points'], details['question_mode'],
                     details.get('diagram_parameters', {}), output_image_path,
                     details.get('region_preview', False))
+            elif question_type == 'hr_diagram_clusters':
+                details = question['hr_diagram_clusters']
+                new_questions = hr_diagram_clusters_question(question.get('points', 1), question['stem'],
+                    question['versions_requested'], question['override_duplicate_stem'],
+                    details['num_clusters_shown'], details['true_statements'], details['false_statements'],
+                    details.get('num_correct_answers', 1), details.get('force_multiple_answer', False),
+                    details.get('diagram_parameters', {}), output_image_path,
+                    details.get('cluster_preview', False))
             else:
                 raise Exception('Unrecognized question type')
 

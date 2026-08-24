@@ -67,7 +67,7 @@ The included [comprehensive_question_set.json](comprehensive_question_set.json) 
 
 ### Fields common to every question
 
-* `question_type` — one of the nine types described below.
+* `question_type` — one of the ten types described below.
 * `stem` — the text of the question. Some question types substitute placeholder words in the stem (see below).
 * `versions_requested` — how many distinct versions of the question to generate. When this is more than 1, the versions are wrapped in a question group so that each student sees only one of them.
 * `override_duplicate_stem` — when true, invisible spacing characters are appended to repeated stems so that versions whose visible text is identical are still treated as distinct questions.
@@ -112,6 +112,17 @@ Because the graphs are generated randomly, review them for clarity before releas
 * `diagram_parameters` (optional) — passed through to the library's `plot_hr_diagram` function, so every diagram feature can be toggled per question: `show_temp_labels`, `show_spectral_labels`, `show_color_strip`, `show_main_sequence`, `show_ms_annotations`, `show_radius_lines`, `show_sun`, `show_nearest`, `show_brightest`, `show_gaia_sample`, `show_famous_stars`, `show_luminosity_classes`, `show_star_groups`, plus `dark`, `dpi`, `figsize`, `temp_lim`, and `lum_lim`. The defaults here differ from the library's own in a few ways suited to quiz questions: a lower resolution (`dpi: 77`) to keep quiz files a reasonable size, and the main-sequence mass/lifetime annotations (`show_ms_annotations`) and constant-radius lines (`show_radius_lines`) turned off, since they can give away the answer or clutter a question-sized image. The background is dark (`dark: true`), as in the library.
 
 Two cautions. The regions must not overlap or share a boundary — a distractor point drawn in the same part of the diagram as the correct answer makes the question ambiguous, and the program warns you if that is possible. And as with transit graphs, review the generated diagrams before releasing an assignment.
+
+**hr_diagram_clusters** — A question about real star clusters plotted on an HR diagram (the five clusters bundled with pretty-hr-diagram: `ngc3293` ~10 Myr, `pleiades` ~100 Myr, `hyades` ~700 Myr, `ruprecht147` ~3 Gyr, `47tuc` ~12 Gyr). You write `true_statements` and `false_statements` about the clusters *by name*, using placeholders in curly braces:
+
+```json
+"true_statements": ["Cluster {hyades} is older than cluster {pleiades}"],
+"false_statements": ["Cluster {ngc3293} is the same age as cluster {47tuc}"]
+```
+
+Each version shows `num_clusters_shown` clusters, each assigned a random letter (shown in the diagram's legend) and a random marker symbol. The statements chosen for a version only mention clusters that appear on its diagram, and the same random assignment that labels the diagram substitutes the letters into the statement text, so the statements always match the graph. Clusters no statement mentions may appear as distractors. `num_correct_answers` and `force_multiple_answer` work as for the other types (`"Which statements are true? Select all that apply"` is the multiple-answer form). Setting `cluster_preview` to true produces one author-only diagram with the clusters' real names and ages in the legend, as a reference while writing statements.
+
+One authoring rule the program cannot check: a statement's truth must depend only on the clusters it names, never on what else happens to be drawn. "Cluster {hyades} is older than cluster {pleiades}" is safe; "Cluster {hyades} is the oldest cluster shown" is not, because its truth changes with the rest of the diagram.
 
 ## Development
 

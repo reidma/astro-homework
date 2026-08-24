@@ -4,7 +4,8 @@ import math
 from matplotlib import pyplot as plt
 import batman
 import numpy as np
-from hr_diagram import plot_hr_diagram
+from hr_diagram import plot_hr_diagram, cluster_sample, CLUSTERS
+from hr_diagram.plot import SAMPLE_MARKERS
 
 def generate_hr_question_graph(point_positions,diagram_parameters,filename):
     # Draw an HR diagram with the question's points marked on it in red. The
@@ -242,3 +243,38 @@ def get_transit_duration(orbital_period,radius_star,radius_planet,orbital_eccent
     return duration
 
 
+
+def generate_hr_cluster_graph(cluster_assignments,diagram_parameters,filename):
+    # Draw an HR diagram showing real star clusters, each labelled in the legend
+    # with the letter assigned for this version of the question and drawn with its
+    # assigned marker symbol. The background star catalogues are off by default so
+    # that the clusters stand out; they can be turned back on, and any other
+    # plot_hr_diagram option set, through diagram_parameters.
+    plot_parameters = {'dpi': 77, 'dark': True,
+        'show_ms_annotations': False, 'show_radius_lines': False,
+        'show_nearest': False, 'show_brightest': False, 'show_gaia_sample': False}
+    plot_parameters.update(diagram_parameters)
+    # These are managed here and can't be overridden by the question file.
+    for reserved_key in ('star_samples','sample_markers','show_legend','points','regions','savepath','show'):
+        plot_parameters.pop(reserved_key,None)
+    star_samples = [cluster_sample(cluster_name,label=letter) for (cluster_name,letter,symbol) in cluster_assignments]
+    sample_markers = [symbol for (cluster_name,letter,symbol) in cluster_assignments]
+    plot_hr_diagram(star_samples=star_samples,sample_markers=sample_markers,show_legend=True,
+        savepath=filename,show=False,**plot_parameters)
+
+def generate_hr_cluster_preview(diagram_parameters,filename):
+    # Draw the authoring-aid version of a cluster question: every available cluster
+    # with its real name and age in the legend, so the author can see what each
+    # cluster looks like while writing statements about them. This diagram is for
+    # the author only and is never referenced by the generated quiz, because it
+    # gives away the identities of the clusters.
+    plot_parameters = {'dpi': 77, 'dark': True,
+        'show_ms_annotations': False, 'show_radius_lines': False,
+        'show_nearest': False, 'show_brightest': False, 'show_gaia_sample': False}
+    plot_parameters.update(diagram_parameters)
+    for reserved_key in ('star_samples','sample_markers','show_legend','points','regions','savepath','show'):
+        plot_parameters.pop(reserved_key,None)
+    star_samples = [cluster_sample(cluster_name) for cluster_name in CLUSTERS]
+    sample_markers = list(SAMPLE_MARKERS[:len(CLUSTERS)])
+    plot_hr_diagram(star_samples=star_samples,sample_markers=sample_markers,show_legend=True,
+        savepath=filename,show=False,**plot_parameters)

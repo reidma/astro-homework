@@ -293,6 +293,34 @@
                     {"teff": [22000,40000], "lum": [1000,100000], "descriptor": "blue supergiant"}
                 ]
             }
+        },
+        {
+            "question_type": "hr_diagram_clusters",
+            "points": 1,
+            "explanatory note": "This question plots real star clusters on an HR diagram. You write true and false statements about the clusters by name, using placeholders in curly braces; the available clusters are ngc3293 (~10 Myr), pleiades (~100 Myr), hyades (~700 Myr), ruprecht147 (~3 Gyr), and 47tuc (~12 Gyr). Each version shows num_clusters_shown clusters, each with a randomly assigned letter (shown in the legend) and marker symbol, and the letters are substituted into the statements using the same assignment, so the statements always match the graph. Clusters that no statement mentions can appear as distractors. IMPORTANT: a statement's truth must depend only on the clusters it names, never on what else is drawn - 'Cluster {hyades} is older than cluster {pleiades}' is safe, but 'Cluster {hyades} is the oldest cluster shown' is not, because its truth changes with the rest of the diagram. Setting cluster_preview to true produces one author-only diagram with the clusters' real names and ages in the legend, for reference while writing statements.",
+            "stem": "The HR diagram below shows several star clusters, labelled in the legend. Which of the following statements is true?",
+            "versions_requested": 3,
+            "override_duplicate_stem": true,
+            "hr_diagram_clusters":
+            {
+                "num_clusters_shown": 4,
+                "num_correct_answers": 1,
+                "cluster_preview": true,
+                "true_statements":
+                [
+                    "Cluster {hyades} is older than cluster {pleiades}",
+                    "Cluster {ngc3293} still contains luminous blue main-sequence stars",
+                    "The main sequence of cluster {47tuc} has lost its most massive stars"
+                ],
+                "false_statements":
+                [
+                    "Cluster {pleiades} is older than cluster {hyades}",
+                    "Cluster {ngc3293} is the same age as cluster {47tuc}",
+                    "Cluster {ngc3293} has already lost all of its massive main-sequence stars",
+                    "Cluster {47tuc} is younger than cluster {ruprecht147}",
+                    "Cluster {pleiades} contains no main-sequence stars"
+                ]
+            }
         }
     ]
 }

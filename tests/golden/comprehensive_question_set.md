@@ -1252,3 +1252,36 @@ d) D: Sun-like star
 e) E: red dwarf
 
 END_GROUP
+
+GROUP
+pick: 1
+points per question: 1
+
+Points: 1
+1.  The HR diagram below shows several star clusters, labelled in the legend. Which of the following statements is true?<br><br>
+    ![caption](images/generated/87a0031385493b04435d3d0d34ac44f7_TIMESTAMP_0.png)
+*a) Cluster C still contains luminous blue main-sequence stars
+b) Cluster D contains no main-sequence stars
+c) Cluster C is the same age as cluster A
+d) Cluster C has already lost all of its massive main-sequence stars
+e) Cluster A is younger than cluster B
+
+Points: 1
+2.  The HR diagram below shows several star clusters, labelled in the legend. Which of the following statements is true?&#8202<br><br>
+    ![caption](images/generated/87a0031385493b04435d3d0d34ac44f7_TIMESTAMP_1.png)
+*a) The main sequence of cluster C has lost its most massive stars
+b) Cluster B contains no main-sequence stars
+c) Cluster D is the same age as cluster C
+d) Cluster D has already lost all of its massive main-sequence stars
+e) Cluster C is younger than cluster A
+
+Points: 1
+3.  The HR diagram below shows several star clusters, labelled in the legend. Which of the following statements is true?&#8202&#8202<br><br>
+    ![caption](images/generated/87a0031385493b04435d3d0d34ac44f7_TIMESTAMP_2.png)
+*a) Cluster B still contains luminous blue main-sequence stars
+b) Cluster B is the same age as cluster C
+c) Cluster A is older than cluster D
+d) Cluster A contains no main-sequence stars
+e) Cluster B has already lost all of its massive main-sequence stars
+
+END_GROUP

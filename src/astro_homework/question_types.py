@@ -5,7 +5,8 @@ import os
 import warnings
 from .formatting import format_multiple_choice, format_numeric_question, format_multiple_answer
 from .utilities import add_blank_characters, correct_articles, round_sigfigs, select_random_items_from_list, get_image_filename, warn_if_stem_says_all_that_apply, evaluate_formula
-from .make_graphs import generate_transit_graph, generate_hr_question_graph, generate_hr_region_preview
+from .make_graphs import generate_transit_graph, generate_hr_question_graph, generate_hr_region_preview, \
+    generate_hr_cluster_graph, generate_hr_cluster_preview
 
 # Generous ceiling on candidate-generation attempts, per unique item needed.
 # Attempts are cheap, so this is far more than any feasible question requires,
@@ -967,5 +968,156 @@ def hr_diagram_question(points,stem,num_questions_desired,override_duplicate_ste
         preview_file = os.path.join(output_image_path,get_image_filename(stem)+'_region_preview.png')
         print("Creating region preview (for the author only): ",preview_file)
         generate_hr_region_preview(labelled_regions,all_drawn_positions,diagram_parameters,preview_file)
+
+    return unique_questions_generated
+
+def extract_cluster_references(statement_text):
+    # The cluster names inside curly braces, e.g.
+    # "Cluster {hyades} is older than cluster {pleiades}" -> ['hyades', 'pleiades']
+    return re.findall(r'\{([^{}]+)\}',statement_text)
+
+def substitute_cluster_letters(statement_text,cluster_letters):
+    # Replace each {cluster name} placeholder with the letter assigned to that
+    # cluster for this version of the question.
+    for cluster_name, letter in cluster_letters.items():
+        statement_text = statement_text.replace('{' + cluster_name + '}',letter)
+    return statement_text
+
+def hr_diagram_clusters_question(points,stem,num_questions_desired,override_duplicate_stem,num_clusters_shown,true_statements,false_statements,num_correct_answers,force_multiple_answer,diagram_parameters,output_image_path,cluster_preview=False):
+    '''A question about real star clusters plotted on an HR diagram. The author
+    writes true and false statements about the clusters by name, using placeholders
+    like {hyades}. Each version of the question shows num_clusters_shown clusters,
+    each assigned a random letter (shown in the legend) and a random marker symbol.
+    The statements chosen for a version only ever mention clusters that appear on
+    its diagram, and the same random assignment that labels the diagram is used to
+    substitute the letters into the statements, so the two always agree. Clusters
+    that no statement mentions may be added to the diagram as distractors.
+
+    One caution the code cannot check: a statement's truth must depend only on the
+    clusters it names, never on what else is drawn. "Cluster {hyades} is older than
+    cluster {pleiades}" is safe; "Cluster {hyades} is the oldest cluster shown" is
+    not, because its truth changes with the rest of the diagram.'''
+
+    from hr_diagram import CLUSTERS
+    from hr_diagram.plot import SAMPLE_MARKERS
+
+    standard_answers = ["A","B","C","D","E"]
+    available_clusters = list(CLUSTERS)
+
+    # Decide up front whether this question will be multiple choice or multiple answer.
+    use_multiple_answer = should_format_as_multiple_answer(num_correct_answers,force_multiple_answer,stem)
+
+    if not (1 <= num_clusters_shown <= len(available_clusters)):
+        raise Exception('num_clusters_shown must be between 1 and ' + str(len(available_clusters)) \
+            + ' (the number of clusters available), but the question "' + ' '.join(stem.split()[:10]) + '..." has it set to ' + str(num_clusters_shown))
+
+    # Every placeholder must name one of the available clusters.
+    for statement_text in list(true_statements) + list(false_statements):
+        for cluster_name in extract_cluster_references(statement_text):
+            if cluster_name not in CLUSTERS:
+                raise Exception('The statement "' + statement_text + '" refers to unknown cluster "' + cluster_name \
+                    + '". The available clusters are: ' + ', '.join(available_clusters))
+
+    # There must be enough statements to fill the five answer options.
+    if len(true_statements) < num_correct_answers:
+        raise Exception('The question "' + ' '.join(stem.split()[:10]) + '..." needs at least ' + str(num_correct_answers) \
+            + ' true statements, but only ' + str(len(true_statements)) + ' were supplied')
+    if len(false_statements) < (5 - num_correct_answers):
+        raise Exception('The question "' + ' '.join(stem.split()[:10]) + '..." needs at least ' + str(5 - num_correct_answers) \
+            + ' false statements, but only ' + str(len(false_statements)) + ' were supplied')
+
+    # A list to keep track of sets of answers previously used so we don't duplicate them
+    previous_answer_sets = []
+
+    # The same statements can reappear with a different cluster-to-letter assignment,
+    # so also keep track of the assignments used.
+    previous_assignments = []
+
+    # A list that keeps track of all of the unique questions generated. The length of this list
+    # Is used to decide when we are done generating questions.
+    unique_questions_generated = []
+
+    # Generate the requested number of versions of this question
+    attempts = 0
+    oversubscribed_attempts = 0
+    while len(unique_questions_generated) < num_questions_desired:
+        attempts += 1
+        # If every combination of statements tried so far mentioned more clusters than
+        # the diagram can show, say so specifically, because the generic message below
+        # would not explain the real problem.
+        if (oversubscribed_attempts == attempts - 1) and (attempts > 500):
+            raise Exception('Every combination of statements tried for the question "' + ' '.join(stem.split()[:10]) \
+                + '..." mentions more than num_clusters_shown = ' + str(num_clusters_shown) + ' distinct clusters. '
+                + 'Increase num_clusters_shown, or supply statements that mention fewer distinct clusters between them.')
+        check_attempt_limit(attempts,num_questions_desired,len(unique_questions_generated),stem)
+
+        # Choose the statements for this version.
+        chosen_true = random.sample(true_statements,num_correct_answers)
+        chosen_false = random.sample(false_statements,5 - num_correct_answers)
+
+        # The clusters those statements mention must all fit on the diagram. If this
+        # combination mentions too many, try another one.
+        referenced_clusters = sorted({cluster_name for statement_text in (chosen_true + chosen_false) \
+            for cluster_name in extract_cluster_references(statement_text)})
+        if len(referenced_clusters) > num_clusters_shown:
+            oversubscribed_attempts += 1
+            continue
+
+        # Fill the remaining slots on the diagram with clusters no statement mentions.
+        unreferenced_clusters = [cluster_name for cluster_name in available_clusters if cluster_name not in referenced_clusters]
+        distractor_clusters = random.sample(unreferenced_clusters,num_clusters_shown - len(referenced_clusters))
+
+        # Assign a letter and a marker symbol to each cluster, at random.
+        shown_clusters = referenced_clusters + distractor_clusters
+        random.shuffle(shown_clusters)
+        symbols = random.sample(SAMPLE_MARKERS,num_clusters_shown)
+        cluster_letters = {cluster_name: standard_answers[k] for k, cluster_name in enumerate(shown_clusters)}
+        cluster_assignments = [(cluster_name,standard_answers[k],symbols[k]) for k, cluster_name in enumerate(shown_clusters)]
+
+        # Substitute the assigned letters into the statements. The same assignment
+        # labels the diagram, so the statements always match the graph.
+        correct_answers = [substitute_cluster_letters(statement_text,cluster_letters) for statement_text in chosen_true]
+        distractors = [substitute_cluster_letters(statement_text,cluster_letters) for statement_text in chosen_false]
+
+        # Produce a list of all of the answers used for this version of the question and
+        # sort them so that they can be compared to previously generated sets
+        new_set = correct_answers + distractors
+        new_set.sort()
+
+        # Accept this version if either its answers or its cluster assignment differ
+        # from every previous version.
+        if (new_set not in previous_answer_sets) or (cluster_assignments not in previous_assignments):
+
+            # Plot the diagram for this question
+            if not os.path.exists(output_image_path):
+                os.makedirs(output_image_path)
+            image_basename = get_image_filename(stem)+'_'+str(len(unique_questions_generated))+'.png'
+            image_file = os.path.join(output_image_path,image_basename)
+            image_reference = os.path.join('images','generated',image_basename)
+            print("Creating image file: ",image_file)
+            generate_hr_cluster_graph(cluster_assignments,diagram_parameters,image_file)
+
+            # Override stem deduplication if specified in JSON file
+            if override_duplicate_stem:
+                stem_with_blanks = add_blank_characters(stem,len(unique_questions_generated))
+            else:
+                stem_with_blanks = stem
+
+            previous_answer_sets.append(new_set)
+            previous_assignments.append(cluster_assignments)
+            if use_multiple_answer:
+                unique_questions_generated.append(format_multiple_answer(str(len(unique_questions_generated)+1),\
+                    points,stem_with_blanks,correct_answers,distractors,image_reference))
+            else:
+                unique_questions_generated.append(format_multiple_choice(str(len(unique_questions_generated)+1),\
+                    points,stem_with_blanks,correct_answers[0],distractors,image_reference))
+
+    # If requested, draw the authoring aid: every available cluster with its real
+    # name and age in the legend. This is for the author's eyes only and is never
+    # referenced by the generated quiz, since it reveals the clusters' identities.
+    if cluster_preview:
+        preview_file = os.path.join(output_image_path,get_image_filename(stem)+'_cluster_preview.png')
+        print("Creating cluster preview (for the author only): ",preview_file)
+        generate_hr_cluster_preview(diagram_parameters,preview_file)
 
     return unique_questions_generated
