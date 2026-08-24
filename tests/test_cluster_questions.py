@@ -35,7 +35,7 @@ FAST_DIAGRAM = {"dpi": 40}
 def generate(tmp_path, num_clusters_shown=4, cluster_preview=False, versions=2):
     random.seed(21)
     return hr_diagram_clusters_question(1, STEM, versions, True, num_clusters_shown,
-                                        TRUE_STATEMENTS, FALSE_STATEMENTS, 1, False,
+                                        TRUE_STATEMENTS, FALSE_STATEMENTS, {}, 1, False,
                                         FAST_DIAGRAM, str(tmp_path), cluster_preview)
 
 
@@ -84,7 +84,7 @@ def test_unknown_cluster_name_is_an_error(tmp_path):
     with pytest.raises(Exception, match="unknown cluster"):
         hr_diagram_clusters_question(1, STEM, 1, True, 4,
                                      ["Cluster {andromeda} is a galaxy"], FALSE_STATEMENTS,
-                                     1, False, {}, str(tmp_path))
+                                     {}, 1, False, {}, str(tmp_path))
 
 def test_statements_needing_too_many_clusters_is_a_clear_error(tmp_path):
     # Every combination of these statements mentions at least two clusters,
@@ -92,22 +92,98 @@ def test_statements_needing_too_many_clusters_is_a_clear_error(tmp_path):
     with pytest.raises(Exception, match="mentions more than num_clusters_shown"):
         hr_diagram_clusters_question(1, STEM, 1, True, 1,
                                      TRUE_STATEMENTS[:1], FALSE_STATEMENTS,
-                                     1, False, {}, str(tmp_path))
+                                     {}, 1, False, {}, str(tmp_path))
 
 def test_too_few_statements_is_an_error(tmp_path):
     with pytest.raises(Exception, match="false statements"):
         hr_diagram_clusters_question(1, STEM, 1, True, 4,
                                      TRUE_STATEMENTS, FALSE_STATEMENTS[:2],
-                                     1, False, {}, str(tmp_path))
+                                     {}, 1, False, {}, str(tmp_path))
 
 def test_num_clusters_shown_out_of_range_is_an_error(tmp_path):
     with pytest.raises(Exception, match="num_clusters_shown must be between"):
         hr_diagram_clusters_question(1, STEM, 1, True, 6,
                                      TRUE_STATEMENTS, FALSE_STATEMENTS,
-                                     1, False, {}, str(tmp_path))
+                                     {}, 1, False, {}, str(tmp_path))
 
 def test_multiple_correct_requires_the_flag(tmp_path):
     with pytest.raises(Exception, match="force_multiple_answer"):
         hr_diagram_clusters_question(1, STEM, 1, True, 4,
                                      TRUE_STATEMENTS, FALSE_STATEMENTS,
-                                     2, False, {}, str(tmp_path))
+                                     {}, 2, False, {}, str(tmp_path))
+
+
+# --- comparison templates and rankings ---
+
+AGE_RANKING = {"age": ["ngc3293", "pleiades", "hyades", "ruprecht147", "47tuc"]}
+PAIR_TRUE = [{"ranking": "age", "text": "Cluster {later} is older than cluster {earlier}"}]
+PAIR_FALSE = [
+    {"ranking": "age", "text": "Cluster {earlier} is older than cluster {later}"},
+    {"ranking": "age", "text": "Cluster {earlier} is the same age as cluster {later}"},
+    {"ranking": "age", "text": "Cluster {earlier} formed after cluster {later}"},
+    {"ranking": "age", "text": "The main-sequence turnoff of cluster {earlier} lies at a lower luminosity than that of cluster {later}"},
+]
+
+def test_template_instantiation_respects_ranking_order():
+    from astro_homework.question_types import instantiate_cluster_statement
+    ranking_pairs = {"age": ("pleiades", "ruprecht147")}
+    text = instantiate_cluster_statement(
+        {"ranking": "age", "text": "Cluster {later} is older than cluster {earlier}"}, ranking_pairs)
+    assert text == "Cluster {ruprecht147} is older than cluster {pleiades}"
+
+def test_pure_template_pair_question_generates(tmp_path):
+    # With every statement a template on one ranking, a version needs only the two
+    # clusters of that ranking's drawn pair, so a two-cluster diagram always works.
+    random.seed(31)
+    versions = hr_diagram_clusters_question(1, STEM, 3, True, 2,
+                                            PAIR_TRUE, PAIR_FALSE, AGE_RANKING, 1, False,
+                                            FAST_DIAGRAM, str(tmp_path))
+    assert len(versions) == 3
+    for version in versions:
+        assert "{" not in version and "}" not in version
+        # Only the two shown clusters' letters may appear in the statements.
+        assert "cluster C" not in version and "Cluster C" not in version
+
+def test_templates_mix_with_literal_statements(tmp_path):
+    random.seed(33)
+    versions = hr_diagram_clusters_question(1, STEM, 2, True, 4,
+                                            TRUE_STATEMENTS + PAIR_TRUE, FALSE_STATEMENTS + PAIR_FALSE,
+                                            AGE_RANKING, 1, False, FAST_DIAGRAM, str(tmp_path))
+    assert len(versions) == 2
+    for version in versions:
+        assert "{" not in version and "}" not in version
+
+def test_unknown_ranking_is_an_error(tmp_path):
+    bad = [{"ranking": "age_order", "text": "Cluster {later} is older than cluster {earlier}"}]
+    with pytest.raises(Exception, match='unknown ranking "age_order"'):
+        hr_diagram_clusters_question(1, STEM, 1, True, 4, bad, FALSE_STATEMENTS,
+                                     AGE_RANKING, 1, False, {}, str(tmp_path))
+
+def test_ranking_with_unknown_cluster_is_an_error(tmp_path):
+    bad_ranking = {"age": ["ngc3293", "pliades"]}
+    with pytest.raises(Exception, match='unknown cluster "pliades"'):
+        hr_diagram_clusters_question(1, STEM, 1, True, 4, PAIR_TRUE, PAIR_FALSE,
+                                     bad_ranking, 1, False, {}, str(tmp_path))
+
+def test_ranking_with_one_cluster_is_an_error(tmp_path):
+    with pytest.raises(Exception, match="at least two clusters"):
+        hr_diagram_clusters_question(1, STEM, 1, True, 4, PAIR_TRUE, PAIR_FALSE,
+                                     {"age": ["hyades"]}, 1, False, {}, str(tmp_path))
+
+def test_template_missing_a_slot_is_an_error(tmp_path):
+    bad = [{"ranking": "age", "text": "Cluster {later} is the oldest"}]
+    with pytest.raises(Exception, match="both of the slots"):
+        hr_diagram_clusters_question(1, STEM, 1, True, 4, bad, PAIR_FALSE,
+                                     AGE_RANKING, 1, False, {}, str(tmp_path))
+
+def test_template_with_pinned_cluster_is_an_error(tmp_path):
+    bad = [{"ranking": "age", "text": "Cluster {hyades} is older than cluster {earlier}, unlike {later}"}]
+    with pytest.raises(Exception, match="mixes the placeholder"):
+        hr_diagram_clusters_question(1, STEM, 1, True, 4, bad, PAIR_FALSE,
+                                     AGE_RANKING, 1, False, {}, str(tmp_path))
+
+def test_template_missing_fields_is_an_error(tmp_path):
+    bad = [{"text": "Cluster {later} is older than cluster {earlier}"}]
+    with pytest.raises(Exception, match='needs both a "ranking" and a "text"'):
+        hr_diagram_clusters_question(1, STEM, 1, True, 4, bad, PAIR_FALSE,
+                                     AGE_RANKING, 1, False, {}, str(tmp_path))

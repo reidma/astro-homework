@@ -204,6 +204,7 @@ def write_quiz(markdown_output_location, quiz_data_from_file, quiz_description, 
                 new_questions = hr_diagram_clusters_question(question.get('points', 1), question['stem'],
                     question['versions_requested'], question['override_duplicate_stem'],
                     details['num_clusters_shown'], details['true_statements'], details['false_statements'],
+                    details.get('cluster_rankings', {}),
                     details.get('num_correct_answers', 1), details.get('force_multiple_answer', False),
                     details.get('diagram_parameters', {}), output_image_path,
                     details.get('cluster_preview', False))

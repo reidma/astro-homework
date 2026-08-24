@@ -122,6 +122,23 @@ Two cautions. The regions must not overlap or share a boundary — a distractor 
 
 Each version shows `num_clusters_shown` clusters, each assigned a random letter (shown in the diagram's legend) and a random marker symbol. The statements chosen for a version only mention clusters that appear on its diagram, and the same random assignment that labels the diagram substitutes the letters into the statement text, so the statements always match the graph. Clusters no statement mentions may appear as distractors. `num_correct_answers` and `force_multiple_answer` work as for the other types (`"Which statements are true? Select all that apply"` is the multiple-answer form). Setting `cluster_preview` to true produces one author-only diagram with the clusters' real names and ages in the legend, as a reference while writing statements.
 
+For comparative statements ("X is older than Y"), writing out every pairing by hand would be tedious, so the statement pools also accept *comparison templates*. Define named orderings once in `cluster_rankings` — each list ascends in the property it is named for — and reference them from template entries, whose `{earlier}` and `{later}` slots are filled with a randomly drawn pair from the ranking, in list order:
+
+```json
+"cluster_rankings": {
+    "age": ["ngc3293", "pleiades", "hyades", "ruprecht147", "47tuc"]
+},
+"true_statements": [
+    "Cluster {ngc3293} still contains very luminous blue main-sequence stars",
+    {"ranking": "age", "text": "Cluster {later} is older than cluster {earlier}"}
+],
+"false_statements": [
+    {"ranking": "age", "text": "Cluster {earlier} is older than cluster {later}"}
+]
+```
+
+Because the list ascends in the named property, `{later}` always has more of it — here, `{later}` is the older cluster — so a template's truth is guaranteed for every pair that can be drawn. One template line stands in for every possible pairing, and it carries the same selection weight as one plain statement. Each version draws **one pair per ranking**, shared by all of that version's templates on the same ranking; this keeps the number of clusters a version needs predictable, and makes two-cluster comparison questions easy: with every pool entry a template on one ranking, `num_clusters_shown: 2` shows each student a different pair of clusters compared several ways. Rankings may list only the clusters for which the property is meaningful (at least two). Templates may use only the `{earlier}` and `{later}` slots — a template that pins a specific cluster is rejected, because the pinned cluster could coincide with a drawn slot or make the statement false for some pairs; write pinned statements as plain statements instead.
+
 One authoring rule the program cannot check: a statement's truth must depend only on the clusters it names, never on what else happens to be drawn. "Cluster {hyades} is older than cluster {pleiades}" is safe; "Cluster {hyades} is the oldest cluster shown" is not, because its truth changes with the rest of the diagram.
 
 ## Development

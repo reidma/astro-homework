@@ -983,7 +983,18 @@ def substitute_cluster_letters(statement_text,cluster_letters):
         statement_text = statement_text.replace('{' + cluster_name + '}',letter)
     return statement_text
 
-def hr_diagram_clusters_question(points,stem,num_questions_desired,override_duplicate_stem,num_clusters_shown,true_statements,false_statements,num_correct_answers,force_multiple_answer,diagram_parameters,output_image_path,cluster_preview=False):
+def instantiate_cluster_statement(entry,ranking_pairs):
+    # A statement pool entry is either a plain string, used as it is, or a comparison
+    # template: a dict with "ranking" and "text". For a template, the {earlier} and
+    # {later} slots are filled in with the pair of clusters drawn for that ranking in
+    # this version, turning them into ordinary {cluster name} placeholders.
+    if not isinstance(entry,dict):
+        return entry
+    earlier_cluster, later_cluster = ranking_pairs[entry['ranking']]
+    statement_text = entry['text'].replace('{earlier}','{' + earlier_cluster + '}')
+    return statement_text.replace('{later}','{' + later_cluster + '}')
+
+def hr_diagram_clusters_question(points,stem,num_questions_desired,override_duplicate_stem,num_clusters_shown,true_statements,false_statements,cluster_rankings,num_correct_answers,force_multiple_answer,diagram_parameters,output_image_path,cluster_preview=False):
     '''A question about real star clusters plotted on an HR diagram. The author
     writes true and false statements about the clusters by name, using placeholders
     like {hyades}. Each version of the question shows num_clusters_shown clusters,
@@ -992,6 +1003,13 @@ def hr_diagram_clusters_question(points,stem,num_questions_desired,override_dupl
     its diagram, and the same random assignment that labels the diagram is used to
     substitute the letters into the statements, so the two always agree. Clusters
     that no statement mentions may be added to the diagram as distractors.
+
+    Statement pool entries can also be comparison templates: dicts with "ranking"
+    (the name of an entry in cluster_rankings, a list of clusters ascending in some
+    property) and "text" using the slots {earlier} and {later}, which are filled in
+    with a randomly drawn pair from that ranking, in list order. Each version draws
+    one pair per ranking, so all of a version's templates on the same ranking talk
+    about the same pair of clusters.
 
     One caution the code cannot check: a statement's truth must depend only on the
     clusters it names, never on what else is drawn. "Cluster {hyades} is older than
@@ -1011,12 +1029,44 @@ def hr_diagram_clusters_question(points,stem,num_questions_desired,override_dupl
         raise Exception('num_clusters_shown must be between 1 and ' + str(len(available_clusters)) \
             + ' (the number of clusters available), but the question "' + ' '.join(stem.split()[:10]) + '..." has it set to ' + str(num_clusters_shown))
 
-    # Every placeholder must name one of the available clusters.
-    for statement_text in list(true_statements) + list(false_statements):
-        for cluster_name in extract_cluster_references(statement_text):
+    # Validate the rankings: every entry must be a real cluster, there must be at
+    # least two to draw a pair from, and the slot names are reserved.
+    if cluster_rankings is None:
+        cluster_rankings = {}
+    for ranking_name, ranking in cluster_rankings.items():
+        if len(ranking) < 2:
+            raise Exception('The ranking "' + ranking_name + '" needs at least two clusters to draw comparisons from')
+        for cluster_name in ranking:
+            if cluster_name in ('earlier','later'):
+                raise Exception('The ranking "' + ranking_name + '" contains "' + cluster_name \
+                    + '", which is reserved for the template slots {earlier} and {later}')
             if cluster_name not in CLUSTERS:
-                raise Exception('The statement "' + statement_text + '" refers to unknown cluster "' + cluster_name \
+                raise Exception('The ranking "' + ranking_name + '" contains unknown cluster "' + cluster_name \
                     + '". The available clusters are: ' + ', '.join(available_clusters))
+
+    # Validate the statement pools. Plain strings may only reference clusters by
+    # name; comparison templates may only use the {earlier} and {later} slots.
+    for entry in list(true_statements) + list(false_statements):
+        if isinstance(entry,dict):
+            if ('ranking' not in entry) or ('text' not in entry):
+                raise Exception('A comparison template needs both a "ranking" and a "text" field, but this entry has: ' + str(entry))
+            if entry['ranking'] not in cluster_rankings:
+                raise Exception('The template "' + entry['text'] + '" refers to unknown ranking "' + entry['ranking'] + '". '
+                    + ('The defined rankings are: ' + ', '.join(sorted(cluster_rankings)) if cluster_rankings else 'No cluster_rankings were defined.'))
+            slot_names = extract_cluster_references(entry['text'])
+            if ('earlier' not in slot_names) or ('later' not in slot_names):
+                raise Exception('The template "' + entry['text'] + '" must use both of the slots {earlier} and {later}')
+            for slot_name in slot_names:
+                if slot_name not in ('earlier','later'):
+                    raise Exception('The template "' + entry['text'] + '" mixes the placeholder {' + slot_name \
+                        + '} with the {earlier}/{later} slots. Templates may only use {earlier} and {later}; '
+                        + 'write statements about specific clusters as plain (non-template) statements instead, '
+                        + 'because a pinned cluster could coincide with a drawn slot or make the statement false for some pairs.')
+        else:
+            for cluster_name in extract_cluster_references(entry):
+                if cluster_name not in CLUSTERS:
+                    raise Exception('The statement "' + entry + '" refers to unknown cluster "' + cluster_name \
+                        + '". The available clusters are: ' + ', '.join(available_clusters))
 
     # There must be enough statements to fill the five answer options.
     if len(true_statements) < num_correct_answers:
@@ -1052,8 +1102,23 @@ def hr_diagram_clusters_question(points,stem,num_questions_desired,override_dupl
         check_attempt_limit(attempts,num_questions_desired,len(unique_questions_generated),stem)
 
         # Choose the statements for this version.
-        chosen_true = random.sample(true_statements,num_correct_answers)
-        chosen_false = random.sample(false_statements,5 - num_correct_answers)
+        chosen_true_entries = random.sample(true_statements,num_correct_answers)
+        chosen_false_entries = random.sample(false_statements,5 - num_correct_answers)
+
+        # Draw one pair of clusters for each ranking the chosen templates use, in
+        # list order, so the {earlier} slot always precedes the {later} slot in the
+        # ranking. All of this version's templates on the same ranking share the
+        # pair, which keeps the number of clusters a version needs predictable and
+        # lets a question compare a single pair of clusters in several ways.
+        ranking_pairs = {}
+        for entry in chosen_true_entries + chosen_false_entries:
+            if isinstance(entry,dict) and (entry['ranking'] not in ranking_pairs):
+                ranking = cluster_rankings[entry['ranking']]
+                first_index, second_index = sorted(random.sample(range(len(ranking)),2))
+                ranking_pairs[entry['ranking']] = (ranking[first_index],ranking[second_index])
+
+        chosen_true = [instantiate_cluster_statement(entry,ranking_pairs) for entry in chosen_true_entries]
+        chosen_false = [instantiate_cluster_statement(entry,ranking_pairs) for entry in chosen_false_entries]
 
         # The clusters those statements mention must all fit on the diagram. If this
         # combination mentions too many, try another one.
