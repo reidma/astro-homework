@@ -720,23 +720,118 @@ def as_range(value):
         return (min(value),max(value))
     return (value,value)
 
+def polygon_log_vertices(region_vertices,stem):
+    # The library draws polygon edges as straight lines in log-log space, so all of
+    # the geometry here (placing points inside a region, checking for overlaps) is
+    # done in the logarithms of temperature and luminosity to match what is drawn.
+    for vertex in region_vertices:
+        if (vertex[0] <= 0) or (vertex[1] <= 0):
+            raise Exception('Region vertices must have positive temperature and luminosity, but the question "' \
+                + ' '.join(stem.split()[:10]) + '..." has a vertex at ' + str(tuple(vertex)))
+    return [(math.log10(vertex[0]),math.log10(vertex[1])) for vertex in region_vertices]
+
+def diagram_point_log_shape(point,stem):
+    # Express a diagram point's region as a polygon in log-log coordinates,
+    # whether it was supplied as teff/lum ranges (a rectangle) or as a list of
+    # vertices (an arbitrary polygon).
+    if 'region' in point:
+        return polygon_log_vertices(point['region'],stem)
+    teff_range = as_range(point['teff'])
+    lum_range = as_range(point['lum'])
+    corners = [(teff_range[0],lum_range[0]),(teff_range[1],lum_range[0]),
+        (teff_range[1],lum_range[1]),(teff_range[0],lum_range[1])]
+    return polygon_log_vertices(corners,stem)
+
+def point_in_polygon(x,y,vertices):
+    # The standard ray-casting test: count how many polygon edges a ray from the
+    # point crosses. An odd count means the point is inside.
+    inside = False
+    for k in range(len(vertices)):
+        x1, y1 = vertices[k-1]
+        x2, y2 = vertices[k]
+        if (y1 > y) != (y2 > y):
+            x_crossing = x1 + (y - y1)*(x2 - x1)/(y2 - y1)
+            if x < x_crossing:
+                inside = not inside
+    return inside
+
+def orientation(p,q,r):
+    # Whether the three points turn counterclockwise (1), clockwise (-1), or are collinear (0).
+    cross_product = (q[0]-p[0])*(r[1]-p[1]) - (q[1]-p[1])*(r[0]-p[0])
+    if cross_product > 0:
+        return 1
+    if cross_product < 0:
+        return -1
+    return 0
+
+def on_segment(p,q,r):
+    # Whether r lies on the segment from p to q, given that the three points are collinear.
+    return (min(p[0],q[0]) <= r[0] <= max(p[0],q[0])) and (min(p[1],q[1]) <= r[1] <= max(p[1],q[1]))
+
+def segments_intersect(p1,p2,p3,p4):
+    # Whether the segment p1-p2 intersects or touches the segment p3-p4.
+    o1 = orientation(p1,p2,p3)
+    o2 = orientation(p1,p2,p4)
+    o3 = orientation(p3,p4,p1)
+    o4 = orientation(p3,p4,p2)
+    if (o1 != o2) and (o3 != o4):
+        return True
+    if (o1 == 0) and on_segment(p1,p2,p3):
+        return True
+    if (o2 == 0) and on_segment(p1,p2,p4):
+        return True
+    if (o3 == 0) and on_segment(p3,p4,p1):
+        return True
+    if (o4 == 0) and on_segment(p3,p4,p2):
+        return True
+    return False
+
+def polygons_overlap(polygon_a,polygon_b):
+    # Two polygons overlap (or touch) if any of their edges intersect, or if one
+    # lies entirely inside the other.
+    for i in range(len(polygon_a)):
+        for j in range(len(polygon_b)):
+            if segments_intersect(polygon_a[i-1],polygon_a[i],polygon_b[j-1],polygon_b[j]):
+                return True
+    if point_in_polygon(polygon_a[0][0],polygon_a[0][1],polygon_b):
+        return True
+    if point_in_polygon(polygon_b[0][0],polygon_b[0][1],polygon_a):
+        return True
+    return False
+
 def warn_about_overlapping_regions(diagram_points,stem):
     # Two points whose regions overlap, or even just share a boundary, can be drawn
     # in positions that make the question ambiguous: a distractor could land in the
     # same part of the diagram as the correct answer. Warn the author when that is
     # possible.
-    for i in range(len(diagram_points)):
-        for j in range(i+1,len(diagram_points)):
-            teff_i = as_range(diagram_points[i]['teff'])
-            teff_j = as_range(diagram_points[j]['teff'])
-            lum_i = as_range(diagram_points[i]['lum'])
-            lum_j = as_range(diagram_points[j]['lum'])
-            teffs_overlap = (teff_i[0] <= teff_j[1]) and (teff_j[0] <= teff_i[1])
-            lums_overlap = (lum_i[0] <= lum_j[1]) and (lum_j[0] <= lum_i[1])
-            if teffs_overlap and lums_overlap:
+    shapes = [diagram_point_log_shape(point,stem) for point in diagram_points]
+    for i in range(len(shapes)):
+        for j in range(i+1,len(shapes)):
+            if polygons_overlap(shapes[i],shapes[j]):
                 warnings.warn('In the question "' + ' '.join(stem.split()[:10]) + '...", diagram points ' \
                     + str(i+1) + ' and ' + str(j+1) + ' have regions that overlap or touch. ' \
                     + 'This could produce an ambiguous question. Consider separating the regions.')
+
+def draw_position_in_region(point,stem):
+    # Choose a random position for a diagram point within its region. Rectangles
+    # keep the original behaviour: temperature uniform in its range, luminosity
+    # uniform in the logarithm. Polygons are sampled uniformly over their area in
+    # log-log space, by drawing from the bounding box until a point lands inside.
+    if 'region' in point:
+        vertices = polygon_log_vertices(point['region'],stem)
+        x_values = [vertex[0] for vertex in vertices]
+        y_values = [vertex[1] for vertex in vertices]
+        attempts = 0
+        while True:
+            attempts += 1
+            if attempts > 10000:
+                raise Exception('Could not place a point inside a polygon region of the question "' \
+                    + ' '.join(stem.split()[:10]) + '...". Check that its vertices describe a sensible polygon.')
+            x = random.uniform(min(x_values),max(x_values))
+            y = random.uniform(min(y_values),max(y_values))
+            if point_in_polygon(x,y,vertices):
+                return (10**x,10**y)
+    return (draw_within_range(point['teff']),draw_within_log_range(point['lum']))
 
 def hr_diagram_question(points,stem,num_questions_desired,override_duplicate_stem,diagram_points,question_mode,diagram_parameters,output_image_path,region_preview=False):
     '''A question about labelled points on a Hertzsprung-Russell diagram, drawn with
@@ -770,6 +865,16 @@ def hr_diagram_question(points,stem,num_questions_desired,override_duplicate_ste
     elif question_mode != 'tagged_correct':
         raise Exception('question_mode for an hr_diagram question must be "tagged_correct" or "descriptor_mismatch"')
 
+    # Each point's region is either a rectangle (teff and lum, fixed or [min, max])
+    # or an arbitrary polygon (region, a list of [teff, lum] vertices).
+    for point in diagram_points:
+        if 'region' in point:
+            if len(point['region']) < 3:
+                raise Exception('A polygon region needs at least three [teff, lum] vertices, but a point of the question "' \
+                    + ' '.join(stem.split()[:10]) + '..." has only ' + str(len(point['region'])))
+        elif ('teff' not in point) or ('lum' not in point):
+            raise Exception('Each diagram point needs either "teff" and "lum" (a rectangular region) or "region" (a list of [teff, lum] vertices)')
+
     warn_about_overlapping_regions(diagram_points,stem)
 
     # A list to keep track of sets of answers previously used so we don't duplicate them
@@ -799,8 +904,7 @@ def hr_diagram_question(points,stem,num_questions_desired,override_duplicate_ste
         correct_index = [k for k, point in enumerate(shuffled_points) if point.get('correct')][0]
 
         # Choose a position for each point within its region.
-        drawn_positions = [(draw_within_range(point['teff']),draw_within_log_range(point['lum'])) \
-            for point in shuffled_points]
+        drawn_positions = [draw_position_in_region(point,stem) for point in shuffled_points]
 
         # Build the answers for the chosen question mode.
         if question_mode == 'tagged_correct':
@@ -849,14 +953,17 @@ def hr_diagram_question(points,stem,num_questions_desired,override_duplicate_ste
     if region_preview:
         labelled_regions = []
         for k, point in enumerate(diagram_points):
-            teff_range = as_range(point['teff'])
-            lum_range = as_range(point['lum'])
             label = str(k+1)
             if 'descriptor' in point:
                 label += ': ' + str(point['descriptor'])
             if point.get('correct'):
                 label += ' (correct)'
-            labelled_regions.append((teff_range[0],teff_range[1],lum_range[0],lum_range[1],label))
+            if 'region' in point:
+                labelled_regions.append([tuple(vertex) for vertex in point['region']] + [label])
+            else:
+                teff_range = as_range(point['teff'])
+                lum_range = as_range(point['lum'])
+                labelled_regions.append((teff_range[0],teff_range[1],lum_range[0],lum_range[1],label))
         preview_file = os.path.join(output_image_path,get_image_filename(stem)+'_region_preview.png')
         print("Creating region preview (for the author only): ",preview_file)
         generate_hr_region_preview(labelled_regions,all_drawn_positions,diagram_parameters,preview_file)
