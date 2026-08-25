@@ -4,8 +4,17 @@ import math
 from matplotlib import pyplot as plt
 import batman
 import numpy as np
-from hr_diagram import plot_hr_diagram, cluster_sample, CLUSTERS
-from hr_diagram.plot import SAMPLE_MARKERS
+try:
+    from hr_diagram import plot_hr_diagram, cluster_sample, CLUSTERS
+    from hr_diagram.plot import SAMPLE_MARKERS
+except ImportError as import_error:
+    # The most common cause of this failing is not a missing library but a stale
+    # one: the installed pretty-hr-diagram predates a feature this code uses.
+    raise ImportError('astro-homework could not import what it needs from the pretty-hr-diagram library '
+        + '(the original error was: ' + str(import_error) + '). This usually means the installed copy of '
+        + 'pretty-hr-diagram is older than this code expects. If you installed astro-homework with '
+        + "'uv tool install', run 'uv tool upgrade astro-homework' to refresh its dependencies; "
+        + "inside the project directory, run 'uv sync' instead.") from import_error
 
 def generate_hr_question_graph(point_positions,diagram_parameters,filename):
     # Draw an HR diagram with the question's points marked on it in red. The
