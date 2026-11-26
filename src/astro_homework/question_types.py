@@ -540,8 +540,33 @@ def numeric_question(points,stem,num_questions_desired,override_duplicate_stem,f
     that students are given necessary instructions about how to express their answers."""
     unique_questions_generated = []
 
+    # A list of the stems (with the numbers filled in) used so far. If a newly drawn
+    # set of parameters gives a stem we've already used, students would see exactly
+    # the same question twice, so we throw it away and draw again.
+    previous_stems = []
+
+    # When every parameter is drawn from a range of whole numbers, we can count
+    # exactly how many different versions are possible. If that's fewer than the
+    # number requested, stop now with a clear explanation. (Ranges of decimal
+    # numbers are harder to count because of the rounding, so for those we rely
+    # on the attempt limit below to stop us if we can't find enough versions.)
+    all_parameters_are_integers = all(
+        isinstance(input_parameters[0][i], int) and isinstance(input_parameters[1][i], int)
+        for i in range(len(input_parameters[0])))
+    if all_parameters_are_integers:
+        possible_versions = 1
+        for i in range(len(input_parameters[0])):
+            possible_versions *= input_parameters[1][i] - input_parameters[0][i] + 1
+        if possible_versions < num_questions_desired:
+            raise Exception('The question "' + ' '.join(stem.split()[:10]) + '..." asks for ' \
+                + str(num_questions_desired) + ' versions, but its whole-number parameter ranges only allow ' \
+                + str(possible_versions) + ' different versions. Widen the ranges or request fewer versions.')
+
     # Generate the requested number of versions of this question
+    attempts = 0
     while len(unique_questions_generated) < num_questions_desired:
+        attempts += 1
+        check_attempt_limit(attempts,num_questions_desired,len(unique_questions_generated),stem)
 
         # Generate the random parameters for this instance of the question
         par = [round(random.randint(input_parameters[0][i], input_parameters[1][i])) 
@@ -554,6 +579,10 @@ def numeric_question(points,stem,num_questions_desired,override_duplicate_stem,f
         for j in range(0,len(par)):
             parameter_name = "par"+str(j)
             revised_stem  = re.sub(parameter_name,str(par[j]),revised_stem)
+        # If this exact question has already been generated, skip it and draw new numbers
+        if revised_stem in previous_stems:
+            continue
+        previous_stems.append(revised_stem)
         # Calculate the correct answer based on the formula supplied in the JSON file
         correct_answer = round_sigfigs(evaluate_formula(formula,par),3)
         answer_precision = correct_answer*percent_precision/100.0
