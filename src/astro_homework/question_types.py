@@ -577,7 +577,10 @@ def numeric_question(points,stem,num_questions_desired,override_duplicate_stem,f
         # Now generate the stem that matches these parameters:
         revised_stem = stem
         for j in range(0,len(par)):
-            parameter_name = "par"+str(j)
+            # The (?!\d) means "only if no other digit comes right after". Without it,
+            # replacing par1 would also change the start of par10, par11, etc., so a
+            # question with eleven or more parameters would show the wrong numbers.
+            parameter_name = "par"+str(j)+r"(?!\d)"
             revised_stem  = re.sub(parameter_name,str(par[j]),revised_stem)
         # If this exact question has already been generated, skip it and draw new numbers
         if revised_stem in previous_stems:
