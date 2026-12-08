@@ -63,13 +63,21 @@ A quiz file is a JSON file with three top-level fields:
 
 You can also supply `"quiz_description_file"` naming a markdown file whose contents will appear at the top of the quiz.
 
+Quizzes with `dataset_question` questions also need a `"systems_table"` naming the CSV file of planetary-system properties that those questions draw on, and the column that holds each system's ID number:
+
+```json
+"systems_table": {"file": "all_planets_summary.csv", "system_id_column": "star_number"}
+```
+
+The file's path may be given relative to the quiz file.
+
 The included [comprehensive_question_set.json](comprehensive_question_set.json) demonstrates every question type, and each of its questions carries an `explanatory note` describing what it shows. Keys the program doesn't recognize (like `explanatory note`) are ignored, so you can use them as comments.
 
 ### Fields common to every question
 
-* `question_type` — one of the ten types described below.
+* `question_type` — one of the eleven types described below.
 * `stem` — the text of the question. Some question types substitute placeholder words in the stem (see below).
-* `versions_requested` — how many distinct versions of the question to generate. When this is more than 1, the versions are wrapped in a question group so that each student sees only one of them.
+* `versions_requested` — how many distinct versions of the question to generate. When this is more than 1, the versions are wrapped in a question group so that each student sees only one of them. (A dataset question with a `systems` list may leave this out; see below.)
 * `override_duplicate_stem` — when true, invisible spacing characters are appended to repeated stems so that versions whose visible text is identical are still treated as distinct questions.
 * `points` — point value of the question (optional, default 1).
 * `image` — path to an image to display with the question (optional).
@@ -140,6 +148,58 @@ For comparative statements ("X is older than Y"), writing out every pairing by h
 Because the list ascends in the named property, `{later}` always has more of it — here, `{later}` is the older cluster — so a template's truth is guaranteed for every pair that can be drawn. One template line stands in for every possible pairing, and it carries the same selection weight as one plain statement. Each version draws **one pair per ranking**, shared by all of that version's templates on the same ranking; this keeps the number of clusters a version needs predictable, and makes two-cluster comparison questions easy: with every pool entry a template on one ranking, `num_clusters_shown: 2` shows each student a different pair of clusters compared several ways. Rankings may list only the clusters for which the property is meaningful (at least two). Templates may use only the `{earlier}` and `{later}` slots — a template that pins a specific cluster is rejected, because the pinned cluster could coincide with a drawn slot or make the statement false for some pairs; write pinned statements as plain statements instead.
 
 One authoring rule the program cannot check: a statement's truth must depend only on the clusters it names, never on what else happens to be drawn. "Cluster {hyades} is older than cluster {pleiades}" is safe; "Cluster {hyades} is the oldest cluster shown" is not, because its truth changes with the rest of the diagram.
+
+**dataset_question** — A question about one planetary system from the quiz's `systems_table` (see above), where each version of the question is about a different system. It suits questions that send students to their own data set: "Consider the light curve for exoplanet system 70...".
+
+The table has one row per planet, so a system with four planets has four rows sharing the same system ID. A column with the same value on every row of a system, like the star's mass or `num_planets`, is a single value. A column that can differ between planets, like `planet_type` or `planet_radius_Re`, is a list with one entry per planet, and is used through these helpers:
+
+* `max(column)`, `min(column)`, `sum(column)` — over the system's planets, skipping n/a entries. For example, `max(planet_radius_Re)` is the radius of the largest planet.
+* `count(column, value)` — how many planets have that value, e.g. `count(planet_type, 'jovian')`.
+* `count_above(column, threshold)` and `count_below(column, threshold)` — how many planets have a value above or below the threshold.
+* `any(column)` and `all(column)` — for true/false columns: whether at least one planet, or every planet, has the property, e.g. `any(tidally_locked)`.
+* `at_smallest(column, by_column)` and `at_largest(column, by_column)` — the value in `column` for the one planet with the smallest or largest value in `by_column`, skipping planets where `by_column` is n/a. For example, `at_smallest(num_transits_visible, semi_major_axis_AU)` is the number of transits of the innermost planet, and `at_largest(planet_type, planet_radius_Re)` is the type of the largest planet. These pick the planet by value, so they don't depend on the order of the rows in the table.
+* `len(column)` — the number of planets in the system.
+* The math functions `sqrt`, `log` (natural logarithm), `log10`, `exp`, `sin`, `cos`, `tan`, `asin`, `acos`, `atan` (angles in radians), `abs` and `round`, and the constants `pi` and `e`. These work on single values, such as `sqrt(mass_msun)` or `log10(max(planet_radius_Re))`.
+
+Only the helpers listed here are available. Any other function name stops the program with an error listing the available ones.
+
+Rules can combine these with comparisons (`>`, `<`, `==`, `>=`, `<=`, `!=`) and with `and`, `or` and `not`. Text values go in quotes, and `spectral_class[0] == 'G'` looks at the first letter of a text value.
+
+Make sure each rule is about the same planets as its statement. `max`, `min`, `any` and the `count` helpers describe the system as a whole, so they suit statements like "at least one planet..." or "every planet...". A statement about one particular planet ("the innermost planet", "the largest planet") needs `at_smallest` or `at_largest` to pick that planet out. For example, `max(num_transits_visible) >= 2` says that *some* planet transits at least twice, which isn't the same as saying the innermost one does. The program can't catch this kind of mismatch, because the rule still runs without error; the answer preview is the place to check it.
+
+The stem names the system with placeholders in curly braces, filled in from the table: `{star_number}`. A placeholder can be any column with a single value per system, or a formula such as `{max(planet_radius_Re)}`. Numbers are shown to three significant figures. The answers come from the table in one of two ways:
+
+* `numeric_answer` — a numeric question whose answer is computed for each system, e.g. `{"formula": "min(semi_major_axis_AU)", "percent_precision": 5}`.
+* `statements` — a pool of statements, each with a `true_if` rule. For each system, the statements whose rule holds are correct answers, and the rest are distractors. `num_correct_answers` and `force_multiple_answer` work as for the other types. A statement may also have a `false_if` rule: it is then used as a distractor only when that rule holds, and is left out for systems where neither rule holds. This keeps borderline cases out of the question, such as asking whether a planet only just above the cutoff is "smaller than Earth". For a statement that is never true, write `"true_if": "False"`. Statements may contain placeholders too.
+
+How the options are chosen: each version shows exactly `num_correct_answers` statements drawn from the system's true statements, and fills the remaining options (to make five) from its false statements. The format follows the settings, not the statements. With `num_correct_answers` at 1 (the default), every version is ordinary multiple choice, and students can select only one option. So the pool does not need to be written so that only one statement is true per system. A pool where several statements are true for a given system works fine: each multiple-choice version shows just one of them, alongside four false ones. What does need care is that every statement used as a distractor is genuinely false for that system, given the stem.
+
+Stems that ask for a superlative ("What is the *most massive* kind of planet in this system?") are the riskiest. A statement like "a super-Earth" is false only *because* a more massive kind of planet is present, so each rule has to spell out that ranking (`count(planet_type, 'jovian') + count(planet_type, 'neptunian') == 0 and count(planet_type, 'superterrestrial') > 0`), and a slip leaves two correct options in one question. Where you can, prefer stems like "Which of the following is true of system {star_number}?", whose statements each stand on their own. For questions that really do sort each system into exactly one category, set `"one_true_per_system": true`. The program then checks that exactly one statement is true for every system, and stops with an error naming the system and the statements if not. It requires `num_correct_answers` to be 1.
+
+```json
+"dataset_question": {
+    "use_systems_where": "num_planets >= 2",
+    "statements": [
+        {"text": "We can measure the orbital period of every planet", "true_if": "min(num_transits_visible) >= 2"},
+        {"text": "Every planet is smaller than Earth", "true_if": "max(planet_radius_Re) < 0.9", "false_if": "max(planet_radius_Re) > 1.1"},
+        {"text": "We can measure the eccentricity of every orbit", "true_if": "False"}
+    ],
+    "num_correct_answers": 2,
+    "force_multiple_answer": true,
+    "answer_preview": true
+}
+```
+
+By default, each version is about a system chosen at random from the whole table. Two optional fields narrow the choice:
+
+* `systems` — a list of the specific systems the question may be about, by their ID numbers, e.g. `"systems": [3, 8, 12, 17]`. With a list, `versions_requested` may be left out, giving one version per listed system. If it is given, it can't be more than the number of systems listed. Each listed system must be in the table, and listed only once.
+* `use_systems_where` — a rule limiting which systems the question can be about, e.g. `"num_planets >= 2"`. Together with `systems`, the rule narrows the list further.
+
+Every system the question may be asked about must have enough true and false statements to fill a question. For example, a multiple-choice question needs at least one true and four false statements for each system, and statements left out by `false_if` don't count as false. If any system falls short, the program stops with an error naming each such system and its counts, even if enough other systems could have filled the versions requested. Systems are never quietly skipped. To proceed, add statements or loosen the rules to cover those systems, or exclude them with `systems` or `use_systems_where`.
+
+`answer_preview` (optional) writes a table, for your eyes only, alongside the generated images with an `_answer_preview.md` suffix. It shows every eligible system's answer, or which statements are true, false or left out, and which systems were used in this run. Check it before releasing an assignment: it is the quickest way to spot a rule that doesn't say what you meant.
+
+The program stops with an explanation if a rule names a column that doesn't exist (suggesting the closest match), treats a per-planet column as a single number, doesn't come out as true or false, or makes a statement both true and false for some system, and also if the stem would come out the same for two systems.
 
 ## Development
 

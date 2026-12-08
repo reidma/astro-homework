@@ -4,6 +4,7 @@ import re
 import os
 import warnings
 from .formatting import format_multiple_choice, format_numeric_question, format_multiple_answer
+from .datasets import evaluate_for_system, evaluate_rule_for_system, fill_placeholders, format_table_value
 from .utilities import add_blank_characters, correct_articles, round_sigfigs, select_random_items_from_list, get_image_filename, warn_if_stem_says_all_that_apply, evaluate_formula
 from .make_graphs import generate_transit_graph, generate_hr_question_graph, generate_hr_region_preview, \
     generate_hr_cluster_graph, generate_hr_cluster_preview
@@ -1216,5 +1217,244 @@ def hr_diagram_clusters_question(points,stem,num_questions_desired,override_dupl
         preview_file = os.path.join(output_image_path,get_image_filename(stem)+'_cluster_preview.png')
         print("Creating cluster preview (for the author only): ",preview_file)
         generate_hr_cluster_preview(diagram_parameters,preview_file)
+
+    return unique_questions_generated
+
+def dataset_question(points,stem,num_questions_desired,override_duplicate_stem,systems_table,use_systems_where=None,
+        numeric_answer=None,statements=None,num_correct_answers=None,force_multiple_answer=False,
+        output_image_path=None,answer_preview=False,systems=None,one_true_per_system=False):
+    '''A question about one planetary system from the systems table named in the
+    quiz file's header. Each version of the question is about a different system.
+    The stem names the system through placeholders like {star_number}, which are
+    filled in from the table, so students know which data set to look at.
+
+    The answers come from the table in one of two ways:
+
+    * numeric_answer: a formula computed from the system's values, e.g.
+      {"formula": "min(semi_major_axis_AU)", "percent_precision": 5}
+    * statements: a pool of statements, each with a "true_if" rule saying when it
+      is true. For each system, the statements whose rule is true become correct
+      answers and the rest become distractors. A statement can also have a
+      "false_if" rule; it is then a distractor only when that rule is true, and
+      is left out entirely for systems where neither rule holds. That keeps
+      borderline cases (a planet that is only just too big to be rocky, say) out
+      of the question.
+
+    systems is an optional list of system IDs: the only systems the question may
+    be asked about. use_systems_where is an optional rule that limits the systems
+    further (or, without a list, limits the whole table). answer_preview writes a
+    table, for the author's eyes only, showing every system's answers, so the
+    rules can be checked at a glance.
+
+    Each version shows exactly num_correct_answers of the system's true
+    statements, so the pool may contain any number of statements that are true
+    for a given system. Some questions, though, sort each system into exactly one
+    category ("What is the most massive kind of planet in this system?"), and
+    there a slip in the rules could make two categories true at once.
+    one_true_per_system is a safety check for such questions: it stops with an
+    error unless exactly one statement is true for every system.'''
+
+    short_stem = ' '.join(stem.split()[:10]) + '...'
+    if systems_table is None:
+        raise Exception('The question "' + short_stem + '" is a dataset_question, but the quiz file has no "systems_table" '
+            + 'in its header. Add one naming the CSV file of system properties, for example: '
+            + '"systems_table": {"file": "all_planets_summary.csv", "system_id_column": "star_number"}')
+    if (numeric_answer is None) == (statements is None):
+        raise Exception('The dataset question "' + short_stem + '" must have exactly one of "numeric_answer" or "statements".')
+    if numeric_answer is not None:
+        for inapplicable_name, value in (('num_correct_answers', num_correct_answers), ('force_multiple_answer', force_multiple_answer)):
+            if value:
+                raise Exception('The dataset question "' + short_stem + '" has a numeric answer, so "' + inapplicable_name
+                    + '" does not apply to it and should be removed.')
+        for required_name in ('formula', 'percent_precision'):
+            if required_name not in numeric_answer:
+                raise Exception('The numeric_answer of the dataset question "' + short_stem + '" needs a "' + required_name + '".')
+    if num_correct_answers is None:
+        num_correct_answers = 1
+    if one_true_per_system:
+        if statements is None:
+            raise Exception('The dataset question "' + short_stem + '" has a numeric answer, so "one_true_per_system" does not apply to it and should be removed.')
+        if num_correct_answers != 1:
+            raise Exception('The dataset question "' + short_stem + '" sets one_true_per_system, which means only one statement can ever be true for a system, '
+                + 'but it asks for ' + str(num_correct_answers) + ' correct answers per version. Set num_correct_answers to 1, or remove one_true_per_system.')
+
+    # If the author listed specific systems, check that every one of them is in the
+    # table, and that none is listed twice, before using the list.
+    if systems is not None:
+        if not systems:
+            raise Exception('The dataset question "' + short_stem + '" has an empty "systems" list. List at least one system, or remove "systems" to use the whole table.')
+        unknown_systems = [system_id for system_id in systems if system_id not in systems_table['systems']]
+        if unknown_systems:
+            raise Exception('The "systems" list of the dataset question "' + short_stem + '" includes '
+                + ', '.join(repr(system_id) for system_id in unknown_systems) + ', which ' + ('is' if len(unknown_systems) == 1 else 'are')
+                + ' not in the ' + systems_table['id_column'] + ' column of the systems table. The table\'s systems are: '
+                + ', '.join(str(system_id) for system_id in systems_table['systems'])
+                + '. (System numbers should be written without quotes, e.g. [3, 8, 12].)')
+        repeated_systems = sorted({system_id for system_id in systems if systems.count(system_id) > 1}, key=str)
+        if repeated_systems:
+            raise Exception('The "systems" list of the dataset question "' + short_stem + '" lists '
+                + ', '.join(str(system_id) for system_id in repeated_systems) + ' more than once. Each system can only be used for one version.')
+        if num_questions_desired > len(systems):
+            raise Exception('The dataset question "' + short_stem + '" asks for ' + str(num_questions_desired)
+                + ' versions, each about a different system, but its "systems" list has only ' + str(len(systems))
+                + '. Request fewer versions, list more systems, or leave out versions_requested to get one version per listed system.')
+        candidate_systems = list(systems)
+    else:
+        candidate_systems = list(systems_table['systems'])
+
+    # Narrow the systems down to those the question may be asked about.
+    eligible_systems = []
+    for system_id in candidate_systems:
+        if (use_systems_where is None) or evaluate_rule_for_system(use_systems_where,systems_table,system_id,'rule use_systems_where',stem):
+            eligible_systems.append(system_id)
+
+    # Work out the answers for every eligible system up front. This catches any
+    # problem with the rules or formulas straight away, whichever systems end up
+    # being chosen, and provides what the answer preview shows.
+    if statements is not None:
+        use_multiple_answer = should_format_as_multiple_answer(num_correct_answers,force_multiple_answer,stem)
+        texts_seen = set()
+        for entry in statements:
+            if (not isinstance(entry,dict)) or ('text' not in entry) or ('true_if' not in entry):
+                raise Exception('Each statement in the dataset question "' + short_stem + '" needs a "text" and a "true_if" rule, '
+                    + 'but this entry has: ' + str(entry) + '. (For a statement that is never true, use "true_if": "False".)')
+            if entry['text'] in texts_seen:
+                raise Exception('The statement "' + entry['text'] + '" appears twice in the dataset question "' + short_stem + '".')
+            texts_seen.add(entry['text'])
+
+        # For each system, each statement is 'true', 'false', or None (left out).
+        verdicts = {}
+        usable_systems = []
+        unusable_systems = []
+        for system_id in eligible_systems:
+            system_verdicts = []
+            for statement_number, entry in enumerate(statements, start=1):
+                is_true = evaluate_rule_for_system(entry['true_if'],systems_table,system_id,'true_if rule of statement ' + str(statement_number),stem)
+                if 'false_if' in entry:
+                    is_false = evaluate_rule_for_system(entry['false_if'],systems_table,system_id,'false_if rule of statement ' + str(statement_number),stem)
+                    if is_true and is_false:
+                        raise Exception('In the dataset question "' + short_stem + '", statement ' + str(statement_number)
+                            + ' ("' + entry['text'] + '") is both true and false for system ' + str(system_id)
+                            + ', because its true_if rule and its false_if rule both hold. Adjust the rules so that they can never both hold.')
+                else:
+                    is_false = not is_true
+                system_verdicts.append('true' if is_true else ('false' if is_false else None))
+            verdicts[system_id] = system_verdicts
+            # For questions that sort each system into exactly one category, check
+            # that the rules really do pick out exactly one statement per system.
+            if one_true_per_system and system_verdicts.count('true') != 1:
+                true_statements_found = ['statement ' + str(statement_number) + ' ("' + entry['text'] + '")'
+                    for statement_number, (entry, verdict) in enumerate(zip(statements,system_verdicts), start=1) if verdict == 'true']
+                raise Exception('The dataset question "' + short_stem + '" sets one_true_per_system, but for system ' + str(system_id)
+                    + (' no statement is true' if not true_statements_found else ' more than one statement is true: ' + ' and '.join(true_statements_found))
+                    + '. Check the true_if rules, so that every system falls into exactly one of the categories.')
+            if (system_verdicts.count('true') >= num_correct_answers) and (system_verdicts.count('false') >= 5 - num_correct_answers):
+                usable_systems.append(system_id)
+            else:
+                unusable_systems.append(system_id)
+
+        # Every system the question may be asked about must have enough true and
+        # false statements to fill a question. Rather than quietly leaving a
+        # system out, stop and say which systems fall short, so the author decides
+        # what to do: add statements, loosen the rules, or exclude those systems.
+        if unusable_systems:
+            raise Exception('The dataset question "' + short_stem + '" needs ' + str(num_correct_answers) + ' true and '
+                + str(5 - num_correct_answers) + ' false statements for every system it may be asked about, but these systems fall short: '
+                + '; '.join('system ' + str(system_id) + ' (' + str(verdicts[system_id].count('true')) + ' true, '
+                    + str(verdicts[system_id].count('false')) + ' false)' for system_id in unusable_systems)
+                + '. Add statements or loosen the rules to cover them, or exclude them with "systems" or "use_systems_where".')
+    else:
+        numeric_answers = {}
+        for system_id in eligible_systems:
+            answer = evaluate_for_system(numeric_answer['formula'],systems_table,system_id,'formula',stem)
+            if isinstance(answer,bool) or not isinstance(answer,(int,float)):
+                raise Exception('In the dataset question "' + short_stem + '", the formula "' + numeric_answer['formula']
+                    + '" should give a single number, but for system ' + str(system_id) + ' it gave ' + repr(answer) + '.')
+            numeric_answers[system_id] = round_sigfigs(answer,3)
+        usable_systems = list(eligible_systems)
+
+    # Each version of the question is about a different system, so there must be
+    # at least as many usable systems as versions requested.
+    if len(usable_systems) < num_questions_desired:
+        if systems is not None:
+            explanation = str(len(candidate_systems)) + ' systems in the "systems" list'
+        else:
+            explanation = str(len(candidate_systems)) + ' systems in the table'
+        if use_systems_where is not None:
+            explanation += ', ' + str(len(eligible_systems)) + ' of which meet the rule "' + use_systems_where + '"'
+        raise Exception('The dataset question "' + short_stem + '" asks for ' + str(num_questions_desired)
+            + ' versions, each about a different system, but only ' + str(len(usable_systems)) + ' systems can be used ('
+            + explanation + '). Request fewer versions, or widen the rules.')
+
+    chosen_systems = random.sample(usable_systems,num_questions_desired)
+
+    # Fill in the stem for each chosen system. If two systems gave the same stem,
+    # students couldn't tell which data set to use, so the stem must name the system.
+    filled_stems = {system_id: fill_placeholders(stem,systems_table,system_id,stem) for system_id in chosen_systems}
+    if len(set(filled_stems.values())) < len(chosen_systems):
+        raise Exception('The stem of the dataset question "' + short_stem + '" comes out the same for different systems, '
+            + 'so students could not tell which data set it is about. Include the system number, e.g. {'
+            + systems_table['id_column'] + '}.')
+
+    unique_questions_generated = []
+    for system_id in chosen_systems:
+        question_number = str(len(unique_questions_generated)+1)
+        if override_duplicate_stem:
+            stem_with_blanks = add_blank_characters(filled_stems[system_id],len(unique_questions_generated))
+        else:
+            stem_with_blanks = filled_stems[system_id]
+
+        if statements is not None:
+            true_entries = [entry for entry, verdict in zip(statements,verdicts[system_id]) if verdict == 'true']
+            false_entries = [entry for entry, verdict in zip(statements,verdicts[system_id]) if verdict == 'false']
+            correct_answers = [fill_placeholders(entry['text'],systems_table,system_id,stem) for entry in random.sample(true_entries,num_correct_answers)]
+            distractors = [fill_placeholders(entry['text'],systems_table,system_id,stem) for entry in random.sample(false_entries,5 - num_correct_answers)]
+            if use_multiple_answer:
+                unique_questions_generated.append(format_multiple_answer(question_number,points,stem_with_blanks,correct_answers,distractors))
+            else:
+                unique_questions_generated.append(format_multiple_choice(question_number,points,stem_with_blanks,correct_answers[0],distractors))
+        else:
+            correct_answer = numeric_answers[system_id]
+            answer_precision = abs(correct_answer)*numeric_answer['percent_precision']/100.0
+            unique_questions_generated.append(format_numeric_question(question_number,points,stem_with_blanks,correct_answer,answer_precision))
+
+    # If requested, write the answer preview: a table of every eligible system's
+    # answers, for the author's eyes only. It is never referenced by the quiz.
+    if answer_preview:
+        if not os.path.exists(output_image_path):
+            os.makedirs(output_image_path)
+        preview_file = os.path.join(output_image_path,get_image_filename(stem)+'_answer_preview.md')
+        print("Creating answer preview (for the author only): ",preview_file)
+        with open(preview_file,'w') as preview:
+            preview.write('# Answer preview\n\n**Question:** ' + stem + '\n\n')
+            if systems is not None:
+                preview.write('**Systems listed:** ' + ', '.join(str(system_id) for system_id in systems) + '\n\n')
+            if use_systems_where is not None:
+                preview.write('**Systems used:** ' + str(len(eligible_systems)) + ' of ' + str(len(candidate_systems))
+                    + ' meet the rule `' + use_systems_where + '`\n\n')
+            id_heading = 'System (' + systems_table['id_column'] + ')'
+            if statements is not None:
+                preview.write('T = true (a correct answer), F = false (a distractor), blank = left out for this system. '
+                    + 'Each version uses ' + str(num_correct_answers) + ' T and ' + str(5 - num_correct_answers) + ' F.\n\n')
+                for statement_number, entry in enumerate(statements, start=1):
+                    rules = 'true if `' + entry['true_if'] + '`'
+                    if 'false_if' in entry:
+                        rules += ', false if `' + entry['false_if'] + '`'
+                    preview.write('- **S' + str(statement_number) + ':** ' + entry['text'] + ' (' + rules + ')\n')
+                statement_headings = ['S' + str(n) for n in range(1,len(statements)+1)]
+                preview.write('\n| ' + ' | '.join([id_heading] + statement_headings + ['# T', '# F', 'In this quiz']) + ' |\n')
+                preview.write('|' + '---|'*(len(statements)+4) + '\n')
+                symbols = {'true': 'T', 'false': 'F', None: ''}
+                for system_id in eligible_systems:
+                    status = 'yes' if system_id in chosen_systems else ''
+                    preview.write('| ' + ' | '.join([str(system_id)] + [symbols[verdict] for verdict in verdicts[system_id]]
+                        + [str(verdicts[system_id].count('true')), str(verdicts[system_id].count('false')), status]) + ' |\n')
+            else:
+                preview.write('Answers are accepted within ' + str(numeric_answer['percent_precision']) + '% of the value shown. '
+                    + 'Formula: `' + numeric_answer['formula'] + '`\n\n')
+                preview.write('| ' + id_heading + ' | Answer | In this quiz |\n|---|---|---|\n')
+                for system_id in eligible_systems:
+                    preview.write('| ' + str(system_id) + ' | ' + format_table_value(numeric_answers[system_id]) + ' | '
+                        + ('yes' if system_id in chosen_systems else '') + ' |\n')
 
     return unique_questions_generated

@@ -15,7 +15,9 @@ from .question_types import (
     transit_graph,
     hr_diagram_question,
     hr_diagram_clusters_question,
+    dataset_question,
 )
+from .datasets import read_systems_table
 from .utilities import write_questions_to_file, add_external_link_to_stem
 
 
@@ -86,6 +88,19 @@ def generate_questions(input_json_file, output_path):
         with open(quiz_data_from_file['quiz_description_file']) as quiz_description_file:
             quiz_description = quiz_description_file.read()
 
+    # Read in the table of system properties, if the JSON file names one. Dataset
+    # questions draw their systems and answers from it. Its path may be given
+    # relative to the quiz file, so that a quiz file and its table can sit together.
+    systems_table = None
+    if 'systems_table' in quiz_data_from_file:
+        table_settings = quiz_data_from_file['systems_table']
+        for required_name in ('file', 'system_id_column'):
+            if required_name not in table_settings:
+                raise Exception('The "systems_table" in the quiz file header needs a "' + required_name + '".')
+        table_path = os.path.join(os.path.dirname(os.path.abspath(input_json_file)),
+                                  os.path.expanduser(table_settings['file']))
+        systems_table = read_systems_table(table_path, table_settings['system_id_column'])
+
     # Check that the output path exists and if not, create it
     if not os.path.exists(output_path):
         os.makedirs(output_path)
@@ -110,7 +125,7 @@ def generate_questions(input_json_file, output_path):
     # progress messages.
     with warnings.catch_warnings(record=True) as caught_warnings:
         warnings.simplefilter("always")
-        write_quiz(markdown_output_location, quiz_data_from_file, quiz_description, output_image_path)
+        write_quiz(markdown_output_location, quiz_data_from_file, quiz_description, output_image_path, systems_table)
 
     print("*******************************************************")
     print("Finished processing questions.")
@@ -124,7 +139,7 @@ def generate_questions(input_json_file, output_path):
             print("\n- " + str(caught_warning.message))
 
 
-def write_quiz(markdown_output_location, quiz_data_from_file, quiz_description, output_image_path):
+def write_quiz(markdown_output_location, quiz_data_from_file, quiz_description, output_image_path, systems_table=None):
     with open(markdown_output_location, 'w') as markdown_output_file:
         markdown_output_file.write('Quiz title: ' + str(quiz_data_from_file['quiz_name']) + '\n')
         if quiz_description:
@@ -208,6 +223,23 @@ def write_quiz(markdown_output_location, quiz_data_from_file, quiz_description, 
                     details.get('num_correct_answers', 1), details.get('force_multiple_answer', False),
                     details.get('diagram_parameters', {}), output_image_path,
                     details.get('cluster_preview', False))
+            elif question_type == 'dataset_question':
+                details = question['dataset_question']
+                # When the author lists specific systems, versions_requested may be left
+                # out, giving one version per listed system.
+                if 'versions_requested' not in question:
+                    if 'systems' in details:
+                        question['versions_requested'] = len(details['systems'])
+                    else:
+                        raise Exception('The dataset question "' + abbreviated_stem + '" has no versions_requested. '
+                            + 'Add it, or list the systems to use in "systems" to get one version per listed system.')
+                new_questions = dataset_question(question.get('points', 1), question['stem'],
+                    question['versions_requested'], question['override_duplicate_stem'],
+                    systems_table, details.get('use_systems_where'),
+                    details.get('numeric_answer'), details.get('statements'),
+                    details.get('num_correct_answers'), details.get('force_multiple_answer', False),
+                    output_image_path, details.get('answer_preview', False), details.get('systems'),
+                    details.get('one_true_per_system', False))
             else:
                 raise Exception('Unrecognized question type')
 

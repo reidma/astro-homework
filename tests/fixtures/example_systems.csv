@@ -1,0 +1,9 @@
+star_number,mass_msun,num_planets,planet_name,planet_type,planet_radius_Re,num_transits_visible,semi_major_axis_AU,tidally_locked,surface_temp_K
+1,1.0,2,a,terrestrial,0.9,5,0.5,True,250
+1,1.0,2,b,jovian,11.0,1,5.2,False,n/a
+2,0.8,1,a,terrestrial,1.0,3,0.3,True,300
+3,1.2,3,a,neptunian,3.9,4,0.2,False,n/a
+3,1.2,3,b,terrestrial,0.7,2,0.8,False,200
+3,1.2,3,c,superterrestrial,1.5,6,0.1,True,400
+4,0.5,2,a,terrestrial,0.8,2,0.4,False,210
+4,0.5,2,b,terrestrial,1.2,7,0.1,True,350
